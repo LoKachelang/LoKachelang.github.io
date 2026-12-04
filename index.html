@@ -236,6 +236,8 @@ function done(name,email){
  $('#app').innerHTML=sHead('')+`<main class="max-w-3xl mx-auto p-4"><div class="card p-5"><div class="flex items-center gap-3 mb-3"><i class="fa-brands fa-whatsapp text-green-600 text-4xl"></i><div><h1 class="text-xl font-bold">Almost done, ${esc(name)}!</h1><p class="text-sm text-slate-600">Complete the last step in WhatsApp.</p></div></div>
 <ol class="list-decimal ml-5 text-sm space-y-1 mb-4"><li>In WhatsApp, press <b>send</b> on the pre-filled message.</li><li>We will activate your free login (${esc(email)}).</li><li>Then log in with your email and the password you created.</li></ol>
 <div class="flex flex-wrap gap-2"><button class="btn ok" onclick="signupPage()"><i class="fa-brands fa-whatsapp mr-1"></i>Back to form</button><button class="btn g" onclick="backToLogin()">Go to login</button></div></div>${emaxAd()}${devBy()}</main>`}
+
+  
 /* ===== ADMIN ===== */
 function admin(){tab=tab||'ov';shell([['ov','Overview','fa-gauge'],['st','Students','fa-users'],['ex','Exams','fa-file-pen'],['qb','Question Bank','fa-circle-question']],{ov:aOv,st:aSt,ex:aEx,qb:aQb}[tab]());if(tab==='st')stRows()}
 function aOv(){const s=L('users').filter(u=>u.role==='student'),a=s.filter(u=>stat(u)==='Active').length;
