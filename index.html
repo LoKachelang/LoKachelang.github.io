@@ -191,52 +191,59 @@ async function loadSample(){const d=seed();for(const c of['cats','tests','qs'])f
    Student fills the form, pays by scanning the QR, uploads the payment screenshot, then sends everything to the admin on WhatsApp.
    The admin checks the payment and creates the student login from the Admin panel.
    >>> SET YOUR WHATSAPP NUMBER BELOW: country code + number, digits only (example: 919876543210) <<< */
-const WA_NUMBER='917637047059',DEMO_URL='https://lokachelangdemo.github.io/',SUPPORT='ronghangeducation@gmail.com',
- EMAX_URL='https://emaxindia.in/exampanel/online_admission.php?cid=TkGJgQc=';
-/* Add offer text as the 3rd item, e.g. ['DCA','Diploma in Computer Applications','Special offer text'] */
-const COURSES=[['DCA','Diploma in Computer Applications'],['DTP','Desktop Publishing'],['ADCA','Advanced Diploma in Computer Applications'],['PGDCA','Post Graduate Diploma in Computer Applications']],
- sHead=r=>`<div class="stripe"></div><header class="bg-blue-900 text-white"><div class="max-w-3xl mx-auto px-4 py-3 flex items-center justify-between gap-3"><div class="font-bold text-lg"><i class="fa-solid fa-graduation-cap mr-2"></i>Lo Kachelang Portal</div>${r}</div></header>`,
- emaxAd=()=>`<section class="rounded border-2 border-amber-400 bg-amber-50 p-4 my-4">
+
+
+const DEMO_URL='https://lokachelangdemo.github.io/',SUPPORT='ronghangeducation@gmail.com',
+ EMAX_URL='https://emaxindia.in/exampanel/online_admission.php?cid=TkGJgQc=',
+ FREE_PKG='All-Access',FREE_DAYS=30; /* package and validity given to every free sign-up */
+const OFFER='30% OFF this month';
+const COURSES=[['DCA','Diploma in Computer Applications',OFFER],['DTP','Desktop Publishing',OFFER],['ADCA','Advanced Diploma in Computer Applications',OFFER],['PGDCA','Post Graduate Diploma in Computer Applications',OFFER]],
+ sHead=r=>`<div class="stripe"></div><header class="bg-blue-900 text-white"><div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-3"><div class="font-bold text-lg"><i class="fa-solid fa-graduation-cap mr-2"></i>Lo Kachelang Portal</div>${r}</div></header>`,
+ emaxAd=()=>`<section class="rounded border-2 border-amber-400 bg-amber-50 p-4">
 <p class="inline-block bg-amber-400 text-slate-900 text-xs font-bold rounded px-2 py-0.5 mb-2">ADMISSION OPEN</p>
 <h2 class="text-lg font-bold text-blue-900">E-MAX COMPUTER EDUCATION</h2>
-<p class="text-sm text-slate-700 mb-3">Hamren, West Karbi Anglong, Assam</p>
+<p class="text-sm text-slate-700 mb-2">West Karbi Anglong, Assam</p>
+<div class="bg-red-600 text-white font-bold rounded px-3 py-2 text-sm mb-3 text-center"><span class="pulse inline-block w-2 h-2 rounded-full bg-white mr-2"></span>30% DISCOUNT THIS MONTH on all courses!</div>
 <p class="text-sm font-semibold mb-2">Join our computer courses:</p>
 <div class="grid sm:grid-cols-2 gap-2 mb-3">${COURSES.map(c=>`<div class="bg-white border border-slate-300 rounded p-2"><div class="font-bold text-blue-800">${c[0]}</div><div class="text-xs text-slate-600">${c[1]}</div>${c[2]?`<div class="text-xs font-semibold text-green-700 mt-1">${esc(c[2])}</div>`:''}</div>`).join('')}</div>
 <a class="btn ok inline-block" href="${EMAX_URL}" target="_blank" rel="noopener"><i class="fa-solid fa-user-graduate mr-2"></i>Apply for Admission - Click Here</a>
-<p class="text-xs text-slate-700 mt-3">Near Langsudo, Ram Rongpi, Donkamokam, Hamren, West Karbi Anglong, Assam<br><b>Branch Code: EMAX/A20294</b></p></section>`,
- devBy=()=>`<p class="text-xs text-slate-600 text-center mt-6 pb-4">Developed by <b>E-MAX COMPUTER EDUCATION</b><br>Hamren, West Karbi Anglong, Assam (Branch Code EMAX/A20294)<br>Near Langsudo, Ram Rongpi, Donkamokam, Hamren, West Karbi Anglong, Assam</p>`;
+<p class="text-xs text-slate-700 mt-3">Near Langsudo, Ram Rongpi, Donkamokam, West Karbi Anglong, Assam<br><b>Branch Code: EMAX/A20294</b></p></section>`,
+ devBy=()=>`<p class="text-xs text-slate-600 text-center mt-6 pb-4">Developed by <b>E-MAX COMPUTER EDUCATION</b><br>West Karbi Anglong, Assam (Branch Code EMAX/A20294)<br>Near Langsudo, Ram Rongpi, Donkamokam, West Karbi Anglong, Assam</p>`;
 
 function signupPage(){inSignup=true;if(location.hash!=='#signup')history.replaceState(null,'','#signup');
- $('#app').innerHTML=sHead(`<div class="flex gap-2"><a class="btn g !py-1" href="${DEMO_URL}" target="_blank" rel="noopener">Free Demo</a><button class="btn g !py-1" onclick="backToLogin()">Back to login</button></div>`)+`<main class="max-w-3xl mx-auto p-4"><h1 class="text-2xl font-bold">Student Registration <span class="text-sm align-middle bg-green-700 text-white rounded px-2 py-0.5 ml-1">100% FREE</span></h1><p class="text-slate-600 mb-2">Sign up is completely free. Fill your details and send them to us on WhatsApp. Your login is activated after we receive your message.</p>
-${emaxAd()}
-<form id="su_form" onsubmit="sendWA(event)" novalidate class="card p-5 space-y-3">
+ $('#app').innerHTML=sHead(`<div class="flex gap-2"><a class="btn g !py-1" href="${DEMO_URL}" target="_blank" rel="noopener">Free Demo</a><button class="btn g !py-1" onclick="backToLogin()">Back to login</button></div>`)+`<main class="max-w-5xl mx-auto p-4"><div class="grid lg:grid-cols-2 gap-4 items-start">
+<div><h1 class="text-2xl font-bold">Student Sign Up <span class="text-sm align-middle bg-green-700 text-white rounded px-2 py-0.5 ml-1">100% FREE</span></h1><p class="text-slate-600 mb-3">Create your own login in seconds. No payment needed.</p>
+<form id="su_form" onsubmit="register(event)" novalidate class="card p-5 space-y-3">
 <input class="in" id="su_name" placeholder="Full name" autocomplete="name" required>
 <input class="in" id="su_email" type="email" placeholder="Email (this will be your Login ID)" autocomplete="email" required>
 <div class="relative"><input class="in !pr-16" id="su_pw" type="password" placeholder="Create password (min 6 characters)" autocomplete="new-password" required><button type="button" class="absolute inset-y-0 right-0 px-3 text-sm font-semibold text-blue-800" onclick="togPw(this)">Show</button></div>
 <div class="flex"><span class="px-3 grid place-items-center border border-r-0 border-slate-300 rounded-l bg-slate-50 text-slate-600">+91</span><input class="in !rounded-l-none" id="su_phone" inputmode="numeric" maxlength="10" placeholder="10-digit mobile number" autocomplete="tel-national" oninput="this.value=this.value.replace(/\\D/g,'')" required></div>
-<div class="bg-green-50 border border-green-300 text-green-900 rounded p-3 text-sm"><b>Free Access:</b> No payment needed.</div>
+<div class="bg-green-50 border border-green-300 text-green-900 rounded p-3 text-sm"><b>Free Access:</b> Your account is activated instantly for ${FREE_DAYS} days.</div>
 <div id="suerr" class="text-red-700 text-sm" role="alert"></div>
-<button class="btn ok w-full !py-3"><i class="fa-brands fa-whatsapp mr-2"></i>Send Free Registration on WhatsApp</button>
-<p class="text-xs text-slate-600 text-center">WhatsApp opens with your details filled in. Press send. Need help? <a class="underline text-blue-800" href="mailto:${SUPPORT}">${SUPPORT}</a></p></form>${devBy()}</main>`}
+<button id="su_btn" class="btn ok w-full !py-3"><i class="fa-solid fa-user-plus mr-2"></i>Create My Free Account</button>
+<p class="text-xs text-slate-600 text-center">Need help? <a class="underline text-blue-800" href="mailto:${SUPPORT}">${SUPPORT}</a></p></form></div>
+<div>${emaxAd()}</div></div>${devBy()}</main>`}
 function togPw(b){const i=$('#su_pw'),s=i.type==='password';i.type=s?'text':'password';b.textContent=s?'Hide':'Show'}
 async function backToLogin(){inSignup=false;su=null;history.replaceState(null,'',location.pathname+location.search);try{await F.signOut()}catch(e){}F.busy=false;me=null;loginPage()}
 addEventListener('hashchange',()=>{if(me||!F)return;if(location.hash==='#signup'){if(!inSignup)signupPage()}else if(inSignup)backToLogin()});
 
-function sendWA(e){e.preventDefault();const g=k=>$('#su_'+k).value,err=m=>{$('#suerr').textContent=m},
+/* Creates the login + student profile automatically, then signs the student in. */
+async function register(e){e.preventDefault();const g=k=>$('#su_'+k).value,err=m=>{$('#suerr').textContent=m},btn=$('#su_btn'),
  name=g('name').trim(),email=g('email').trim().toLowerCase(),pw=g('pw'),ph=g('phone');
  if(name.length<2)return err('Enter your full name.');
  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email))return err('Enter a valid email address.');
  if(pw.length<6)return err('Password must be at least 6 characters.');
  if(!/^[6-9]\d{9}$/.test(ph))return err('Enter a valid 10-digit Indian mobile number (it starts with 6, 7, 8 or 9).');
- if(!/^\d{10,15}$/.test(WA_NUMBER))return err('WhatsApp number is not set yet. Please contact the admin.');
- err('');
- const msg=`*New Student Registration (FREE)*\n\nName: ${name}\nEmail (Login ID): ${email}\nPassword: ${pw}\nPhone: +91 ${ph}\nPlan: Free Access`;
- window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`,'_blank');done(name,email)}
-function done(name,email){
- $('#app').innerHTML=sHead('')+`<main class="max-w-3xl mx-auto p-4"><div class="card p-5"><div class="flex items-center gap-3 mb-3"><i class="fa-brands fa-whatsapp text-green-600 text-4xl"></i><div><h1 class="text-xl font-bold">Almost done, ${esc(name)}!</h1><p class="text-sm text-slate-600">Complete the last step in WhatsApp.</p></div></div>
-<ol class="list-decimal ml-5 text-sm space-y-1 mb-4"><li>In WhatsApp, press <b>send</b> on the pre-filled message.</li><li>We will activate your free login (${esc(email)}).</li><li>Then log in with your email and the password you created.</li></ol>
-<div class="flex flex-wrap gap-2"><button class="btn ok" onclick="signupPage()"><i class="fa-brands fa-whatsapp mr-1"></i>Back to form</button><button class="btn g" onclick="backToLogin()">Go to login</button></div></div>${emaxAd()}${devBy()}</main>`}
+ err('');btn.disabled=true;btn.textContent='Creating your account...';
+ const d=new Date();d.setDate(d.getDate()+FREE_DAYS);
+ F.busy=true; /* stops the auth listener from signing out before the profile is saved */
+ try{const id=await F.signUpOrResume(email,pw);
+  await F.set('users',id,toDoc('users',{role:'student',name,login:email,phone:ph,pkg:FREE_PKG,valid:ymd(d),status:'Active'}));
+  F.busy=false;inSignup=false;history.replaceState(null,'',location.pathname+location.search);
+  await userHandler(F.current());
+ }catch(er){F.busy=false;try{await F.signOut()}catch(_){}err(fbErr(er));btn.disabled=false;btn.innerHTML='<i class="fa-solid fa-user-plus mr-2"></i>Create My Free Account'}}
 
+  
   
 /* ===== ADMIN ===== */
 function admin(){tab=tab||'ov';shell([['ov','Overview','fa-gauge'],['st','Students','fa-users'],['ex','Exams','fa-file-pen'],['qb','Question Bank','fa-circle-question']],{ov:aOv,st:aSt,ex:aEx,qb:aQb}[tab]());if(tab==='st')stRows()}
