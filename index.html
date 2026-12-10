@@ -208,7 +208,7 @@ const COURSES=[['DCA','Diploma in Computer Applications',OFFER],['DTP','Desktop 
 <div class="grid sm:grid-cols-2 gap-2 mb-3">${COURSES.map(c=>`<div class="bg-white border border-slate-300 rounded p-2"><div class="font-bold text-blue-800">${c[0]}</div><div class="text-xs text-slate-600">${c[1]}</div>${c[2]?`<div class="text-xs font-semibold text-green-700 mt-1">${esc(c[2])}</div>`:''}</div>`).join('')}</div>
 <a class="btn ok inline-block" href="${EMAX_URL}" target="_blank" rel="noopener"><i class="fa-solid fa-user-graduate mr-2"></i>Apply for Admission - Click Here</a>
 <p class="text-xs text-slate-700 mt-3">Near Langsudo, Ram Rongpi, Donkamokam, West Karbi Anglong, Assam<br><b>Branch Code: EMAX/A20294</b></p></section>`,
- devBy=()=>`<p class="text-xs text-slate-600 text-center mt-6 pb-4">Developed by <b>E-MAX COMPUTER EDUCATION</b><br>West Karbi Anglong, Assam (Branch Code EMAX/A20294)<br>Near Langsudo, Ram Rongpi, Donkamokam, West Karbi Anglong, Assam</p>`;
+ devBy=()=>`<p class="text-xs text-slate-600 text-center mt-6 pb-4">Developed by <b>E-MAX COMPUTER EDUCATION Donkamokam Branch</b><br>West Karbi Anglong, Assam (Branch Code EMAX/A20294)<br>Near Langsudo, Ram Rongpi, Donkamokam, West Karbi Anglong, Assam</p>`;
 
 function signupPage(){inSignup=true;if(location.hash!=='#signup')history.replaceState(null,'','#signup');
  $('#app').innerHTML=sHead(`<div class="flex gap-2"><a class="btn g !py-1" href="${DEMO_URL}" target="_blank" rel="noopener">Free Demo</a><button class="btn g !py-1" onclick="backToLogin()">Back to login</button></div>`)+`<main class="max-w-5xl mx-auto p-4"><div class="grid lg:grid-cols-2 gap-4 items-start">
