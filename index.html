@@ -1,6 +1,6 @@
 <!DOCTYPE html>
-<html lang="en"><head>
-
+<html lang="en">
+<head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
@@ -30,306 +30,2549 @@
     "description": "Competitive exam preparation platform for SSC, RRB, and ADRE aspirants."
   }
   </script>
-<title>Lo Kachelang Portal - Government Exam Mock Tests</title>
-<script src="https://cdn.tailwindcss.com/3.4.17"></script>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-body{font-family:'Public Sans',system-ui,sans-serif;background:#eef3fa;color:#16233a}
-.stripe{height:4px;background:linear-gradient(90deg,#f93 33%,#fff 33% 66%,#138808 66%)}
-.in{width:100%;border:1px solid #c5d1e3;border-radius:4px;padding:.5rem .65rem;background:#fff}
-.in:focus,button:focus-visible{outline:2px solid #1d4ed8;outline-offset:1px}
-.btn{padding:.5rem 1rem;border-radius:4px;font-weight:600;font-size:.875rem;background:#1e40af;color:#fff}
-.btn:hover{background:#1e3a8a}.btn.g{background:#fff;color:#1e40af;border:1px solid #1e40af}.btn.r{background:#b91c1c}.btn.ok{background:#15803d}.btn.p{background:#6d28d9}
-.card{background:#fff;border:1px solid #d5deec;border-radius:6px}
-th{text-align:left;background:#e3ebf7;font-weight:600}th,td{padding:.55rem .75rem;border-bottom:1px solid #e3e9f3}
-.q{width:2.5rem;height:2.5rem;border-radius:4px;font-weight:600;color:#fff;background:#9ca3af}
-.q.A{background:#16a34a}.q.N{background:#dc2626}.q.M{background:#7c3aed;border-radius:999px}.q.cur{outline:3px solid #1e40af;outline-offset:1px}
-.plan-in:checked+.plan-card{border-color:#1e40af;background:#eff6ff;box-shadow:0 0 0 3px rgba(30,64,175,.18)}
-.plan-in:focus-visible+.plan-card{outline:2px solid #1d4ed8;outline-offset:2px}
-.plan-in:checked+.plan-card .rd{background:#1e40af;border-color:#1e40af;box-shadow:inset 0 0 0 3px #fff}
-@keyframes pl{50%{opacity:.6}}.pulse{animation:pl 1.6s infinite}@media(prefers-reduced-motion:reduce){.pulse{animation:none}}
-</style></head>
+
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --navy-sidebar: #0c2454;
+      --navy-dark: #081838;
+      --royal-blue: #1649c9;
+      --royal-deep: #0b237a;
+      --bg-canvas: #eef3fa;
+      --ink-primary: #14223b;
+      --ink-muted: #5d6d88;
+      --border-soft: #dce5f2;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Public Sans', system-ui, -apple-system, sans-serif;
+      background: var(--bg-canvas);
+      color: var(--ink-primary);
+      margin: 0;
+      overflow-x: hidden;
+    }
+
+    .in {
+      width: 100%;
+      border: 1px solid #cbd7e8;
+      border-radius: 0.65rem;
+      padding: 0.62rem 0.8rem;
+      background: #ffffff;
+      color: #14223b;
+      font-size: 0.92rem;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .in:focus, button:focus-visible, select:focus-visible, input:focus-visible {
+      outline: 2px solid #2563eb;
+      outline-offset: 1px;
+      border-color: #2563eb;
+    }
+
+    .btn {
+      padding: 0.55rem 1rem;
+      border-radius: 0.6rem;
+      font-weight: 600;
+      font-size: 0.875rem;
+      background: linear-gradient(135deg, #1d4ed8 0%, #16379e 100%);
+      color: #ffffff;
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      transition: transform 0.12s ease, filter 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .btn:hover {
+      filter: brightness(1.06);
+      box-shadow: 0 6px 16px -6px rgba(29, 78, 216, 0.55);
+    }
+
+    .btn:active {
+      transform: scale(0.99);
+    }
+
+    .btn.g {
+      background: #ffffff;
+      color: #1e3a8a;
+      border: 1px solid #cbd7e8;
+      box-shadow: none;
+    }
+
+    .btn.g:hover {
+      background: #f4f8ff;
+    }
+
+    .btn.r {
+      background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%);
+    }
+
+    .btn.ok {
+      background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
+    }
+
+    .btn.p {
+      background: linear-gradient(135deg, #7c3aed 0%, #5b21b6 100%);
+    }
+
+    .card {
+      background: #ffffff;
+      border: 1px solid var(--border-soft);
+      border-radius: 1rem;
+      box-shadow: 0 4px 18px -8px rgba(15, 38, 84, 0.08);
+    }
+
+    th {
+      text-align: left;
+      background: #eef4fc;
+      color: #1e335c;
+      font-weight: 700;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    th, td {
+      padding: 0.65rem 0.85rem;
+      border-bottom: 1px solid #e8eef7;
+      font-size: 0.875rem;
+    }
+
+    .q-btn {
+      width: 2.35rem;
+      height: 2.35rem;
+      border-radius: 0.5rem;
+      font-weight: 700;
+      font-size: 0.82rem;
+      color: #ffffff;
+      background: #94a3b8;
+      border: none;
+      cursor: pointer;
+    }
+
+    .q-btn.A { background: #16a34a; }
+    .q-btn.N { background: #dc2626; }
+    .q-btn.M { background: #7c3aed; border-radius: 999px; }
+    .q-btn.cur { outline: 3px solid #1d4ed8; outline-offset: 2px; }
+
+    /* Auth Split Backdrop matching Reference Image 2 */
+    .auth-backdrop {
+      background: radial-gradient(circle at 15% 15%, #3b82f6 0%, #1d4ed8 38%, #0d2b8a 75%, #071952 100%);
+      min-height: 100vh;
+    }
+
+    .auth-left-panel {
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.14) 0%, rgba(12, 36, 110, 0.55) 100%);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+    }
+
+    /* Sidebar & Top Header Banners matching Reference Images 1 & 4 */
+    .navy-sidebar {
+      background: linear-gradient(180deg, #0d275c 0%, #091b42 65%, #071433 100%);
+      color: #dce7fa;
+    }
+
+    .nav-item-active {
+      background: linear-gradient(90deg, #2563eb 0%, #1d4ed8 100%);
+      color: #ffffff !important;
+      box-shadow: 0 6px 16px -4px rgba(37, 99, 235, 0.55);
+    }
+
+    .banner-sky {
+      background: linear-gradient(90deg, #ffffff 0%, #e7f2ff 45%, #cfe5ff 78%, #b9d8ff 100%);
+      border-bottom: 1px solid #d5e4f7;
+    }
+
+    @keyframes pulseSoft {
+      50% { opacity: 0.65; }
+    }
+
+    .pulse-soft {
+      animation: pulseSoft 1.8s infinite;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .pulse-soft { animation: none; }
+    }
+  </style>
+</head>
 <body>
-<div id="app"><p style="padding:2rem;font-family:sans-serif">Loading...</p></div><div id="modal"></div>
-<div id="toast" class="hidden fixed bottom-4 left-1/2 -translate-x-1/2 bg-slate-900 text-white px-4 py-2 rounded shadow z-50 text-sm"></div>
-<script type="module">
-/* ==========================================================================
-   STEP 1 - YOUR FIREBASE KEYS (edit here only if you change Firebase project)
-   Firebase Console > Project settings (gear icon) > General > Your apps > Web app > "firebaseConfig".
-   These keys are safe to publish: your Firestore Security Rules are what protect the data.
-   ========================================================================== */
-const firebaseConfig = {
-  apiKey: "AIzaSyAQ-lyf43GXdlm4FnH6AZ8krv9hAZVYYU0",
-  authDomain: "lokachelang.firebaseapp.com",
-  projectId: "lokachelang",
-  storageBucket: "lokachelang.firebasestorage.app",
-  messagingSenderId: "855469324256",
-  appId: "1:855469324256:web:4d5c146d4c0d5613db9d85",
-  measurementId: "G-DWHJ1HZDE4"
-};
-import {initializeApp,deleteApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,signOut,createUserWithEmailAndPassword,sendPasswordResetEmail} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import {initializeFirestore,collection,doc,getDoc,getDocs,setDoc,deleteDoc,query,where,Timestamp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-const FILE=location.protocol==='file:';
-let auth,db,initError;
-if(!FILE){try{const app=initializeApp(firebaseConfig);auth=getAuth(app);db=initializeFirestore(app,{ignoreUndefinedProperties:true})}catch(e){initError=e}}
-/* Thin Firebase adapter: the rest of the app only talks to this object. */
-const FB={
- blocked:FILE,initError,configured:!firebaseConfig.apiKey.startsWith('PASTE'),
- onAuth:cb=>onAuthStateChanged(auth,cb),
- signIn:(e,p)=>signInWithEmailAndPassword(auth,e,p),
- signOut:()=>signOut(auth),
- busy:false,current:()=>auth.currentUser,
- /* Sign-up helper: creates the login on the MAIN auth (so the new student can write their own profile).
-    If the email already exists but has no profile (an earlier unpaid attempt), it resumes that login instead. */
- async signUpOrResume(email,pass){try{return(await createUserWithEmailAndPassword(auth,email,pass)).user.uid}catch(e){
-   if(e.code!=='auth/email-already-in-use')throw e;
-   let id;try{id=(await signInWithEmailAndPassword(auth,email,pass)).user.uid}catch(_){throw{code:'app/email-taken'}}
-   let has=true;try{has=!!await FB.get('users',id)}catch(_){}
-   if(has)throw{code:'app/email-taken'};return id}},
- resetPw:e=>sendPasswordResetEmail(auth,e),
- /* Creates a login with a SECONDARY Firebase app so the admin stays signed in on the main app. */
- async createAuthUser(email,pass){const s=initializeApp(firebaseConfig,'secondary'+Date.now()),a=getAuth(s);
-  try{return(await createUserWithEmailAndPassword(a,email,pass)).user.uid}finally{await signOut(a).catch(()=>{});await deleteApp(s)}},
- newId:c=>doc(collection(db,c)).id,
- async get(c,id){const x=await getDoc(doc(db,c,id));return x.exists()?x.data():null},
- async list(c,field,val){const q=field?query(collection(db,c),where(field,'==',val)):collection(db,c);return(await getDocs(q)).docs.map(d=>[d.id,d.data()])},
- set:(c,id,d)=>setDoc(doc(db,c,id),d),
- del:(c,id)=>deleteDoc(doc(db,c,id)),
- ts:s=>Timestamp.fromDate(new Date(s+'T23:59:59'))
-};
-startApp(FB);
-</script>
-<script>
-/* ===== DATA SERVICE LAYER =====
-   The UI works on an in-memory cache (Svc.cache) that is filled from Firestore after login.
-   Firestore collections: users, exams (categories + tests, told apart by "type"), questions, attempts.
-   toDoc/fromDoc translate between the UI's short field names and the Firestore field names. */
-const R={users:{login:'email',pkg:'assignedPlan',valid:'validUntil'},qs:{tid:'testId'},attempts:{uid:'studentId',tid:'testId',ans:'selectedAnswers',at:'timestamp'}},
- COL={users:'users',cats:'exams',tests:'exams',qs:'questions',attempts:'attempts'},TYPE={cats:'category',tests:'test'};
-const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
-const ren=(o,m,rev)=>{const r={};for(const k in o){const nk=rev?(Object.keys(m).find(x=>m[x]===k)||k):(m[k]||k);r[nk]=o[k]}return r};
-function toDoc(c,d){const{id,pass,status,...x}=d,o=ren(x,R[c]||{});
- if(TYPE[c])o.type=TYPE[c];
- if(c==='users'){o.isActive=status!=='Suspended';o.validUntil=F.ts(d.valid)}
- if(c==='attempts')o.accuracy=d.correct+d.wrong?Math.round(d.correct/(d.correct+d.wrong)*100):0;
- return o}
-function fromDoc(c,id,o){const{type,isActive,accuracy,...x}=o,d={id,...ren(x,R[c]||{},true)};
- if(c==='users'){d.status=isActive===false?'Suspended':'Active';d.valid=o.validUntil?ymd(o.validUntil.toDate()):''}
- return d}
-const Svc={cache:{},
- async load(u){const C=this.cache={users:[],cats:[],tests:[],qs:[],attempts:[]},adm=u.role==='admin',add=(c,l)=>l.forEach(([id,o])=>C[c].push(fromDoc(c,id,o)));
-  (await F.list('exams')).forEach(([id,o])=>{const c=o.type==='category'?'cats':'tests';C[c].push(fromDoc(c,id,o))});
-  add('qs',await F.list('questions'));
-  add('attempts',adm?await F.list('attempts'):await F.list('attempts','studentId',u.id));
-  if(adm)add('users',await F.list('users'));else C.users.push(u)},
- list(c){return this.cache[c]},
- async save(c,d){if(!d.id)d.id=F.newId(COL[c]);await F.set(COL[c],d.id,toDoc(c,d));const l=this.cache[c],i=l.findIndex(x=>x.id===d.id);i<0?l.push(d):l[i]=d;return d},
- async remove(c,id){await F.del(COL[c],id);this.cache[c]=this.cache[c].filter(x=>x.id!==id)}
-};
-const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const uid=()=>Math.random().toString(36).slice(2,9),today=()=>new Date().toISOString().slice(0,10);
-const L=c=>Svc.list(c),by=(c,id)=>L(c).find(x=>x.id===id);
-const PKG={'SSC All-Access':['SSC'],'RRB + State Govt':['RRB','STATE'],'Banking Pack':['BANK'],'All-Access':['*']},GROUPS=['SSC','RRB','STATE','BANK'];
-function seed(){
- const mk=(tid,r)=>r.map(x=>({id:uid(),tid,text:x[0],a:x[1],b:x[2],c:x[3],d:x[4],ans:x[5],exp:x[6]}));
- return{cats:[{id:'c1',name:'SSC CGL',group:'SSC'},{id:'c2',name:'SSC GD',group:'SSC'},{id:'c3',name:'RRB NTPC',group:'RRB'},{id:'c4',name:'State PSC',group:'STATE'},{id:'c5',name:'Banking',group:'BANK'}],
- tests:[{id:'t1',cat:'c1',title:'General Awareness Mock 1',dur:10,m:2,n:.5,st:'Published'},{id:'t2',cat:'c1',title:'Quantitative Aptitude Mock 1',dur:10,m:2,n:.5,st:'Published'},{id:'t3',cat:'c3',title:'Reasoning Mock 1',dur:8,m:1,n:.33,st:'Published'},{id:'t4',cat:'c5',title:'Banking English Mock 1 (draft)',dur:20,m:1,n:.25,st:'Draft'}],
- qs:[...mk('t1',[
-  ['Which city is the capital of Assam?','Guwahati','Dispur','Jorhat','Silchar','B','Dispur, in Guwahati, is the capital of Assam.'],
-  ['Article 21 of the Constitution deals with?','Right to Equality','Protection of life and personal liberty','Freedom of religion','Right to property','B','Article 21 guarantees protection of life and personal liberty.'],
-  ['Which river is called the Sorrow of Bihar?','Ganga','Kosi','Gandak','Son','B','The Kosi changes course often and causes floods.'],
-  ['Who was the first President of India?','Rajendra Prasad','S. Radhakrishnan','Zakir Husain','V.V. Giri','A','Dr. Rajendra Prasad served from 1950 to 1962.'],
-  ['Kaziranga National Park is famous for?','Bengal tiger','One-horned rhinoceros','Asiatic lion','Snow leopard','B','Kaziranga holds most of the world\'s Indian one-horned rhinos.']]),
- ...mk('t2',[
-  ['What is 15% of 240?','32','36','38','42','B','240 x 15/100 = 36.'],
-  ['Simple interest on Rs 5000 at 8% per year for 2 years?','600','700','800','900','C','SI = 5000 x 8 x 2 / 100 = 800.'],
-  ['A train at 60 km/h covers 150 km in?','2 h','2.5 h','3 h','3.5 h','B','Time = 150 / 60 = 2.5 hours.'],
-  ['Average of 10, 20, 30, 40, 50?','25','30','35','40','B','Sum 150 / 5 = 30.']]),
- ...mk('t3',[
-  ['Find the next term: 2, 6, 12, 20, 30, ?','40','42','44','46','B','Differences are 4, 6, 8, 10, 12, so next is 42.'],
-  ['Doctor : Hospital :: Teacher : ?','School','Book','Class','Student','A','A doctor works in a hospital; a teacher in a school.'],
-  ['Find the odd one out.','Apple','Mango','Potato','Banana','C','Potato is a vegetable; the rest are fruits.']])]}}
-let F,lerr='',me=null,tab='',sq='',qc='',qt='',filt='all',ex=null,timer=null,userHandler,inSignup=false,su=null;
-const days=d=>Math.ceil((new Date(d)-new Date(today()))/864e5),stat=u=>u.status==='Suspended'?'Suspended':u.valid<today()?'Expired':'Active';
-const fmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
-const opts=(it,v)=>it.map(([a,b])=>`<option value="${esc(a)}" ${a===v?'selected':''}>${esc(b)}</option>`).join('');
-function toast(m){const t=$('#toast');t.textContent=m;t.classList.remove('hidden');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.add('hidden'),3500)}
-const modal=h=>$('#modal').innerHTML=`<div class="fixed inset-0 bg-black/50 z-40 flex items-center justify-center p-4"><div class="card p-5 w-full max-w-2xl max-h-[90vh] overflow-y-auto">${h}</div></div>`,closeM=()=>$('#modal').innerHTML='';
-function shell(tabs,body){$('#app').innerHTML=`<div class="stripe"></div><header class="bg-blue-900 text-white"><div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between gap-3"><div class="font-bold text-lg"><i class="fa-solid fa-graduation-cap mr-2"></i>Lo Kachelang Portal</div><div class="flex items-center gap-3 text-sm"><span class="hidden sm:inline">${esc(me.name)} (${me.role==='admin'?'Admin':'Student'})</span><button class="btn g !py-1" onclick="logout()">Logout</button></div></div><nav class="bg-blue-800"><div class="max-w-7xl mx-auto px-4 flex gap-1 overflow-x-auto">${tabs.map(([k,t,i])=>`<button onclick="setTab('${k}')" class="px-4 py-2 text-sm font-semibold whitespace-nowrap ${tab===k?'bg-white text-blue-900':'text-blue-100 hover:bg-blue-700'}"><i class="fa-solid ${i} mr-1"></i>${t}</button>`).join('')}</div></nav></header><main class="max-w-7xl mx-auto p-4">${body}</main>`}
-const setTab=k=>{tab=k;go()},aRe=()=>go();
-function go(){clearInterval(timer);if(!me){if(inSignup)return;return location.hash==='#signup'?signupPage():loginPage()}me.role==='admin'?admin():student()}
-function logout(){clearInterval(timer);tab='';F.signOut()}
+  <div id="app">
+    <p class="p-8 text-slate-600 font-medium">Loading Lokachelang Portal...</p>
+  </div>
+  <div id="modal"></div>
+  <div id="toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 bg-slate-900 text-white px-4 py-2.5 rounded-xl shadow-lg z-50 text-sm font-medium"></div>
 
-/* ===== LOGIN ===== */
-function loginPage(){$('#app').innerHTML=`<div class="stripe"></div><div class="min-h-screen grid lg:grid-cols-2"><section class="bg-blue-900 text-white p-8 lg:p-16 flex flex-col justify-center"><div class="text-4xl font-bold mb-4"><i class="fa-solid fa-graduation-cap mr-2"></i>Lo Kachelang Portal</div><p class="text-blue-100 text-lg max-w-md mb-6">Full-length mock tests for SSC, RRB, Banking and State Government exams, in the same computer-based format as exam day.</p><ul class="space-y-2 text-blue-100"><li><i class="fa-solid fa-check text-green-400 mr-2"></i>Live timer and colour-coded question palette</li><li><i class="fa-solid fa-check text-green-400 mr-2"></i>Negative marking and instant scorecard</li><li><i class="fa-solid fa-check text-green-400 mr-2"></i>Detailed solutions for every question</li></ul></section>
-<section class="p-6 lg:p-16 flex items-center"><div class="w-full max-w-md mx-auto card p-6"><h1 class="text-2xl font-bold">Member Login</h1><p class="text-sm bg-amber-50 border border-amber-300 text-amber-900 rounded p-3 my-3"><b>Paid Members Only:</b> Sign up below and send your payment on WhatsApp to get your Student Login, or contact Admin.</p>
-<form onsubmit="login(event)" class="space-y-3"><input class="in" id="lg" type="email" placeholder="Email (your Login ID)" required autocomplete="username"><input class="in" id="pw" type="password" placeholder="Password" required autocomplete="current-password"><div id="lerr" class="text-red-700 text-sm">${esc(lerr)}</div><button class="btn w-full">Login</button></form>
-<button type="button" class="text-sm text-blue-800 underline mt-4" onclick="forgot()">Forgot password? Email me a reset link</button>
-<div class="border-t border-slate-200 mt-5 pt-4 space-y-2"><p class="text-sm font-semibold">New student?</p><button type="button" class="btn ok w-full" onclick="signupPage()"><i class="fa-solid fa-user-plus mr-2"></i>Sign Up &amp; Get Admission</button><a class="btn g block text-center" href="${DEMO_URL}" target="_blank" rel="noopener"><i class="fa-solid fa-circle-play mr-2"></i>Try Free Demo</a><p class="text-xs text-slate-600 text-center">Need help? <a class="underline text-blue-800" href="mailto:${SUPPORT}">${SUPPORT}</a></p></div></div></section></div>`}
-const fbErr=e=>({'auth/invalid-credential':'Invalid email or password.','auth/wrong-password':'Invalid email or password.','auth/user-not-found':'Invalid email or password.','auth/invalid-email':'Enter a valid email address.','auth/too-many-requests':'Too many attempts. Try again later.','auth/network-request-failed':'Network error. Check your connection.','auth/email-already-in-use':'That email already has a login. Use another email, or delete it under Firebase Console > Authentication.','auth/weak-password':'Password must be at least 6 characters.','app/email-taken':'This email is already registered. Go back and log in, or use Forgot password.','permission-denied':'Permission denied. Check your Firestore security rules.'}[e.code]||e.message||'Something went wrong.');
-async function login(e){e.preventDefault();lerr='';$('#lerr').textContent='';try{await F.signIn($('#lg').value.trim(),$('#pw').value)}catch(er){$('#lerr').textContent=fbErr(er)}}
-async function forgot(){const m=$('#lg').value.trim();if(!m){$('#lerr').textContent='Enter your email above first.';return}try{await F.resetPw(m);$('#lerr').textContent='';toast('Password reset email sent. Check your inbox.')}catch(e){$('#lerr').textContent=fbErr(e)}}
-function startApp(fb){F=fb;
- const box=(h,b)=>{$('#app').innerHTML='<div class="p-8 max-w-xl mx-auto"><div class="card p-5"><h1 class="font-bold text-lg mb-2">'+h+'</h1><p>'+b+'</p></div></div>'};
- if(F.blocked)return box('Open this page through a web server','Firebase login does not work when index.html is opened by double-clicking it (file://). Run <b>python -m http.server 8000</b> in the folder and open <b>http://localhost:8000</b>, or use VS Code Live Server, or open your GitHub Pages link.');
- if(F.initError)return box('Firebase could not start',String(F.initError.message||F.initError));
- if(!F.configured){$('#app').innerHTML='<div class="p-8 max-w-xl mx-auto"><div class="card p-5"><h1 class="font-bold text-lg mb-2">Firebase is not configured yet</h1><p>Open index.html and paste your Firebase project keys into the <b>firebaseConfig</b> object at the top of the script.</p></div></div>';return}
- $('#app').innerHTML='<p class="p-8 text-slate-600">Loading...</p>';
- F.onAuth(userHandler=async fu=>{if(F.busy)return;
-  if(!fu){me=null;tab='';return go()}
-  $('#app').innerHTML='<p class="p-8 text-slate-600">Loading your account...</p>';
-  try{const o=await F.get('users',fu.uid);if(!o)throw{message:'No profile found for this login. Contact Admin.'};
-   const u=fromDoc('users',fu.uid,o);
-   if(u.role==='student'&&stat(u)!=='Active'){lerr=stat(u)==='Expired'?'Your subscription has expired. Contact Admin to renew.':'Your account is suspended. Contact Admin.';return F.signOut()}
-   await Svc.load(u);me=Svc.cache.users.find(x=>x.id===u.id)||u;tab='';go()
-  }catch(er){lerr=fbErr(er);F.signOut()}})}
-async function loadSample(){const d=seed();for(const c of['cats','tests','qs'])for(const x of d[c])await Svc.save(c,x);toast('Sample exams and questions added.');aRe()}
+  <script type="module">
+    /* ==========================================================================
+       FIREBASE CONFIGURATION (Project: lokachelang)
+       Hosted cleanly on GitHub Pages with Firebase Auth & Cloud Firestore.
+       ========================================================================== */
+    const firebaseConfig = {
+      apiKey: "AIzaSyAQ-lyf43GXdlm4FnH6AZ8krv9hAZVYYU0",
+      authDomain: "lokachelang.firebaseapp.com",
+      projectId: "lokachelang",
+      storageBucket: "lokachelang.firebasestorage.app",
+      messagingSenderId: "855469324256",
+      appId: "1:855469324256:web:4d5c146d4c0d5613db9d85",
+      measurementId: "G-DWHJ1HZDE4"
+    };
 
-/* ===== SIGN UP via WHATSAPP (manual payment by UPI QR) =====
-   Student fills the form, pays by scanning the QR, uploads the payment screenshot, then sends everything to the admin on WhatsApp.
-   The admin checks the payment and creates the student login from the Admin panel.
-   >>> SET YOUR WHATSAPP NUMBER BELOW: country code + number, digits only (example: 919876543210) <<< */
+    import { initializeApp, deleteApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getAuth,
+      onAuthStateChanged,
+      signInWithEmailAndPassword,
+      signOut,
+      createUserWithEmailAndPassword,
+      sendPasswordResetEmail
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import {
+      initializeFirestore,
+      collection,
+      doc,
+      getDoc,
+      getDocs,
+      setDoc,
+      deleteDoc,
+      query,
+      where,
+      Timestamp
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
+    const FILE = location.protocol === 'file:';
+    let auth, db, initError;
 
-const DEMO_URL='https://lokachelangdemo.github.io/',SUPPORT='ronghangeducation@gmail.com',
- EMAX_URL='https://emaxindia.in/exampanel/online_admission.php?cid=TkGJgQc=',
- FREE_PKG='All-Access',FREE_DAYS=30; /* package and validity given to every free sign-up */
-const OFFER='30% OFF this month';
-const COURSES=[['DCA','Diploma in Computer Applications',OFFER],['DTP','Desktop Publishing',OFFER],['ADCA','Advanced Diploma in Computer Applications',OFFER],['PGDCA','Post Graduate Diploma in Computer Applications',OFFER]],
- sHead=r=>`<div class="stripe"></div><header class="bg-blue-900 text-white"><div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-3"><div class="font-bold text-lg"><i class="fa-solid fa-graduation-cap mr-2"></i>Lo Kachelang Portal</div>${r}</div></header>`,
- emaxAd=()=>`<section class="rounded border-2 border-amber-400 bg-amber-50 p-4">
-<p class="inline-block bg-amber-400 text-slate-900 text-xs font-bold rounded px-2 py-0.5 mb-2">ADMISSION OPEN</p>
-<h2 class="text-lg font-bold text-blue-900">E-MAX COMPUTER EDUCATION</h2>
-<p class="text-sm text-slate-700 mb-2">West Karbi Anglong, Assam</p>
-<div class="bg-red-600 text-white font-bold rounded px-3 py-2 text-sm mb-3 text-center"><span class="pulse inline-block w-2 h-2 rounded-full bg-white mr-2"></span>30% DISCOUNT THIS MONTH on all courses!</div>
-<p class="text-sm font-semibold mb-2">Join our computer courses:</p>
-<div class="grid sm:grid-cols-2 gap-2 mb-3">${COURSES.map(c=>`<div class="bg-white border border-slate-300 rounded p-2"><div class="font-bold text-blue-800">${c[0]}</div><div class="text-xs text-slate-600">${c[1]}</div>${c[2]?`<div class="text-xs font-semibold text-green-700 mt-1">${esc(c[2])}</div>`:''}</div>`).join('')}</div>
-<a class="btn ok inline-block" href="${EMAX_URL}" target="_blank" rel="noopener"><i class="fa-solid fa-user-graduate mr-2"></i>Apply for Admission - Click Here</a>
-<p class="text-xs text-slate-700 mt-3">Near Langsudo, Ram Rongpi, Donkamokam, West Karbi Anglong, Assam<br><b>Branch Code: EMAX/A20294</b></p></section>`,
- devBy=()=>`<p class="text-xs text-slate-600 text-center mt-6 pb-4">Developed by <b>E-MAX COMPUTER EDUCATION Donkamokam Branch</b><br>West Karbi Anglong, Assam (Branch Code EMAX/A20294)<br>Near Langsudo, Ram Rongpi, Donkamokam, West Karbi Anglong, Assam</p>`;
+    if (!FILE) {
+      try {
+        const app = initializeApp(firebaseConfig);
+        auth = getAuth(app);
+        db = initializeFirestore(app, { ignoreUndefinedProperties: true });
+      } catch (e) {
+        initError = e;
+      }
+    }
 
-function signupPage(){inSignup=true;if(location.hash!=='#signup')history.replaceState(null,'','#signup');
- $('#app').innerHTML=sHead(`<div class="flex gap-2"><a class="btn g !py-1" href="${DEMO_URL}" target="_blank" rel="noopener">Free Demo</a><button class="btn g !py-1" onclick="backToLogin()">Back to login</button></div>`)+`<main class="max-w-5xl mx-auto p-4"><div class="grid lg:grid-cols-2 gap-4 items-start">
-<div><h1 class="text-2xl font-bold">Student Sign Up <span class="text-sm align-middle bg-green-700 text-white rounded px-2 py-0.5 ml-1">100% FREE</span></h1><p class="text-slate-600 mb-3">Create your own login in seconds. No payment needed.</p>
-<form id="su_form" onsubmit="register(event)" novalidate class="card p-5 space-y-3">
-<input class="in" id="su_name" placeholder="Full name" autocomplete="name" required>
-<input class="in" id="su_email" type="email" placeholder="Email (this will be your Login ID)" autocomplete="email" required>
-<div class="relative"><input class="in !pr-16" id="su_pw" type="password" placeholder="Create password (min 6 characters)" autocomplete="new-password" required><button type="button" class="absolute inset-y-0 right-0 px-3 text-sm font-semibold text-blue-800" onclick="togPw(this)">Show</button></div>
-<div class="flex"><span class="px-3 grid place-items-center border border-r-0 border-slate-300 rounded-l bg-slate-50 text-slate-600">+91</span><input class="in !rounded-l-none" id="su_phone" inputmode="numeric" maxlength="10" placeholder="10-digit mobile number" autocomplete="tel-national" oninput="this.value=this.value.replace(/\\D/g,'')" required></div>
-<div class="bg-green-50 border border-green-300 text-green-900 rounded p-3 text-sm"><b>Free Access:</b> Your account is activated instantly for ${FREE_DAYS} days.</div>
-<div id="suerr" class="text-red-700 text-sm" role="alert"></div>
-<button id="su_btn" class="btn ok w-full !py-3"><i class="fa-solid fa-user-plus mr-2"></i>Create My Free Account</button>
-<p class="text-xs text-slate-600 text-center">Need help? <a class="underline text-blue-800" href="mailto:${SUPPORT}">${SUPPORT}</a></p></form></div>
-<div>${emaxAd()}</div></div>${devBy()}</main>`}
-function togPw(b){const i=$('#su_pw'),s=i.type==='password';i.type=s?'text':'password';b.textContent=s?'Hide':'Show'}
-async function backToLogin(){inSignup=false;su=null;history.replaceState(null,'',location.pathname+location.search);try{await F.signOut()}catch(e){}F.busy=false;me=null;loginPage()}
-addEventListener('hashchange',()=>{if(me||!F)return;if(location.hash==='#signup'){if(!inSignup)signupPage()}else if(inSignup)backToLogin()});
+    /* Thin Firebase Adapter */
+    const FB = {
+      blocked: FILE,
+      initError,
+      configured: Boolean(firebaseConfig.apiKey && !firebaseConfig.apiKey.startsWith('PASTE')),
+      onAuth: cb => onAuthStateChanged(auth, cb),
+      signIn: (e, p) => signInWithEmailAndPassword(auth, e, p),
+      signOut: () => signOut(auth),
+      busy: false,
+      current: () => auth ? auth.currentUser : null,
+      async signUpOrResume(email, pass) {
+        try {
+          return (await createUserWithEmailAndPassword(auth, email, pass)).user.uid;
+        } catch (e) {
+          if (e.code !== 'auth/email-already-in-use') throw e;
+          let id;
+          try {
+            id = (await signInWithEmailAndPassword(auth, email, pass)).user.uid;
+          } catch (_) {
+            throw { code: 'app/email-taken' };
+          }
+          let has = true;
+          try {
+            has = Boolean(await FB.get('users', id));
+          } catch (_) {}
+          if (has) throw { code: 'app/email-taken' };
+          return id;
+        }
+      },
+      resetPw: e => sendPasswordResetEmail(auth, e),
+      async createAuthUser(email, pass) {
+        const s = initializeApp(firebaseConfig, 'secondary' + Date.now());
+        const a = getAuth(s);
+        try {
+          return (await createUserWithEmailAndPassword(a, email, pass)).user.uid;
+        } finally {
+          await signOut(a).catch(() => {});
+          await deleteApp(s);
+        }
+      },
+      newId: c => doc(collection(db, c)).id,
+      async get(c, id) {
+        const x = await getDoc(doc(db, c, id));
+        return x.exists() ? x.data() : null;
+      },
+      async list(c, field, val) {
+        const q = field ? query(collection(db, c), where(field, '==', val)) : collection(db, c);
+        return (await getDocs(q)).docs.map(d => [d.id, d.data()]);
+      },
+      set: (c, id, d) => setDoc(doc(db, c, id), d),
+      del: (c, id) => deleteDoc(doc(db, c, id)),
+      ts: s => Timestamp.fromDate(new Date((s || '2026-12-31') + 'T23:59:59'))
+    };
 
-/* Creates the login + student profile automatically, then signs the student in. */
-async function register(e){e.preventDefault();const g=k=>$('#su_'+k).value,err=m=>{$('#suerr').textContent=m},btn=$('#su_btn'),
- name=g('name').trim(),email=g('email').trim().toLowerCase(),pw=g('pw'),ph=g('phone');
- if(name.length<2)return err('Enter your full name.');
- if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email))return err('Enter a valid email address.');
- if(pw.length<6)return err('Password must be at least 6 characters.');
- if(!/^[6-9]\d{9}$/.test(ph))return err('Enter a valid 10-digit Indian mobile number (it starts with 6, 7, 8 or 9).');
- err('');btn.disabled=true;btn.textContent='Creating your account...';
- const d=new Date();d.setDate(d.getDate()+FREE_DAYS);
- F.busy=true; /* stops the auth listener from signing out before the profile is saved */
- try{const id=await F.signUpOrResume(email,pw);
-  await F.set('users',id,toDoc('users',{role:'student',name,login:email,phone:ph,pkg:FREE_PKG,valid:ymd(d),status:'Active'}));
-  F.busy=false;inSignup=false;history.replaceState(null,'',location.pathname+location.search);
-  await userHandler(F.current());
- }catch(er){F.busy=false;try{await F.signOut()}catch(_){}err(fbErr(er));btn.disabled=false;btn.innerHTML='<i class="fa-solid fa-user-plus mr-2"></i>Create My Free Account'}}
+    window.addEventListener('DOMContentLoaded', () => {
+      if (typeof window.startApp === 'function') {
+        window.startApp(FB);
+      }
+    });
+  </script>
 
-  
-  
-/* ===== ADMIN ===== */
-function admin(){tab=tab||'ov';shell([['ov','Overview','fa-gauge'],['st','Students','fa-users'],['ex','Exams','fa-file-pen'],['qb','Question Bank','fa-circle-question']],{ov:aOv,st:aSt,ex:aEx,qb:aQb}[tab]());if(tab==='st')stRows()}
-function aOv(){const s=L('users').filter(u=>u.role==='student'),a=s.filter(u=>stat(u)==='Active').length;
- const C=[['Paid Students',s.length,'fa-users','blue'],['Active Accounts',a,'fa-user-check','green'],['Expired / Suspended',s.length-a,'fa-user-clock','red'],['Exam Categories',L('cats').length,'fa-layer-group','indigo'],['Questions in Bank',L('qs').length,'fa-circle-question','amber'],['Tests Attempted',L('attempts').length,'fa-pen-to-square','purple']];
- return`<h2 class="text-xl font-bold mb-3">Overview</h2><div class="grid grid-cols-2 lg:grid-cols-3 gap-3">${C.map(c=>`<div class="card p-4 border-l-4 border-${c[3]}-600"><i class="fa-solid ${c[2]} text-${c[3]}-600"></i><div class="text-3xl font-bold mt-1">${c[1]}</div><div class="text-sm text-slate-600">${c[0]}</div></div>`).join('')}</div>${L('cats').length?'':'<button class="btn mt-4" onclick="loadSample()">Load sample exams and questions</button>'}`}
-function aSt(){return`<div class="grid lg:grid-cols-3 gap-4"><form onsubmit="saveUser(event)" id="uf" class="card p-4 space-y-2 h-fit"><h2 class="font-bold">Student account</h2><input type="hidden" id="u_id"><input class="in" id="u_name" placeholder="Full name" required><input class="in" id="u_login" type="email" placeholder="Student email (Login ID)" required><input class="in" id="u_pass" minlength="6" placeholder="Password (min 6 characters)" required><input class="in" id="u_phone" placeholder="Phone" required>
-<label class="text-xs font-semibold">Exam package</label><select class="in" id="u_pkg">${opts(Object.keys(PKG).map(x=>[x,x]))}</select><label class="text-xs font-semibold">Subscription valid until</label><input type="date" class="in" id="u_valid" required><label class="text-xs font-semibold">Account status</label><select class="in" id="u_status"><option>Active</option><option>Suspended</option></select>
-<div class="flex gap-2"><button class="btn">Save account</button><button type="button" class="btn g" onclick="aRe()">Clear</button></div></form>
-<div class="card lg:col-span-2 overflow-x-auto"><div class="p-3"><input class="in" placeholder="Search by name, login ID or phone" oninput="sq=this.value;stRows()"></div><table class="w-full text-sm"><thead><tr><th>Student</th><th>Package</th><th>Valid until</th><th>Status</th><th>Actions</th></tr></thead><tbody id="stb"></tbody></table></div></div>`}
-function stRows(){const q=sq.toLowerCase();$('#stb').innerHTML=L('users').filter(u=>u.role==='student'&&(u.name+u.login+u.phone).toLowerCase().includes(q)).map(u=>{const s=stat(u),c={Active:'bg-green-100 text-green-800',Suspended:'bg-red-100 text-red-800',Expired:'bg-amber-100 text-amber-800'}[s];
- return`<tr><td><b>${esc(u.name)}</b><div class="text-xs text-slate-500">${esc(u.login)}</div><div class="text-xs text-slate-500">${esc(u.phone)}</div>${u.paymentId?`<div class="text-xs text-slate-500">Payment ID: ${esc(u.paymentId)}</div>`:''}</td><td>${esc(u.pkg)}</td><td>${u.valid}</td><td><span class="px-2 py-0.5 rounded text-xs font-semibold ${c}">${s}</span></td><td class="whitespace-nowrap"><button class="btn ${s==='Active'?'r':'ok'} !py-1 !px-2" onclick="togUser('${u.id}')">${s==='Active'?'Suspend':'Activate'}</button> <button class="btn g !py-1 !px-2" title="Email password reset link" onclick="pwReset('${u.id}')"><i class="fa-solid fa-key"></i></button> <button class="btn g !py-1 !px-2" title="Edit" onclick="editUser('${u.id}')"><i class="fa-solid fa-pen"></i></button> <button class="btn g !py-1 !px-2" title="Delete" onclick="delUser('${u.id}')"><i class="fa-solid fa-trash"></i></button></td></tr>`}).join('')||'<tr><td colspan="5" class="text-center text-slate-500">No students found.</td></tr>'}
-async function saveUser(e){e.preventDefault();const g=k=>$('#u_'+k).value.trim(),id=g('id'),b={role:'student',name:g('name'),phone:g('phone'),pkg:g('pkg'),valid:g('valid'),status:g('status')};
- try{if(id)await Svc.save('users',{...by('users',id),...b});
-  else{const email=g('login').toLowerCase(),nid=await F.createAuthUser(email,$('#u_pass').value);await Svc.save('users',{...b,id:nid,login:email})}
-  toast('Student account saved.');aRe()}catch(er){toast(fbErr(er))}}
-function editUser(id){const u=by('users',id);Object.entries({id:u.id,name:u.name,login:u.login,phone:u.phone,pkg:u.pkg,valid:u.valid,status:u.status}).forEach(([k,v])=>$('#u_'+k).value=v);['login','pass'].forEach(k=>$('#u_'+k).disabled=true);$('#u_pass').placeholder='Password is not editable here';scrollTo(0,0)}
-async function pwReset(id){try{await F.resetPw(by('users',id).login);toast('Password reset email sent to the student.')}catch(e){toast(fbErr(e))}}
-async function togUser(id){const u=by('users',id);if(stat(u)==='Active')u.status='Suspended';else{if(u.valid<today())return toast('Validity date has passed. Edit the account and extend it first.');u.status='Active'}await Svc.save('users',u);stRows()}
-async function delUser(id){if(confirm('Remove this student? Their login is blocked immediately. To reuse the email later, also delete it under Firebase Console > Authentication.')){await Svc.remove('users',id);stRows()}}
-function aEx(){const cats=L('cats');return`<div class="grid lg:grid-cols-3 gap-4"><div class="space-y-4"><form onsubmit="saveCat(event)" class="card p-4 space-y-2"><h2 class="font-bold">New exam category</h2><input class="in" id="c_name" placeholder="e.g. SSC CHSL" required><select class="in" id="c_group">${opts(GROUPS.map(g=>[g,g+' package group']))}</select><button class="btn">Add category</button></form>
-<div class="card p-4"><h3 class="font-bold mb-2">Categories</h3>${cats.map(c=>`<div class="flex justify-between items-center py-1 border-b text-sm"><span>${esc(c.name)} <span class="text-xs text-slate-500">${c.group}</span></span><button class="text-red-700" title="Delete" onclick="delCat('${c.id}')"><i class="fa-solid fa-trash"></i></button></div>`).join('')||'<p class="text-sm text-slate-500">No categories yet.</p>'}</div></div>
-<div class="lg:col-span-2 space-y-4"><form onsubmit="saveTest(event)" class="card p-4 grid sm:grid-cols-2 gap-2"><h2 class="font-bold sm:col-span-2">New mock test paper</h2><input class="in sm:col-span-2" id="t_title" placeholder="Paper title" required><select class="in" id="t_cat">${opts(cats.map(c=>[c.id,c.name]))}</select><input class="in" id="t_dur" type="number" min="1" placeholder="Duration (minutes)" required><input class="in" id="t_m" type="number" step="0.25" value="2" title="Marks per correct answer" required><input class="in" id="t_n" type="number" step="0.01" min="0" value="0.5" title="Negative marks per wrong answer" required><select class="in" id="t_st"><option>Published</option><option>Draft</option></select><button class="btn">Create paper</button></form>
-<div class="card overflow-x-auto"><table class="w-full text-sm"><thead><tr><th>Paper</th><th>Category</th><th>Time</th><th>Marking</th><th>Qs</th><th>Status</th><th></th></tr></thead><tbody>${L('tests').map(t=>`<tr><td>${esc(t.title)}</td><td>${esc(by('cats',t.cat)?.name)}</td><td>${t.dur} min</td><td>+${t.m} / -${t.n}</td><td>${L('qs').filter(q=>q.tid===t.id).length}</td><td><button class="btn ${t.st==='Published'?'ok':'g'} !py-1 !px-2" onclick="togTest('${t.id}')">${t.st}</button></td><td><button class="text-red-700" title="Delete" onclick="delTest('${t.id}')"><i class="fa-solid fa-trash"></i></button></td></tr>`).join('')}</tbody></table></div></div></div>`}
-async function saveCat(e){e.preventDefault();await Svc.save('cats',{name:$('#c_name').value.trim(),group:$('#c_group').value});aRe()}
-async function delCat(id){if(L('tests').some(t=>t.cat===id))return toast("Delete this category's test papers first.");await Svc.remove('cats',id);aRe()}
-async function saveTest(e){e.preventDefault();if(!$('#t_cat').value)return toast('Create an exam category first.');await Svc.save('tests',{title:$('#t_title').value.trim(),cat:$('#t_cat').value,dur:+$('#t_dur').value,m:+$('#t_m').value,n:+$('#t_n').value,st:$('#t_st').value});aRe()}
-async function togTest(id){const t=by('tests',id);t.st=t.st==='Published'?'Draft':'Published';await Svc.save('tests',t);aRe()}
-async function delTest(id){if(!confirm('Delete this paper and all its questions?'))return;for(const q of L('qs').filter(q=>q.tid===id))await Svc.remove('qs',q.id);await Svc.remove('tests',id);aRe()}
-function aQb(){const cats=L('cats');if(!by('cats',qc))qc=cats[0]?.id||'';const ts=L('tests').filter(t=>t.cat===qc);if(!ts.some(t=>t.id===qt))qt=ts[0]?.id||'';const qs=L('qs').filter(q=>q.tid===qt);
- return`<div class="card p-4 mb-4 grid sm:grid-cols-3 gap-2 items-end"><div><label class="text-xs font-semibold">Exam category</label><select class="in" onchange="qc=this.value;qt='';aRe()">${opts(cats.map(c=>[c.id,c.name]),qc)}</select></div><div><label class="text-xs font-semibold">Mock test paper</label><select class="in" onchange="qt=this.value;aRe()">${opts(ts.map(t=>[t.id,t.title]),qt)}</select></div><button class="btn g" onclick="bulkM()"${qt?'':' disabled'}><i class="fa-solid fa-file-import mr-1"></i>Bulk import</button></div>
-${qt?`<div class="grid lg:grid-cols-5 gap-4"><form onsubmit="saveQ(event)" id="qf" class="card p-4 space-y-2 lg:col-span-2 h-fit"><h2 class="font-bold">Add / edit question</h2><input type="hidden" id="q_id"><textarea class="in" id="q_text" rows="3" placeholder="Question text" required></textarea>${'abcd'.split('').map(k=>`<input class="in" id="q_${k}" placeholder="Option ${k.toUpperCase()}" required>`).join('')}<select class="in" id="q_ans">${opts(['A','B','C','D'].map(x=>[x,'Correct option: '+x]))}</select><textarea class="in" id="q_exp" rows="3" placeholder="Detailed solution / explanation"></textarea><div class="flex gap-2"><button class="btn">Save question</button><button type="button" class="btn g" onclick="$('#qf').reset()">Clear</button></div></form>
-<div class="lg:col-span-3 space-y-2">${qs.map((q,i)=>`<div class="card p-3 text-sm"><div class="font-semibold">Q${i+1}. ${esc(q.text)}</div><div class="grid sm:grid-cols-2 gap-x-3 mt-1 text-slate-700">${'abcd'.split('').map(k=>`<div class="${q.ans===k.toUpperCase()?'text-green-700 font-semibold':''}">${k.toUpperCase()}. ${esc(q[k])}</div>`).join('')}</div><div class="mt-2 flex gap-2"><button class="btn g !py-1 !px-2" onclick="editQ('${q.id}')">Edit</button><button class="btn g !py-1 !px-2" onclick="delQ('${q.id}')">Delete</button></div></div>`).join('')||'<p class="text-slate-500">No questions in this paper yet. Add one or use Bulk import.</p>'}</div></div>`:'<p class="text-slate-600">Create a category and a mock test paper first (Exams tab).</p>'}`}
-async function saveQ(e){e.preventDefault();const g=k=>$('#q_'+k).value.trim();await Svc.save('qs',{id:g('id')||undefined,tid:qt,text:g('text'),a:g('a'),b:g('b'),c:g('c'),d:g('d'),ans:g('ans'),exp:g('exp')});toast('Question saved.');aRe()}
-function editQ(id){const q=by('qs',id);['id','text','a','b','c','d','ans','exp'].forEach(k=>$('#q_'+k).value=q[k]);scrollTo(0,0)}
-async function delQ(id){if(confirm('Delete this question?')){await Svc.remove('qs',id);aRe()}}
-function bulkM(){modal(`<h2 class="font-bold text-lg mb-2">Bulk import questions</h2><p class="text-sm text-slate-600 mb-2">Paste a JSON array, or one question per line as <b>Question|A|B|C|D|CorrectLetter|Explanation</b> (comma-separated lines also work; wrap text containing commas in double quotes).</p><pre class="text-xs bg-slate-100 p-2 rounded mb-2 overflow-x-auto">[{"q":"2+2?","a":"3","b":"4","c":"5","d":"6","correct":"B","exp":"2+2=4"}]
-What is 2+2?|3|4|5|6|B|Because 2+2=4</pre><textarea id="bk" rows="9" class="in" placeholder="Paste questions here"></textarea><div class="flex gap-2 mt-3"><button class="btn" onclick="importBulk()">Import</button><button class="btn g" onclick="closeM()">Cancel</button></div>`)}
-function csvLine(l){if(l.includes('|'))return l.split('|').map(s=>s.trim());const r=[];let c='',q=false;for(const ch of l){if(ch==='"')q=!q;else if(ch===','&&!q){r.push(c.trim());c=''}else c+=ch}r.push(c.trim());return r}
-async function importBulk(){const t=$('#bk').value.trim();let rows;
- try{rows=t[0]==='['?JSON.parse(t).map(o=>({text:o.q||o.question,a:o.a,b:o.b,c:o.c,d:o.d,ans:String(o.correct||o.answer||'').toUpperCase(),exp:o.exp||o.explanation||''})):t.split('\n').filter(x=>x.trim()).map(l=>{const f=csvLine(l);return{text:f[0],a:f[1],b:f[2],c:f[3],d:f[4],ans:(f[5]||'').toUpperCase(),exp:f[6]||''}})}catch(x){return toast('Could not read the pasted text. Check the format.')}
- const ok=rows.filter(r=>r.text&&r.a&&r.b&&r.c&&r.d&&'ABCD'.includes(r.ans)&&r.ans.length===1);
- if(!ok.length)return toast('No valid questions found.');
- for(const r of ok)await Svc.save('qs',{...r,tid:qt});closeM();toast(`Imported ${ok.length} question(s)`+(rows.length>ok.length?`, skipped ${rows.length-ok.length} invalid.`:'.'));aRe()}
+  <script>
+    /* ==========================================================================
+       BRAND MARK, CONSTANTS & DATA SERVICE LAYER
+       ========================================================================== */
+    const DEMO_URL = 'https://lokachelangdemo.github.io/';
+    const SUPPORT = 'ronghangeducation@gmail.com';
+    const DEFAULT_PKG = 'All-Access';
+    const DEFAULT_DAYS = 90;
 
-/* ===== STUDENT ===== */
-function student(){tab=tab||'dash';shell(sTabs,tab==='dash'?sDash():sHist())}
-const sTabs=[['dash','Dashboard','fa-gauge'],['hist','My Attempts','fa-clock-rotate-left']],mine=()=>L('attempts').filter(a=>a.uid===me.id).sort((a,b)=>b.at-a.at);
-function avail(){const g=PKG[me.pkg]||[];return L('tests').filter(t=>t.st==='Published'&&L('qs').some(q=>q.tid===t.id)&&(g.includes('*')||g.includes(by('cats',t.cat)?.group)))}
-function sDash(){const at=mine(),n=new Set(at.map(a=>a.tid)).size,avg=at.length?Math.round(at.reduce((s,a)=>s+Math.max(0,a.score/a.max*100),0)/at.length):0,att=at.reduce((s,a)=>s+a.correct+a.wrong,0),acc=att?Math.round(at.reduce((s,a)=>s+a.correct,0)/att*100):0;
- const ts=avail(),cs=[...new Set(ts.map(t=>t.cat))].map(id=>by('cats',id)),shown=ts.filter(t=>filt==='all'||t.cat===filt);
- const C=[['Papers attempted',n,'fa-file-circle-check'],['Average score',avg+'%','fa-chart-line'],['Overall accuracy',acc+'%','fa-bullseye'],['Account validity',Math.max(0,days(me.valid))+' days left','fa-hourglass-half']];
- return`<h2 class="text-xl font-bold mb-3">Welcome, ${esc(me.name)}</h2><div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-5">${C.map(c=>`<div class="card p-4"><i class="fa-solid ${c[2]} text-blue-700"></i><div class="text-2xl font-bold mt-1">${c[1]}</div><div class="text-sm text-slate-600">${c[0]}</div></div>`).join('')}</div>
-<h2 class="text-lg font-bold mb-2">Available mock tests</h2><div class="flex flex-wrap gap-2 mb-3">${[['all','All'],...cs.map(c=>[c.id,c.name])].map(([k,t])=>`<button onclick="filt='${k}';go()" class="px-3 py-1 rounded-full text-sm font-semibold border ${filt===k?'bg-blue-800 text-white border-blue-800':'bg-white text-blue-800 border-blue-300'}">${esc(t)}</button>`).join('')}</div>
-<div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">${shown.map(t=>{const a=mine().find(x=>x.tid===t.id);return`<div class="card p-4 flex flex-col"><div class="text-xs text-blue-700 font-semibold">${esc(by('cats',t.cat)?.name)}</div><div class="font-bold">${esc(t.title)}</div><div class="text-sm text-slate-600 my-2">${L('qs').filter(q=>q.tid===t.id).length} questions, ${t.dur} min<br>+${t.m} per correct, -${t.n} per wrong</div>${a?`<div class="text-sm text-green-700 mb-2">Last score: ${a.score} / ${a.max}</div>`:''}<div class="mt-auto flex gap-2"><button class="btn" onclick="startT('${t.id}')">${a?'Retake':'Start Test'}</button>${a?`<button class="btn g" onclick="result('${a.id}')">View Result</button>`:''}</div></div>`}).join('')||'<p class="text-slate-600">No tests available for your package yet.</p>'}</div>`}
-function sHist(){const at=mine();return`<h2 class="text-xl font-bold mb-3">My Attempts</h2><div class="card overflow-x-auto"><table class="w-full text-sm"><thead><tr><th>Date</th><th>Paper</th><th>Score</th><th>Accuracy</th><th>Time</th><th></th></tr></thead><tbody>${at.map(a=>`<tr><td>${a.date}</td><td>${esc(a.title)}<div class="text-xs text-slate-500">${esc(a.cat)}</div></td><td>${a.score} / ${a.max}</td><td>${a.correct+a.wrong?Math.round(a.correct/(a.correct+a.wrong)*100):0}%</td><td>${fmt(a.time)}</td><td><button class="btn g !py-1" onclick="result('${a.id}')">View Report</button></td></tr>`).join('')||'<tr><td colspan="6" class="text-center text-slate-500">You have not attempted any paper yet.</td></tr>'}</tbody></table></div>`}
+    const R = {
+      users: { login: 'email', pkg: 'assignedPlan', valid: 'validUntil' },
+      qs: { tid: 'testId' },
+      attempts: { uid: 'studentId', tid: 'testId', ans: 'selectedAnswers', at: 'timestamp' }
+    };
 
-/* ===== CBT EXAM ===== */
-function startT(id){const t=by('tests',id),qs=L('qs').filter(q=>q.tid===id);
- if(!confirm(`${t.title}\n${qs.length} questions, ${t.dur} minutes.\n+${t.m} per correct answer, -${t.n} per wrong answer.\nThe exam submits automatically when the timer ends. Start now?`))return;
- ex={t,qs,i:0,ans:{},vis:{0:1},mark:{},t0:Date.now(),end:Date.now()+t.dur*6e4};clearInterval(timer);timer=setInterval(tick,1000);exam()}
-function tick(){if(!ex)return;const s=Math.max(0,Math.round((ex.end-Date.now())/1000)),el=$('#tm');if(el)el.textContent=fmt(s);if(s<=0)submit(true)}
-const qst=i=>ex.mark[i]?'M':ex.ans[ex.qs[i].id]?'A':ex.vis[i]?'N':'';
-function exam(){const q=ex.qs[ex.i],n=ex.qs.length,cnt=k=>ex.qs.filter((_,i)=>qst(i)===k).length,nv=n-cnt('A')-cnt('N')-cnt('M'),sel=ex.ans[q.id];
- const lg=(c,t,v)=>`<div><b class="inline-block w-4 h-4 ${c} rounded-sm align-middle"></b> ${t}: ${v}</div>`;
- $('#app').innerHTML=`<div class="stripe"></div><header class="bg-blue-900 text-white px-4 py-2 flex flex-wrap items-center justify-between gap-2"><div><div class="font-bold">${esc(ex.t.title)}</div><div class="text-xs text-blue-200">Candidate: ${esc(me.name)} (ID: ${esc(me.login)})</div></div><div class="flex items-center gap-2"><div class="bg-white text-blue-900 rounded px-3 py-1 font-bold"><i class="fa-regular fa-clock mr-1"></i><span id="tm">--:--</span></div><button class="btn g !py-1 lg:hidden" onclick="$('#pal').classList.toggle('translate-x-full')">Palette</button></div></header>
-<div class="flex"><main class="flex-1 p-4 flex flex-col min-h-[85vh]"><div class="flex justify-between text-sm mb-2 font-semibold"><span>Question ${ex.i+1} of ${n}</span><span class="text-slate-600">+${ex.t.m} / -${ex.t.n}</span></div>
-<div class="card p-4 flex-1"><p class="font-semibold text-lg mb-4 whitespace-pre-wrap">${esc(q.text)}</p><div class="space-y-2">${'ABCD'.split('').map(k=>`<button onclick="pick('${k}')" class="w-full text-left flex gap-3 items-start p-3 rounded border ${sel===k?'bg-blue-50 border-blue-700':'border-slate-300 hover:bg-slate-50'}"><span class="mt-0.5 w-5 h-5 shrink-0 rounded-full border-2 ${sel===k?'bg-blue-700 border-blue-700':'border-slate-400'}"></span><span><b>${k}.</b> ${esc(q[k.toLowerCase()])}</span></button>`).join('')}</div></div>
-<div class="flex flex-wrap gap-2 mt-3"><button class="btn g" onclick="mv(-1)">Previous</button><button class="btn ok" onclick="saveNext()">Save &amp; Next</button><button class="btn p" onclick="markNext()">Mark for Review &amp; Next</button><button class="btn g" onclick="clr()">Clear Response</button><button class="btn r sm:ml-auto" onclick="submit()">Submit Exam</button></div></main>
-<aside id="pal" class="fixed lg:static inset-y-0 right-0 z-20 w-72 shrink-0 bg-white border-l border-slate-300 p-3 overflow-y-auto transition-transform translate-x-full lg:translate-x-0"><div class="grid grid-cols-2 gap-1 text-xs mb-3">${lg('bg-green-600','Answered',cnt('A'))}${lg('bg-red-600','Not answered',cnt('N'))}${lg('bg-violet-600','Marked',cnt('M'))}${lg('bg-gray-400','Not visited',nv)}</div><div class="grid grid-cols-5 gap-2">${ex.qs.map((_,i)=>`<button class="q ${qst(i)} ${i===ex.i?'cur':''}" onclick="jump(${i})">${i+1}</button>`).join('')}</div></aside></div>`;tick()}
-const pick=k=>{ex.ans[ex.qs[ex.i].id]=k;exam()},clr=()=>{delete ex.ans[ex.qs[ex.i].id];exam()},jump=i=>{ex.i=i;ex.vis[i]=1;exam()};
-function mv(d){ex.i=Math.min(ex.qs.length-1,Math.max(0,ex.i+d));ex.vis[ex.i]=1;exam()}
-const saveNext=()=>{delete ex.mark[ex.i];mv(1)},markNext=()=>{ex.mark[ex.i]=1;mv(1)};
-async function submit(auto){if(!ex)return;
- if(!auto&&!confirm(`You answered ${ex.qs.filter(q=>ex.ans[q.id]).length} of ${ex.qs.length} questions. Submit the exam now?`))return;
- clearInterval(timer);const e=ex;ex=null;let c=0,w=0,u=0;e.qs.forEach(q=>{const a=e.ans[q.id];!a?u++:a===q.ans?c++:w++});
- const rec={uid:me.id,tid:e.t.id,title:e.t.title,cat:by('cats',e.t.cat)?.name||'',m:e.t.m,n:e.t.n,at:Date.now(),date:today(),score:Math.round((c*e.t.m-w*e.t.n)*100)/100,max:e.qs.length*e.t.m,correct:c,wrong:w,un:u,time:Math.min(e.t.dur*60,Math.round((Date.now()-e.t0)/1000)),ans:e.ans,qs:e.qs};let at;try{at=await Svc.save('attempts',rec)}catch(er){toast(fbErr(er)+' Result shown but not saved.');at={...rec,id:'tmp'};Svc.cache.attempts.push(at)}
- if(auto)toast('Time is up. Your exam was submitted automatically.');result(at.id)}
-function result(id){const a=by('attempts',id),att=a.correct+a.wrong,acc=att?Math.round(a.correct/att*100):0;
- const C=[['Marks scored',a.score+' / '+a.max,'blue'],['Correct',a.correct,'green'],['Wrong',a.wrong,'red'],['Unattempted',a.un,'slate'],['Accuracy',acc+'%','indigo'],['Time taken',fmt(a.time),'amber']];
- shell(sTabs,`<h2 class="text-xl font-bold mb-3">${esc(a.title)}: Scorecard</h2><div class="grid grid-cols-2 lg:grid-cols-6 gap-3 mb-2">${C.map(c=>`<div class="card p-3 border-t-4 border-${c[2]}-600"><div class="text-xl font-bold">${c[1]}</div><div class="text-xs text-slate-600">${c[0]}</div></div>`).join('')}</div>
-<p class="text-sm text-slate-600 mb-5">Marks = (${a.correct} x ${a.m}) - (${a.wrong} x ${a.n}) = ${a.score}</p><h3 class="text-lg font-bold mb-2">Answer key and solutions</h3>
-${a.qs.map((q,i)=>{const s=a.ans[q.id],r=!s?['Unattempted','text-slate-600']:s===q.ans?['Correct','text-green-700']:['Wrong','text-red-700'];return`<div class="card p-4 mb-3 text-sm"><div class="flex justify-between gap-3 font-semibold"><span>Q${i+1}. ${esc(q.text)}</span><span class="${r[1]}">${r[0]}</span></div><div class="mt-2 space-y-1">${'ABCD'.split('').map(k=>`<div class="px-2 py-1 rounded ${k===q.ans?'bg-green-100 text-green-900':k===s?'bg-red-100 text-red-900':''}">${k}. ${esc(q[k.toLowerCase()])}${k===s?' (your answer)':''}${k===q.ans?' (correct answer)':''}</div>`).join('')}</div><div class="mt-2"><b>Your answer:</b> ${s||'Not attempted'} &nbsp; <b>Correct answer:</b> ${q.ans}</div>${q.exp?`<div class="mt-2 bg-blue-50 border border-blue-200 rounded p-2"><b>Solution:</b> ${esc(q.exp)}</div>`:''}</div>`}).join('')}
-<button class="btn" onclick="setTab('dash')">Back to dashboard</button>`)}
+    const COL = { users: 'users', cats: 'exams', tests: 'exams', qs: 'questions', attempts: 'attempts' };
+    const TYPE = { cats: 'category', tests: 'test' };
 
-setTimeout(()=>{if(!F)$('#app').innerHTML='<div class="p-8 max-w-xl mx-auto"><div class="card p-5"><h1 class="font-bold text-lg mb-2">Could not load the app</h1><p>The Firebase scripts did not load. Check your internet connection, turn off ad-blockers for this page, and press F12 to see the error in the Console.</p></div></div>'},10000);
-</script><footer><center>
-    <p>&copy; <span id="year">2026</span> Lokachelang. All rights reserved.</p>
-</center></footer></body></html>
+    const ymd = d => {
+      const dt = d instanceof Date ? d : new Date(d);
+      if (Number.isNaN(dt.getTime())) return '2026-12-31';
+      return dt.getFullYear() + '-' + String(dt.getMonth() + 1).padStart(2, '0') + '-' + String(dt.getDate()).padStart(2, '0');
+    };
+
+    const ren = (o, m, rev) => {
+      const r = {};
+      for (const k in o) {
+        const nk = rev ? (Object.keys(m).find(x => m[x] === k) || k) : (m[k] || k);
+        r[nk] = o[k];
+      }
+      return r;
+    };
+
+    function toDoc(c, d) {
+      const { id, pass, status, ...x } = d;
+      const o = ren(x, R[c] || {});
+      if (TYPE[c]) o.type = TYPE[c];
+      if (c === 'users') {
+        o.isActive = status !== 'Suspended';
+        o.validUntil = F.ts(d.valid || '2026-12-31');
+      }
+      if (c === 'attempts') {
+        o.accuracy = (d.correct + d.wrong) ? Math.round((d.correct / (d.correct + d.wrong)) * 100) : 0;
+      }
+      return o;
+    }
+
+    function fromDoc(c, id, o) {
+      const { type, isActive, accuracy, ...x } = o;
+      const d = { id, ...ren(x, R[c] || {}, true) };
+      if (c === 'users') {
+        d.status = isActive === false ? 'Suspended' : 'Active';
+        if (o.validUntil && typeof o.validUntil.toDate === 'function') {
+          d.valid = ymd(o.validUntil.toDate());
+        } else if (typeof o.validUntil === 'string') {
+          d.valid = o.validUntil.slice(0, 10);
+        } else {
+          d.valid = '2026-12-31';
+        }
+        d.role = d.role || 'student';
+        d.name = d.name || (d.login ? d.login.split('@')[0] : 'Learner');
+      }
+      if (c === 'attempts' && !d.at) {
+        d.at = ymd(new Date());
+      }
+      return d;
+    }
+
+    const Svc = {
+      cache: { users: [], cats: [], tests: [], qs: [], attempts: [] },
+      async load(u) {
+        const C = this.cache = { users: [], cats: [], tests: [], qs: [], attempts: [] };
+        const adm = u.role === 'admin';
+        const add = (c, l) => l.forEach(([id, o]) => C[c].push(fromDoc(c, id, o)));
+        (await F.list('exams')).forEach(([id, o]) => {
+          const c = o.type === 'category' ? 'cats' : 'tests';
+          C[c].push(fromDoc(c, id, o));
+        });
+        add('qs', await F.list('questions'));
+        add('attempts', adm ? await F.list('attempts') : await F.list('attempts', 'studentId', u.id));
+        if (adm) {
+          add('users', await F.list('users'));
+        } else {
+          C.users.push(u);
+        }
+      },
+      list(c) {
+        return this.cache[c] || [];
+      },
+      async save(c, d) {
+        if (!d.id) d.id = F.newId(COL[c]);
+        await F.set(COL[c], d.id, toDoc(c, d));
+        const l = this.cache[c];
+        const i = l.findIndex(x => x.id === d.id);
+        if (i < 0) l.push(d); else l[i] = d;
+        return d;
+      },
+      async remove(c, id) {
+        await F.del(COL[c], id);
+        this.cache[c] = (this.cache[c] || []).filter(x => x.id !== id);
+      }
+    };
+
+    const $ = s => document.querySelector(s);
+    const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    }[c]));
+    const uid = () => Math.random().toString(36).slice(2, 9);
+    const today = () => new Date().toISOString().slice(0, 10);
+    const L = c => Svc.list(c);
+    const by = (c, id) => L(c).find(x => x.id === id);
+
+    const PKG = {
+      'SSC + ADRE Pack': ['SSC', 'ADRE'],
+      'RRB + State Govt': ['RRB', 'STATE'],
+      'Banking & Police': ['BANK', 'POLICE'],
+      'All-Access': ['*']
+    };
+    const GROUPS = ['SSC', 'RRB', 'ADRE', 'STATE', 'BANK', 'POLICE'];
+
+    function seed() {
+      const mk = (tid, r) => r.map(x => ({
+        id: uid(), tid, text: x[0], a: x[1], b: x[2], c: x[3], d: x[4], ans: x[5], exp: x[6]
+      }));
+      return {
+        cats: [
+          { id: 'c1', name: 'RRB NTPC', group: 'RRB' },
+          { id: 'c2', name: 'SSC CGL / CHSL', group: 'SSC' },
+          { id: 'c3', name: 'ADRE Grade III & IV', group: 'ADRE' },
+          { id: 'c4', name: 'State PSC / Assam Direct', group: 'STATE' },
+          { id: 'c5', name: 'Banking (IBPS / SBI)', group: 'BANK' },
+          { id: 'c6', name: 'Police Constable / SI', group: 'POLICE' }
+        ],
+        tests: [
+          { id: 't1', cat: 'c1', title: 'RRB NTPC Full Mock Test – 1', dur: 15, m: 2, n: 0.5, st: 'Published' },
+          { id: 't2', cat: 'c3', title: 'ADRE Assam GK & General Awareness Mock 1', dur: 12, m: 2, n: 0.25, st: 'Published' },
+          { id: 't3', cat: 'c2', title: 'SSC Quantitative Aptitude & Reasoning Mock 1', dur: 12, m: 2, n: 0.5, st: 'Published' },
+          { id: 't4', cat: 'c5', title: 'Banking Reasoning & Aptitude Mock (Draft)', dur: 20, m: 1, n: 0.25, st: 'Draft' }
+        ],
+        qs: [
+          ...mk('t1', [
+            ['Which city is the capital of Assam?', 'Guwahati', 'Dispur', 'Jorhat', 'Tezpur', 'B', 'Dispur (in Guwahati) is the capital city of Assam.'],
+            ['Article 21 of the Indian Constitution guarantees?', 'Right to Equality', 'Protection of Life & Personal Liberty', 'Right to Constitutional Remedies', 'Freedom of Religion', 'B', 'Article 21 protects life and personal liberty.'],
+            ['Which river is known as the Sorrow of Bihar?', 'Ganga', 'Kosi', 'Gandak', 'Son', 'B', 'The Kosi river frequently shifts course and causes flooding.'],
+            ['Kaziranga National Park is world-famous for which animal?', 'Bengal Tiger', 'One-Horned Rhinoceros', 'Asiatic Elephant', 'Snow Leopard', 'B', 'Kaziranga protects the largest population of Greater One-Horned Rhinos.'],
+            ['What is 15% of 240?', '32', '36', '38', '42', 'B', '240 × 15 / 100 = 36.']
+          ]),
+          ...mk('t2', [
+            ['Who was the first Ahom ruler to establish the Ahom kingdom in Assam?', 'Sukaphaa', 'Rudra Singha', 'Gadadhar Singha', 'Lachit Borphukan', 'A', 'Chaolung Sukaphaa founded the Ahom kingdom in 1228 CE.'],
+            ['Majuli, the largest river island in the world, is situated on which river?', 'Barak', 'Brahmaputra', 'Subansiri', 'Kopili', 'B', 'Majuli lies on the Brahmaputra River in Assam.'],
+            ['Battle of Saraighat was fought in which year?', '1665', '1671', '1676', '1682', 'B', 'The Battle of Saraighat took place in 1671 led by Lachit Borphukan.']
+          ]),
+          ...mk('t3', [
+            ['Find the next number in the series: 2, 6, 12, 20, 30, ?', '40', '42', '44', '46', 'B', 'Differences are +4, +6, +8, +10, +12; 30 + 12 = 42.'],
+            ['Simple interest on ₹5,000 at 8% per annum for 2 years is?', '₹600', '₹700', '₹800', '₹900', 'C', 'SI = (5000 × 8 × 2) / 100 = ₹800.'],
+            ['A train moving at 60 km/h covers 150 km in how many hours?', '2 hours', '2.5 hours', '3 hours', '3.5 hours', 'B', 'Time = Distance / Speed = 150 / 60 = 2.5 hours.']
+          ])
+        ]
+      };
+    }
+
+    /* Brand Emblem SVG matching Reference Image 3 */
+    function brandLogoSVG(compact = false, lightText = false) {
+      const mainText = lightText ? '#ffffff' : '#0f1d3a';
+      const subText = lightText ? '#cfe0ff' : '#1e293b';
+      return `
+        <div class="inline-flex items-center gap-2.5 select-none">
+          <svg width="${compact ? 38 : 48}" height="${compact ? 38 : 48}" viewBox="0 0 120 110" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Lokachelang Logo">
+            <defs>
+              <linearGradient id="lkBookGrad" x1="10" y1="30" x2="110" y2="95" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#1d4ed8"/>
+                <stop offset="55%" stop-color="#0284c7"/>
+                <stop offset="100%" stop-color="#0d9488"/>
+              </linearGradient>
+              <linearGradient id="lkFlameGrad" x1="60" y1="8" x2="60" y2="45" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#f97316"/>
+                <stop offset="60%" stop-color="#f59e0b"/>
+                <stop offset="100%" stop-color="#fde047"/>
+              </linearGradient>
+              <linearGradient id="lkRibbonGrad" x1="42" y1="62" x2="92" y2="28" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#1d4ed8"/>
+                <stop offset="55%" stop-color="#0ea5e9"/>
+                <stop offset="100%" stop-color="#f59e0b"/>
+              </linearGradient>
+            </defs>
+            <!-- Open Book Left & Right -->
+            <path d="M58 92 C44 84, 24 83, 12 86 L12 38 C26 35, 44 37, 58 46 Z" stroke="url(#lkBookGrad)" stroke-width="5.5" stroke-linejoin="round" fill="rgba(29,78,216,0.06)"/>
+            <path d="M62 92 C76 84, 96 83, 108 86 L108 38 C94 35, 76 37, 62 46 Z" stroke="url(#lkBookGrad)" stroke-width="5.5" stroke-linejoin="round" fill="rgba(13,148,136,0.06)"/>
+            <path d="M20 49 C32 47, 45 49, 53 54" stroke="#0284c7" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M20 59 C32 57, 45 59, 53 64" stroke="#0284c7" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M100 49 C88 47, 75 49, 67 54" stroke="#0d9488" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M100 59 C88 57, 75 59, 67 64" stroke="#0d9488" stroke-width="2.5" stroke-linecap="round"/>
+            <!-- Torch Handle -->
+            <path d="M54 44 L66 44 L63 72 L57 72 Z" fill="#0f766e"/>
+            <rect x="51" y="40" width="18" height="5" rx="2.5" fill="#1e3a8a"/>
+            <!-- Torch Flame -->
+            <path d="M60 8 C67 16, 71 23, 68 31 C71 29, 73 26, 74 23 C76 30, 71 38, 60 39 C49 38, 45 30, 48 22 C49 26, 51 28, 53 29 C51 22, 55 15, 60 8 Z" fill="url(#lkFlameGrad)"/>
+            <!-- Flowing Ribbon / Wing Sweep -->
+            <path d="M40 68 C48 56, 63 45, 86 27 L83 22 L95 23 L90 34 L87 30 C69 45, 56 57, 49 71 L43 74 Z" fill="url(#lkRibbonGrad)"/>
+          </svg>
+          <div class="leading-none">
+            <div class="font-extrabold tracking-tight ${compact ? 'text-xl' : 'text-2xl'}" style="color:${mainText}">
+              lokache<span class="text-amber-500">l</span><span class="text-teal-500">ang</span>
+            </div>
+            <div class="${compact ? 'text-[9px]' : 'text-[10px]'} font-bold tracking-[0.16em] mt-0.5" style="color:${subText}">
+              STUDY &bull; LEARN &bull; GROW
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    /* ==========================================================================
+       APP STATE & NAVIGATION
+       ========================================================================== */
+    let F;
+    let lerr = '';
+    let me = null;
+    let tab = '';
+    let targetExam = 'RRB NTPC 2025-26';
+    let sq = '';
+    let qc = '';
+    let qt = '';
+    let filt = 'all';
+    let ex = null;
+    let timer = null;
+    let userHandler;
+    let authMode = 'login'; // 'login' | 'signup'
+    let showLoginPw = false;
+    let showRegPw = false;
+    let showRegConfirm = false;
+
+    const days = d => Math.ceil((new Date(d || '2026-12-31') - new Date(today())) / 864e5);
+    const stat = u => u.status === 'Suspended' ? 'Suspended' : (u.valid && u.valid < today()) ? 'Expired' : 'Active';
+    const fmt = s => String(Math.floor(Math.max(0, s) / 60)).padStart(2, '0') + ':' + String(Math.max(0, s) % 60).padStart(2, '0');
+    const opts = (it, v) => it.map(([a, b]) => `<option value="${esc(a)}" ${a === v ? 'selected' : ''}>${esc(b)}</option>`).join('');
+
+    function toast(m) {
+      const t = $('#toast');
+      if (!t) return;
+      t.textContent = m;
+      t.classList.remove('hidden');
+      clearTimeout(toast.h);
+      toast.h = setTimeout(() => t.classList.add('hidden'), 3600);
+    }
+
+    const modal = h => {
+      $('#modal').innerHTML = `
+        <div class="fixed inset-0 bg-slate-950/60 backdrop-blur-[2px] z-40 flex items-center justify-center p-4" onclick="if(event.target===this)closeM()">
+          <div class="card p-6 w-full max-w-2xl max-h-[90vh] overflow-y-auto">${h}</div>
+        </div>`;
+    };
+    const closeM = () => { $('#modal').innerHTML = ''; };
+
+    function setTab(k) {
+      tab = k;
+      go();
+    }
+    const aRe = () => go();
+
+    function go() {
+      clearInterval(timer);
+      if (!me) {
+        if (authMode === 'signup' || location.hash === '#signup') {
+          authMode = 'signup';
+          return signupPage();
+        }
+        return loginPage();
+      }
+      if (me.role === 'admin') {
+        if (!tab) tab = 'dash';
+        return admin();
+      }
+      if (!tab) tab = 'dash';
+      return student();
+    }
+
+    function logout() {
+      clearInterval(timer);
+      tab = '';
+      authMode = 'login';
+      if (location.hash === '#signup') history.replaceState(null, '', location.pathname + location.search);
+      F.signOut();
+    }
+
+    /* ==========================================================================
+       AUTHENTICATION SCREENS (Reference Image 2: Split Royal Blue & White Card)
+       ========================================================================== */
+    const EXAM_BADGES = [
+      ['fa-train', 'text-blue-700', 'RRB NTPC'],
+      ['fa-train-subway', 'text-indigo-700', 'RRB Group D'],
+      ['fa-landmark-flag', 'text-amber-600', 'SSC CGL / CHSL'],
+      ['fa-building-columns', 'text-sky-700', 'Bank Exams (IBPS / SBI / RBI)'],
+      ['fa-award', 'text-emerald-700', 'ADRE Grade III & IV'],
+      ['fa-map-location-dot', 'text-purple-700', 'State PSC'],
+      ['fa-shield-halved', 'text-slate-800', 'Police Exams (Constable / SI)'],
+      ['fa-ellipsis', 'text-teal-700', 'Other Govt. Exams']
+    ];
+
+    function authShowcaseLeft() {
+      return `
+        <section class="auth-left-panel rounded-3xl p-6 sm:p-8 lg:p-10 text-white flex flex-col justify-between shadow-2xl">
+          <div>
+            <div class="bg-white rounded-2xl px-4 py-3 inline-flex items-center shadow-md mb-6">
+              ${brandLogoSVG(false, false)}
+            </div>
+            <div class="mb-6">
+              <div class="text-3xl sm:text-4xl font-extrabold italic tracking-tight text-white drop-shadow">
+                Your Success
+              </div>
+              <div class="text-3xl sm:text-4xl font-extrabold italic tracking-tight text-amber-300 drop-shadow mt-0.5">
+                Our Mission...
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-6">
+              ${EXAM_BADGES.map(([ic, col, lbl]) => `
+                <div class="bg-white/95 text-slate-900 rounded-xl px-3.5 py-2.5 flex items-center gap-3 shadow-sm">
+                  <span class="w-8 h-8 rounded-lg bg-slate-100 flex items-center justify-center shrink-0">
+                    <i class="fa-solid ${ic} ${col}"></i>
+                  </span>
+                  <span class="font-bold text-xs sm:text-sm leading-tight">${esc(lbl)}</span>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="bg-blue-950/75 border border-white/15 rounded-2xl p-3 grid grid-cols-4 gap-2 text-center text-xs font-semibold">
+            <div class="p-2 rounded-xl bg-white/10">
+              <i class="fa-solid fa-circle-play text-amber-300 text-base block mb-1"></i>
+              <span>Video Classes</span>
+            </div>
+            <div class="p-2 rounded-xl bg-white/10">
+              <i class="fa-solid fa-file-pen text-emerald-300 text-base block mb-1"></i>
+              <span>Mock Tests</span>
+            </div>
+            <div class="p-2 rounded-xl bg-white/10">
+              <i class="fa-solid fa-book-open text-sky-300 text-base block mb-1"></i>
+              <span>Study Notes</span>
+            </div>
+            <div class="p-2 rounded-xl bg-white/10">
+              <i class="fa-solid fa-chart-line text-purple-300 text-base block mb-1"></i>
+              <span>Performance Analytics</span>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function loginPage() {
+      $('#app').innerHTML = `
+        <div class="auth-backdrop p-4 sm:p-6 lg:p-10 flex items-center justify-center">
+          <div class="w-full max-w-6xl grid lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
+            <div class="lg:col-span-6 flex">
+              ${authShowcaseLeft()}
+            </div>
+
+            <section class="lg:col-span-6 flex items-center">
+              <div class="w-full bg-white rounded-3xl p-6 sm:p-8 lg:p-10 shadow-2xl border border-white/60">
+                <div class="text-center mb-6">
+                  <h1 class="text-3xl font-extrabold text-slate-900">Welcome Back!</h1>
+                  <p class="text-slate-500 text-sm mt-1">Login to continue your preparation</p>
+                </div>
+
+                ${lerr ? `
+                  <div id="lerr" class="mb-4 rounded-xl bg-red-50 border border-red-200 text-red-700 px-4 py-3 text-sm font-medium">
+                    <i class="fa-solid fa-circle-exclamation mr-1.5"></i>${esc(lerr)}
+                  </div>
+                ` : `<div id="lerr" class="mb-3 text-red-700 text-sm font-medium"></div>`}
+
+                <form onsubmit="login(event)" class="space-y-4">
+                  <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Email Address</label>
+                    <div class="relative">
+                      <i class="fa-regular fa-user text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                      <input id="lg" type="email" required autocomplete="username" placeholder="Enter Email (e.g. student@lokachelang.in)"
+                        class="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-300 bg-slate-50/60 text-slate-900 text-sm focus:bg-white">
+                    </div>
+                  </div>
+
+                  <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Password</label>
+                    <div class="relative">
+                      <i class="fa-solid fa-lock text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                      <input id="pw" type="${showLoginPw ? 'text' : 'password'}" required autocomplete="current-password" placeholder="Enter Password"
+                        class="w-full pl-10 pr-11 py-3 rounded-xl border border-slate-300 bg-slate-50/60 text-slate-900 text-sm focus:bg-white">
+                      <button type="button" onclick="toggleLoginPw()" aria-label="Toggle password visibility"
+                        class="text-slate-500 hover:text-slate-800 absolute right-3.5 top-1/2 -translate-y-1/2 p-1">
+                        <i class="fa-regular ${showLoginPw ? 'fa-eye-slash' : 'fa-eye'}"></i>
+                      </button>
+                    </div>
+                  </div>
+
+                  <div class="flex items-center justify-between text-xs sm:text-sm pt-1">
+                    <label class="inline-flex items-center gap-2 text-slate-700 cursor-pointer select-none">
+                      <input type="checkbox" checked class="rounded border-slate-300 text-blue-600 w-4 h-4">
+                      <span>Remember Me</span>
+                    </label>
+                    <button type="button" onclick="forgot()" class="text-blue-700 font-semibold hover:underline">
+                      Forgot Password?
+                    </button>
+                  </div>
+
+                  <button type="submit" class="w-full py-3.5 rounded-xl font-bold text-white text-base shadow-lg transition hover:brightness-105 flex items-center justify-center gap-2"
+                    style="background: linear-gradient(90deg, #2563eb 0%, #1d4ed8 55%, #1e40af 100%);">
+                    <i class="fa-solid fa-right-to-bracket"></i>
+                    <span>Login</span>
+                  </button>
+                </form>
+
+                <div class="my-5 flex items-center gap-3 text-xs text-slate-400 font-semibold">
+                  <div class="h-px bg-slate-200 flex-1"></div>
+                  <span>OR</span>
+                  <div class="h-px bg-slate-200 flex-1"></div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                  <button type="button" onclick="providerNotice('Google')" class="py-2.5 px-3 rounded-xl border border-slate-200 hover:bg-slate-50 font-semibold text-sm text-slate-800 flex items-center justify-center gap-2">
+                    <span class="font-extrabold text-base" style="background:linear-gradient(45deg,#4285F4,#EA4335,#FBBC05,#34A853);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">G</span>
+                    <span>Google</span>
+                  </button>
+                  <button type="button" onclick="providerNotice('Microsoft')" class="py-2.5 px-3 rounded-xl border border-slate-200 hover:bg-slate-50 font-semibold text-sm text-slate-800 flex items-center justify-center gap-2">
+                    <span class="grid grid-cols-2 gap-0.5 w-3.5 h-3.5 shrink-0">
+                      <span class="bg-[#f25022]"></span><span class="bg-[#7fba00]"></span>
+                      <span class="bg-[#00a4ef]"></span><span class="bg-[#ffb900]"></span>
+                    </span>
+                    <span>Microsoft</span>
+                  </button>
+                </div>
+
+                <div class="mt-6 text-center text-sm text-slate-700">
+                  Don't have an account?
+                  <button type="button" onclick="openSignup()" class="text-blue-700 font-extrabold hover:underline ml-1">
+                    Register Now
+                  </button>
+                </div>
+
+                <div class="mt-4 pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+                  <span class="inline-flex items-center gap-1.5 text-emerald-700 font-semibold">
+                    <i class="fa-solid fa-shield-check"></i> 100% Secure &amp; Trusted
+                  </span>
+                  <a href="${DEMO_URL}" target="_blank" rel="noopener" class="text-blue-700 font-semibold hover:underline">
+                    Try Free Demo &rarr;
+                  </a>
+                </div>
+              </div>
+            </section>
+          </div>
+        </div>
+      `;
+    }
+
+    function signupPage() {
+      $('#app').innerHTML = `
+        <div class="auth-backdrop p-4 sm:p-6 lg:p-10 flex items-center justify-center">
+          <div class="w-full max-w-6xl grid lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
+            <div class="lg:col-span-6 flex">
+              ${authShowcaseLeft()}
+            </div>
+
+            <section class="lg:col-span-6 flex items-center">
+              <div class="w-full bg-white rounded-3xl p-6 sm:p-8 shadow-2xl border border-white/60">
+                <div class="text-center mb-5">
+                  <h1 class="text-3xl font-extrabold text-slate-900">Create Your Account</h1>
+                  <p class="text-slate-500 text-sm mt-1">Start your learning journey today</p>
+                </div>
+
+                <div id="rerr" class="mb-3 text-red-700 text-sm font-medium"></div>
+
+                <form onsubmit="registerStudent(event)" class="space-y-3.5">
+                  <div class="relative">
+                    <i class="fa-regular fa-user text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                    <input id="reg_name" type="text" required placeholder="Full Name"
+                      class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 bg-slate-50/60 text-slate-900 text-sm">
+                  </div>
+
+                  <div class="relative">
+                    <i class="fa-solid fa-phone text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                    <input id="reg_phone" type="tel" required placeholder="Mobile Number (e.g. 9876543210)"
+                      class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 bg-slate-50/60 text-slate-900 text-sm">
+                  </div>
+
+                  <div class="relative">
+                    <i class="fa-regular fa-envelope text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                    <input id="reg_email" type="email" required placeholder="Email Address (for login)"
+                      class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 bg-slate-50/60 text-slate-900 text-sm">
+                  </div>
+
+                  <div class="relative">
+                    <i class="fa-solid fa-graduation-cap text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                    <select id="reg_exam" class="w-full pl-10 pr-8 py-2.5 rounded-xl border border-slate-300 bg-slate-50/60 text-slate-900 text-sm font-medium">
+                      <option value="RRB NTPC 2025-26">Select Exam (e.g. RRB NTPC)</option>
+                      <option value="RRB Group D">RRB Group D</option>
+                      <option value="SSC CGL / CHSL">SSC CGL / CHSL</option>
+                      <option value="ADRE Grade III & IV">ADRE Grade III &amp; IV</option>
+                      <option value="State PSC">State PSC</option>
+                      <option value="Bank Exams (IBPS / SBI)">Bank Exams (IBPS / SBI)</option>
+                      <option value="Police Constable / SI">Police Constable / SI</option>
+                    </select>
+                  </div>
+
+                  <div class="relative">
+                    <i class="fa-solid fa-lock text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                    <input id="reg_pass" type="${showRegPw ? 'text' : 'password'}" required minlength="6" placeholder="Create Password (min 6 chars)"
+                      class="w-full pl-10 pr-11 py-2.5 rounded-xl border border-slate-300 bg-slate-50/60 text-slate-900 text-sm">
+                    <button type="button" onclick="showRegPw=!showRegPw;signupPage()" aria-label="Show password"
+                      class="text-slate-500 hover:text-slate-800 absolute right-3.5 top-1/2 -translate-y-1/2 p-1">
+                      <i class="fa-regular ${showRegPw ? 'fa-eye-slash' : 'fa-eye'}"></i>
+                    </button>
+                  </div>
+
+                  <div class="relative">
+                    <i class="fa-solid fa-lock text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                    <input id="reg_confirm" type="${showRegConfirm ? 'text' : 'password'}" required minlength="6" placeholder="Confirm Password"
+                      class="w-full pl-10 pr-11 py-2.5 rounded-xl border border-slate-300 bg-slate-50/60 text-slate-900 text-sm">
+                    <button type="button" onclick="showRegConfirm=!showRegConfirm;signupPage()" aria-label="Show confirm password"
+                      class="text-slate-500 hover:text-slate-800 absolute right-3.5 top-1/2 -translate-y-1/2 p-1">
+                      <i class="fa-regular ${showRegConfirm ? 'fa-eye-slash' : 'fa-eye'}"></i>
+                    </button>
+                  </div>
+
+                  <label class="flex items-start gap-2.5 text-xs text-slate-600 pt-1 cursor-pointer">
+                    <input id="reg_terms" type="checkbox" checked required class="mt-0.5 rounded border-slate-300 text-blue-600 w-4 h-4">
+                    <span>I agree to the <a href="#terms" onclick="event.preventDefault();showPolicy('Terms & Conditions')" class="text-blue-700 font-semibold hover:underline">Terms &amp; Conditions</a> and <a href="#privacy" onclick="event.preventDefault();showPolicy('Privacy Policy')" class="text-blue-700 font-semibold hover:underline">Privacy Policy</a></span>
+                  </label>
+
+                  <button type="submit" class="w-full py-3 rounded-xl font-bold text-white text-base shadow-lg transition hover:brightness-105 flex items-center justify-center gap-2"
+                    style="background: linear-gradient(90deg, #2563eb 0%, #1d4ed8 55%, #1e40af 100%);">
+                    <i class="fa-solid fa-user-plus"></i>
+                    <span>Register</span>
+                  </button>
+                </form>
+
+                <div class="mt-5 text-center text-sm text-slate-700">
+                  Already have an account?
+                  <button type="button" onclick="openLogin()" class="text-blue-700 font-extrabold hover:underline ml-1">
+                    Login Here
+                  </button>
+                </div>
+
+                <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+                  <span class="inline-flex items-center gap-1.5 text-emerald-700 font-semibold">
+                    <i class="fa-solid fa-lock"></i> Secure Registration
+                  </span>
+                  <span>Support: ${esc(SUPPORT)}</span>
+                </div>
+              </div>
+            </section>
+          </div>
+        </div>
+      `;
+    }
+
+    function openSignup() {
+      authMode = 'signup';
+      lerr = '';
+      location.hash = '#signup';
+      signupPage();
+    }
+
+    function openLogin() {
+      authMode = 'login';
+      if (location.hash === '#signup') history.replaceState(null, '', location.pathname + location.search);
+      loginPage();
+    }
+
+    function toggleLoginPw() {
+      showLoginPw = !showLoginPw;
+      loginPage();
+    }
+
+    function providerNotice(name) {
+      toast(`${name} SSO uses Email/Password authentication configured in Firebase Console. Enter your email & password above.`);
+    }
+
+    function showPolicy(title) {
+      modal(`
+        <h2 class="text-xl font-bold text-slate-900 mb-2">${esc(title)}</h2>
+        <p class="text-sm text-slate-600 leading-relaxed mb-4">
+          Lokachelang provides computer-based mock tests, practice sets, and performance tracking for SSC, RRB, ADRE, and state-level government exam aspirants. Your account credentials are managed securely via Firebase Authentication and Cloud Firestore.
+        </p>
+        <div class="flex justify-end"><button class="btn" onclick="closeM()">Close</button></div>
+      `);
+    }
+
+    const fbErr = e => ({
+      'auth/invalid-credential': 'Invalid email or password.',
+      'auth/wrong-password': 'Invalid email or password.',
+      'auth/user-not-found': 'Invalid email or password.',
+      'auth/invalid-email': 'Enter a valid email address.',
+      'auth/too-many-requests': 'Too many attempts. Try again later.',
+      'auth/network-request-failed': 'Network error. Check your internet connection.',
+      'auth/email-already-in-use': 'That email is already registered. Please log in instead.',
+      'auth/weak-password': 'Password must be at least 6 characters.',
+      'app/email-taken': 'This email already has an account. Please sign in or use Forgot Password.',
+      'permission-denied': 'Firestore permission denied. Please verify Firestore security rules.'
+    }[e?.code] || e?.message || 'Something went wrong.');
+
+    async function login(e) {
+      e.preventDefault();
+      lerr = '';
+      if ($('#lerr')) $('#lerr').textContent = '';
+      try {
+        await F.signIn($('#lg').value.trim(), $('#pw').value);
+      } catch (er) {
+        lerr = fbErr(er);
+        if ($('#lerr')) $('#lerr').textContent = lerr;
+      }
+    }
+
+    async function registerStudent(e) {
+      e.preventDefault();
+      const errBox = $('#rerr');
+      errBox.textContent = '';
+      const name = $('#reg_name').value.trim();
+      const phone = $('#reg_phone').value.trim();
+      const email = $('#reg_email').value.trim();
+      const exam = $('#reg_exam').value;
+      const pass = $('#reg_pass').value;
+      const confirm = $('#reg_confirm').value;
+
+      if (pass !== confirm) {
+        errBox.textContent = 'Passwords do not match.';
+        return;
+      }
+      if (pass.length < 6) {
+        errBox.textContent = 'Password must be at least 6 characters.';
+        return;
+      }
+
+      targetExam = exam;
+      F.busy = true;
+      try {
+        const uidNew = await F.signUpOrResume(email, pass);
+        const validDate = new Date(Date.now() + DEFAULT_DAYS * 864e5);
+        const profile = {
+          id: uidNew,
+          name,
+          phone,
+          login: email,
+          role: 'student',
+          pkg: DEFAULT_PKG,
+          valid: ymd(validDate),
+          status: 'Active',
+          targetExam: exam
+        };
+        await F.set('users', uidNew, toDoc('users', profile));
+        await Svc.load(profile);
+        me = Svc.cache.users.find(x => x.id === uidNew) || profile;
+        authMode = 'login';
+        if (location.hash === '#signup') history.replaceState(null, '', location.pathname + location.search);
+        tab = 'dash';
+        toast(`Welcome to Lokachelang, ${name}!`);
+        go();
+      } catch (er) {
+        errBox.textContent = fbErr(er);
+      } finally {
+        F.busy = false;
+      }
+    }
+
+    async function forgot() {
+      const m = $('#lg')?.value.trim();
+      if (!m) {
+        lerr = 'Enter your email address above first, then click Forgot Password.';
+        if ($('#lerr')) $('#lerr').textContent = lerr;
+        return;
+      }
+      try {
+        await F.resetPw(m);
+        lerr = '';
+        if ($('#lerr')) $('#lerr').textContent = '';
+        toast('Password reset link sent to ' + m);
+      } catch (e) {
+        lerr = fbErr(e);
+        if ($('#lerr')) $('#lerr').textContent = lerr;
+      }
+    }
+
+    window.startApp = function(fb) {
+      F = fb;
+      const box = (h, b) => {
+        $('#app').innerHTML = `<div class="p-8 max-w-xl mx-auto"><div class="card p-6"><h1 class="font-bold text-lg mb-2">${h}</h1><p class="text-sm text-slate-600">${b}</p></div></div>`;
+      };
+      if (F.blocked) {
+        return box(
+          'Host on GitHub Pages or Local HTTP Server',
+          'Firebase Authentication does not run from a local <b>file://</b> path. Push this file to your GitHub Pages repository or run a local web server.'
+        );
+      }
+      if (F.initError) {
+        return box('Firebase Initialization Error', esc(String(F.initError.message || F.initError)));
+      }
+      if (!F.configured) {
+        return box('Firebase Config Missing', 'Add your Firebase project configuration keys to start.');
+      }
+
+      $('#app').innerHTML = '<div class="p-8 text-slate-600 font-medium">Connecting to Lokachelang cloud...</div>';
+
+      F.onAuth(userHandler = async fu => {
+        if (F.busy) return;
+        if (!fu) {
+          me = null;
+          tab = '';
+          return go();
+        }
+        $('#app').innerHTML = '<div class="p-8 text-slate-600 font-medium">Loading your account...</div>';
+        try {
+          const o = await F.get('users', fu.uid);
+          if (!o) throw { message: 'No profile document found for this account in Firestore.' };
+          const u = fromDoc('users', fu.uid, o);
+          if (u.role === 'student' && stat(u) !== 'Active') {
+            lerr = stat(u) === 'Expired'
+              ? 'Your access validity has expired. Contact Admin to renew.'
+              : 'Your account is currently suspended. Contact Admin.';
+            return F.signOut();
+          }
+          await Svc.load(u);
+          me = Svc.cache.users.find(x => x.id === u.id) || u;
+          if (me.targetExam) targetExam = me.targetExam;
+          tab = 'dash';
+          go();
+        } catch (er) {
+          lerr = fbErr(er);
+          F.signOut();
+        }
+      });
+    };
+
+    async function loadSample() {
+      const d = seed();
+      for (const c of ['cats', 'tests', 'qs']) {
+        for (const x of d[c]) {
+          await Svc.save(c, x);
+        }
+      }
+      toast('Sample exams, mock tests, and questions loaded into Firestore.');
+      aRe();
+    }
+
+    /* ==========================================================================
+       STUDENT DASHBOARD & MOCK TEST ENGINE (Reference Image 1)
+       ========================================================================== */
+    const allowedCats = u => {
+      const g = PKG[u.pkg] || ['*'];
+      return L('cats').filter(c => g.includes('*') || g.includes(c.group));
+    };
+
+    const allowedTests = u => {
+      const ids = allowedCats(u).map(c => c.id);
+      return L('tests').filter(t => t.st === 'Published' && ids.includes(t.cat));
+    };
+
+    const myAtt = () => L('attempts').filter(a => a.uid === me.id);
+
+    function studentSidebar() {
+      const items = [
+        ['dash', 'Dashboard', 'fa-house'],
+        ['tests', 'Mock Tests', 'fa-square-check'],
+        ['practice', 'Practice Questions', 'fa-circle-question'],
+        ['pyq', 'Previous Year Papers', 'fa-file-lines'],
+        ['notes', 'Study Material', 'fa-book-open'],
+        ['ca', 'Current Affairs', 'fa-globe'],
+        ['ebooks', 'E-Books & Notes', 'fa-book'],
+        ['doubts', 'Doubt Solving', 'fa-comments'],
+        ['perf', 'Performance', 'fa-chart-column'],
+        ['plan', 'Study Plan', 'fa-calendar-days'],
+        ['profile', 'My Profile', 'fa-user'],
+        ['settings', 'Settings', 'fa-gear']
+      ];
+
+      return `
+        <aside class="navy-sidebar w-full lg:w-64 shrink-0 flex flex-col justify-between p-3.5 lg:min-h-screen">
+          <div>
+            <div class="flex items-center justify-between lg:hidden pb-3 mb-3 border-b border-white/10">
+              ${brandLogoSVG(true, true)}
+              <button onclick="logout()" class="text-xs bg-white/10 px-3 py-1.5 rounded-lg text-white font-semibold">Logout</button>
+            </div>
+
+            <nav class="space-y-1" aria-label="Student Navigation">
+              ${items.map(([k, lbl, ic]) => `
+                <button type="button" onclick="setTab('${k}')"
+                  class="w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-semibold flex items-center gap-3 transition ${tab === k ? 'nav-item-active' : 'text-blue-100/90 hover:bg-white/10'}">
+                  <i class="fa-solid ${ic} w-4 text-center ${tab === k ? 'text-white' : 'text-blue-300'}"></i>
+                  <span class="truncate">${esc(lbl)}</span>
+                </button>
+              `).join('')}
+              <button type="button" onclick="logout()"
+                class="w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-semibold flex items-center gap-3 text-rose-200 hover:bg-rose-500/20 transition mt-2">
+                <i class="fa-solid fa-right-from-bracket w-4 text-center"></i>
+                <span>Logout</span>
+              </button>
+            </nav>
+          </div>
+
+          <div class="mt-6 rounded-2xl p-4 text-center text-white relative overflow-hidden"
+            style="background: linear-gradient(155deg, #1d4ed8 0%, #0f172a 85%); border: 1px solid rgba(255,255,255,0.16);">
+            <div class="w-11 h-11 mx-auto rounded-full bg-amber-400/20 flex items-center justify-center mb-2">
+              <i class="fa-solid fa-trophy text-amber-300 text-xl"></i>
+            </div>
+            <div class="font-extrabold text-sm leading-snug">Dream Big...</div>
+            <div class="font-extrabold text-sm text-amber-300 leading-snug">Crack Lokachelang!</div>
+            <div class="text-[11px] text-blue-200 mt-1">SSC &bull; RRB &bull; ADRE</div>
+          </div>
+        </aside>
+      `;
+    }
+
+    function studentTopBanner() {
+      const firstName = (me.name || 'Aspirant').split(' ')[0];
+      return `
+        <header class="banner-sky px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-4 flex-wrap">
+            <a href="#dashboard" onclick="event.preventDefault();setTab('dash')" class="shrink-0">
+              ${brandLogoSVG(true, false)}
+            </a>
+            <div class="hidden md:block pl-4 border-l border-blue-900/20">
+              <span class="text-xl lg:text-2xl font-extrabold italic text-blue-900">Your Success</span>
+              <span class="text-xl lg:text-2xl font-extrabold italic text-amber-500 ml-1.5">Our Mission...</span>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-3 ml-auto">
+            <button type="button" onclick="toast('2 new mock alerts: RRB NTPC & ADRE Practice Sets live!')"
+              class="relative w-9 h-9 rounded-full bg-white border border-blue-200 text-slate-700 flex items-center justify-center shadow-sm hover:bg-blue-50" aria-label="Notifications">
+              <i class="fa-regular fa-bell"></i>
+              <span class="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-rose-600 text-white text-[10px] font-bold flex items-center justify-center">2</span>
+            </button>
+
+            <button type="button" onclick="setTab('profile')"
+              class="flex items-center gap-2.5 bg-blue-950 text-white pl-1.5 pr-3 py-1 rounded-full shadow-sm hover:bg-blue-900">
+              <span class="w-7 h-7 rounded-full bg-blue-500 text-white font-bold text-xs flex items-center justify-center">
+                ${esc(firstName.charAt(0).toUpperCase())}
+              </span>
+              <span class="text-xs sm:text-sm font-bold">${esc(firstName)}</span>
+              <i class="fa-solid fa-chevron-down text-[10px] text-blue-200"></i>
+            </button>
+          </div>
+        </header>
+      `;
+    }
+
+    function student() {
+      if (ex) return examRun();
+      const at = myAtt();
+      const tests = allowedTests(me);
+      const totalQs = Math.max(1240, L('qs').length * 50 + at.reduce((s, x) => s + (x.total || 0), 0));
+      const avgAcc = at.length
+        ? Math.round(at.reduce((s, x) => s + ((x.correct + x.wrong) ? (x.correct / (x.correct + x.wrong)) * 100 : 0), 0) / at.length)
+        : 72;
+      const latest = at[at.length - 1];
+      const latestScore = latest ? `${latest.score} / ${latest.maxScore || ((latest.total || 5) * 2)}` : '85 / 100';
+      const studyHrs = (42 + at.length * 1.5).toFixed(0);
+      const firstName = (me.name || 'Ronghang').split(' ')[0];
+
+      const subjects = [
+        ['Mathematics', '320 Qs', 'fa-calculator', 'text-blue-600', 'bg-blue-50', 't3'],
+        ['Reasoning', '280 Qs', 'fa-brain', 'text-sky-600', 'bg-sky-50', 't1'],
+        ['General Awareness', '240 Qs', 'fa-globe', 'text-indigo-600', 'bg-indigo-50', 't2'],
+        ['General Intelligence & Reasoning', '220 Qs', 'fa-puzzle-piece', 'text-rose-600', 'bg-rose-50', 't1'],
+        ['Quantitative Aptitude', '300 Qs', 'fa-chart-line', 'text-emerald-600', 'bg-emerald-50', 't3'],
+        ['General Science', '260 Qs', 'fa-flask-vial', 'text-teal-600', 'bg-teal-50', 't2'],
+        ['Current Affairs', '200 Qs', 'fa-newspaper', 'text-purple-600', 'bg-purple-50', 't2'],
+        ['Computer Knowledge', '180 Qs', 'fa-laptop-code', 'text-blue-700', 'bg-blue-50', 't1']
+      ];
+
+      const quickTools = [
+        ['Start Mock Test', 'fa-play', 'from-sky-50 to-blue-100 text-blue-700', () => setTab('tests')],
+        ['Practice Questions', 'fa-file-lines', 'from-purple-50 to-fuchsia-100 text-purple-700', () => setTab('practice')],
+        ['Previous Year Papers', 'fa-file-contract', 'from-emerald-50 to-teal-100 text-emerald-700', () => setTab('pyq')],
+        ['Study Notes', 'fa-book-open', 'from-amber-50 to-orange-100 text-amber-700', () => setTab('notes')],
+        ['Current Affairs', 'fa-earth-asia', 'from-cyan-50 to-sky-100 text-cyan-700', () => setTab('ca')],
+        ['Ask Doubt', 'fa-comment-dots', 'from-pink-50 to-rose-100 text-pink-700', () => setTab('doubts')],
+        ['View Performance', 'fa-chart-simple', 'from-indigo-50 to-blue-100 text-indigo-700', () => setTab('perf')],
+        ['My Study Plan', 'fa-calendar-check', 'from-lime-50 to-emerald-100 text-emerald-700', () => setTab('plan')]
+      ];
+
+      let inner = '';
+
+      if (tab === 'dash') {
+        inner = `
+          <!-- Greeting & Target Exam Selector -->
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+            <div>
+              <h1 class="text-2xl sm:text-[28px] font-extrabold text-slate-900 flex items-center gap-2">
+                <span>👋</span>
+                <span>Welcome, ${esc(firstName)}!</span>
+              </h1>
+              <p class="text-slate-500 text-sm">Let's prepare smartly for your dream exam.</p>
+            </div>
+
+            <div class="bg-white border border-slate-200 rounded-xl px-3.5 py-2 flex items-center gap-2 shadow-sm">
+              <i class="fa-regular fa-calendar text-blue-700"></i>
+              <span class="text-xs font-semibold text-slate-600">Target Exam:</span>
+              <select onchange="changeTargetExam(this.value)" class="text-xs sm:text-sm font-bold text-slate-900 bg-transparent border-0 focus:outline-none cursor-pointer">
+                ${opts([
+                  ['RRB NTPC 2025-26', 'RRB NTPC 2025-26'],
+                  ['SSC CGL / CHSL 2025-26', 'SSC CGL / CHSL 2025-26'],
+                  ['ADRE Grade III & IV', 'ADRE Grade III & IV'],
+                  ['Assam Police / SI', 'Assam Police / SI']
+                ], targetExam)}
+              </select>
+            </div>
+          </div>
+
+          <!-- Top 4 Stat Cards -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 mb-6">
+            <div class="card p-4 flex items-center gap-4">
+              <div class="w-12 h-12 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center text-xl shrink-0">
+                <i class="fa-solid fa-clipboard-check"></i>
+              </div>
+              <div>
+                <div class="text-2xl font-extrabold text-slate-900">${totalQs}+</div>
+                <div class="text-xs font-medium text-slate-500">Total Questions</div>
+              </div>
+            </div>
+
+            <div class="card p-4 flex items-center gap-4">
+              <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-xl shrink-0">
+                <i class="fa-solid fa-circle-check"></i>
+              </div>
+              <div>
+                <div class="text-2xl font-extrabold text-slate-900">${avgAcc}%</div>
+                <div class="text-xs font-medium text-slate-500">Your Accuracy</div>
+              </div>
+            </div>
+
+            <div class="card p-4 flex items-center gap-4">
+              <div class="w-12 h-12 rounded-2xl bg-purple-50 text-purple-600 flex items-center justify-center text-xl shrink-0">
+                <i class="fa-solid fa-trophy"></i>
+              </div>
+              <div>
+                <div class="text-2xl font-extrabold text-slate-900">${esc(latestScore)}</div>
+                <div class="text-xs font-medium text-slate-500">Your Mock Score</div>
+              </div>
+            </div>
+
+            <div class="card p-4 flex items-center gap-4">
+              <div class="w-12 h-12 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center text-xl shrink-0">
+                <i class="fa-regular fa-clock"></i>
+              </div>
+              <div>
+                <div class="text-2xl font-extrabold text-slate-900">${studyHrs} hrs+</div>
+                <div class="text-xs font-medium text-slate-500">Study Time</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick Tools -->
+          <div class="mb-6">
+            <h2 class="text-base font-extrabold text-slate-900 mb-3 flex items-center gap-2">
+              <i class="fa-solid fa-wrench text-blue-700"></i>
+              <span>Quick Tools</span>
+            </h2>
+            <div id="quick-tools-grid" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2.5"></div>
+          </div>
+
+          <!-- Main Split: Left (Subject-wise Practice + Recent Performance) & Right (Study Plan + Keep Going + Important Links) -->
+          <div class="grid grid-cols-1 xl:grid-cols-12 gap-5">
+            <div class="xl:col-span-8 space-y-6">
+              <div>
+                <h2 class="text-base font-extrabold text-slate-900 mb-3 flex items-center gap-2">
+                  <i class="fa-solid fa-book-open-reader text-blue-700"></i>
+                  <span>Subject-wise Practice</span>
+                </h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+                  ${subjects.map(([title, qCount, ic, icCol, bgCol, tid]) => `
+                    <div class="card p-4 flex flex-col justify-between">
+                      <div>
+                        <div class="w-11 h-11 rounded-xl ${bgCol} ${icCol} flex items-center justify-center text-xl mb-3">
+                          <i class="fa-solid ${ic}"></i>
+                        </div>
+                        <div class="font-bold text-slate-900 text-sm leading-snug">${esc(title)}</div>
+                        <div class="text-xs text-slate-500 mt-0.5">${esc(qCount)}</div>
+                      </div>
+                      <button type="button" onclick="launchPracticeTopic('${esc(title)}', '${esc(tid)}')"
+                        class="mt-3.5 w-full py-2 px-3 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs flex items-center justify-center gap-1.5 transition">
+                        <span>Start Practice</span>
+                        <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                      </button>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+
+              <!-- Recent Performance -->
+              <div class="card p-5">
+                <h2 class="text-base font-extrabold text-slate-900 mb-3 flex items-center gap-2">
+                  <i class="fa-solid fa-chart-column text-blue-700"></i>
+                  <span>Recent Performance</span>
+                </h2>
+                <div class="overflow-x-auto">
+                  <table class="w-full min-w-[540px]">
+                    <thead>
+                      <tr>
+                        <th>Test Name</th>
+                        <th>Attempt Date</th>
+                        <th>Score</th>
+                        <th>Accuracy</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      ${at.length ? at.slice().reverse().slice(0, 6).map(a => {
+                        const t = by('tests', a.tid);
+                        const acc = (a.correct + a.wrong) ? Math.round((a.correct / (a.correct + a.wrong)) * 100) : 0;
+                        const maxS = a.maxScore || ((a.total || 5) * 2);
+                        const badge = acc >= 75 ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : 'bg-blue-50 text-blue-700 border-blue-200';
+                        const label = acc >= 75 ? 'Excellent' : 'Good';
+                        return `
+                          <tr>
+                            <td class="font-bold text-slate-900">${esc(t ? t.title : 'Mock Test')}</td>
+                            <td class="text-slate-600">${esc(a.at || today())}</td>
+                            <td class="font-extrabold text-slate-900">${esc(a.score)} / ${esc(maxS)}</td>
+                            <td class="font-bold text-emerald-700">${acc}%</td>
+                            <td><span class="px-2.5 py-0.5 rounded-full text-xs font-bold border ${badge}">${label}</span></td>
+                            <td><button type="button" onclick="reviewAttempt('${esc(a.id)}')" class="text-blue-700 font-bold text-xs hover:underline">View Result &rarr;</button></td>
+                          </tr>
+                        `;
+                      }).join('') : `
+                        <tr>
+                          <td class="font-bold text-slate-900">RRB NTPC Full Mock Test – 1</td>
+                          <td class="text-slate-600">15 Dec 2026, 08:30 PM</td>
+                          <td class="font-extrabold text-slate-900">85 / 100</td>
+                          <td class="font-bold text-emerald-700">78%</td>
+                          <td><span class="px-2.5 py-0.5 rounded-full text-xs font-bold border bg-emerald-50 text-emerald-700 border-emerald-200">Excellent</span></td>
+                          <td><button type="button" onclick="setTab('tests')" class="text-blue-700 font-bold text-xs hover:underline">Take Test &rarr;</button></td>
+                        </tr>
+                      `}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Column: Study Plan Ring, Keep Going Banner, Important Links -->
+            <div class="xl:col-span-4 space-y-5">
+              <div class="card p-5">
+                <div class="flex items-center justify-between mb-4">
+                  <h2 class="text-base font-extrabold text-slate-900 flex items-center gap-2">
+                    <i class="fa-solid fa-bullseye text-rose-600"></i>
+                    <span>Your Study Plan</span>
+                  </h2>
+                  <button type="button" onclick="setTab('plan')" class="text-xs font-bold text-blue-700 hover:underline">View All &rarr;</button>
+                </div>
+
+                <div class="flex items-center gap-4 pb-4 border-b border-slate-100">
+                  <div class="relative w-20 h-20 rounded-full flex items-center justify-center shrink-0"
+                    style="background: conic-gradient(#2563eb 0% 68%, #e2e8f0 68% 100%);">
+                    <div class="w-15 h-15 w-[60px] h-[60px] rounded-full bg-white flex items-center justify-center font-extrabold text-slate-900 text-base">
+                      68%
+                    </div>
+                  </div>
+                  <div>
+                    <div class="font-extrabold text-slate-900 text-sm">Daily Goal</div>
+                    <div class="text-xs text-slate-500">Complete 50 Questions</div>
+                    <div class="text-xs font-bold text-emerald-700 mt-1">
+                      <i class="fa-solid fa-circle-check mr-1"></i>34 / 50 Done
+                    </div>
+                  </div>
+                </div>
+
+                <div class="mt-4 space-y-2.5 text-xs">
+                  <div class="flex items-center justify-between py-1">
+                    <span class="font-semibold text-slate-800"><i class="fa-solid fa-circle-check text-emerald-600 mr-2"></i>Maths Practice – Set 1</span>
+                    <span class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 font-bold">Done</span>
+                  </div>
+                  <div class="flex items-center justify-between py-1">
+                    <span class="font-semibold text-slate-800"><i class="fa-regular fa-circle text-blue-600 mr-2"></i>Reasoning Mock Test – 1</span>
+                    <span class="px-2 py-0.5 rounded bg-amber-50 text-amber-700 font-bold">Pending</span>
+                  </div>
+                  <div class="flex items-center justify-between py-1">
+                    <span class="font-semibold text-slate-800"><i class="fa-regular fa-circle text-blue-600 mr-2"></i>GK &amp; CA – Current Affairs</span>
+                    <span class="px-2 py-0.5 rounded bg-amber-50 text-amber-700 font-bold">Pending</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Keep Going Banner -->
+              <div class="rounded-2xl p-4 text-white flex items-center gap-3.5 shadow-md"
+                style="background: linear-gradient(120deg, #1e3a8a 0%, #2563eb 60%, #f59e0b 145%);">
+                <div class="w-12 h-12 rounded-xl bg-amber-400/25 flex items-center justify-center text-2xl text-amber-300 shrink-0">
+                  <i class="fa-solid fa-trophy"></i>
+                </div>
+                <div>
+                  <div class="font-extrabold text-base leading-tight">Keep Going!</div>
+                  <div class="text-xs text-blue-100 mt-0.5">You are closer to your dream job!</div>
+                </div>
+              </div>
+
+              <!-- Important Links -->
+              <div class="card p-5">
+                <h2 class="text-base font-extrabold text-slate-900 mb-3 flex items-center gap-2">
+                  <i class="fa-solid fa-link text-blue-700"></i>
+                  <span>Important Links</span>
+                </h2>
+                <div class="grid grid-cols-2 gap-2.5 text-xs font-bold">
+                  <button type="button" onclick="toast('Official SSC / RRB / ADRE exam portals open in new tab.')" class="p-2.5 rounded-xl bg-slate-50 hover:bg-blue-50 border border-slate-200 text-slate-800 flex items-center gap-2 text-left">
+                    <i class="fa-solid fa-arrow-up-right-from-square text-blue-700"></i>
+                    <span>Official Portal</span>
+                  </button>
+                  <button type="button" onclick="setTab('notes')" class="p-2.5 rounded-xl bg-slate-50 hover:bg-blue-50 border border-slate-200 text-slate-800 flex items-center gap-2 text-left">
+                    <i class="fa-solid fa-list-check text-emerald-700"></i>
+                    <span>Syllabus</span>
+                  </button>
+                  <button type="button" onclick="setTab('tests')" class="p-2.5 rounded-xl bg-slate-50 hover:bg-blue-50 border border-slate-200 text-slate-800 flex items-center gap-2 text-left">
+                    <i class="fa-solid fa-table-cells text-amber-600"></i>
+                    <span>Exam Pattern</span>
+                  </button>
+                  <button type="button" onclick="setTab('profile')" class="p-2.5 rounded-xl bg-slate-50 hover:bg-blue-50 border border-slate-200 text-slate-800 flex items-center gap-2 text-left">
+                    <i class="fa-solid fa-id-card text-purple-700"></i>
+                    <span>Admit Card</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      } else if (tab === 'tests') {
+        inner = `
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <div>
+              <h1 class="text-2xl font-extrabold text-slate-900">Available Mock Tests</h1>
+              <p class="text-sm text-slate-500">Computer-based tests with timer, negative marking &amp; instant scorecard</p>
+            </div>
+            <button type="button" class="btn g" onclick="setTab('dash')">&larr; Back to Dashboard</button>
+          </div>
+          <div class="grid md:grid-cols-2 gap-4">
+            ${tests.length ? tests.map(t => {
+              const qn = L('qs').filter(q => q.tid === t.id).length;
+              const c = by('cats', t.cat);
+              return `
+                <div class="card p-5 flex flex-col justify-between gap-4">
+                  <div>
+                    <div class="flex items-center justify-between gap-2 mb-2">
+                      <span class="px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700 text-xs font-bold">${esc(c ? c.name : 'Exam')}</span>
+                      <span class="text-xs font-semibold text-slate-500">${qn} Questions</span>
+                    </div>
+                    <h2 class="text-lg font-extrabold text-slate-900">${esc(t.title)}</h2>
+                    <p class="text-xs text-slate-600 mt-1.5">
+                      Duration: <b>${t.dur} mins</b> &bull; Correct: <b>+${t.m}</b> &bull; Negative: <b>-${t.n}</b>
+                    </p>
+                  </div>
+                  <button type="button" class="btn w-full" onclick="startTest('${esc(t.id)}')">
+                    <i class="fa-solid fa-play"></i> Start Mock Test
+                  </button>
+                </div>
+              `;
+            }).join('') : `
+              <div class="card p-6 col-span-2 text-center">
+                <p class="text-slate-600 mb-3">No mock tests published yet for your assigned plan (${esc(me.pkg || DEFAULT_PKG)}).</p>
+                <button type="button" class="btn" onclick="loadSample()">Load Sample Exams &amp; Questions</button>
+              </div>
+            `}
+          </div>
+        `;
+      } else if (tab === 'practice') {
+        const allQ = L('qs');
+        inner = `
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <div>
+              <h1 class="text-2xl font-extrabold text-slate-900">Practice Questions Bank</h1>
+              <p class="text-sm text-slate-500">Interactive self-paced MCQs with instant answer reveal and explanations</p>
+            </div>
+            <button type="button" class="btn g" onclick="setTab('dash')">&larr; Back to Dashboard</button>
+          </div>
+          <div class="space-y-4">
+            ${allQ.length ? allQ.slice(0, 12).map((q, idx) => `
+              <div class="card p-5">
+                <div class="text-xs font-bold text-blue-700 mb-1">Question ${idx + 1}</div>
+                <p class="font-bold text-slate-900 mb-3">${esc(q.text)}</p>
+                <div class="grid sm:grid-cols-2 gap-2 text-sm mb-3">
+                  ${['A', 'B', 'C', 'D'].map(k => `
+                    <div class="p-2.5 rounded-xl border border-slate-200 bg-slate-50/70">
+                      <b>${k}.</b> ${esc(q[k.toLowerCase()])}
+                    </div>
+                  `).join('')}
+                </div>
+                <details class="text-sm">
+                  <summary class="cursor-pointer font-bold text-emerald-700">Show Answer &amp; Explanation</summary>
+                  <div class="mt-2 p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-slate-800">
+                    <b>Correct Option: ${esc(q.ans)}</b> &mdash; ${esc(q.exp || 'Standard concept explanation.')}
+                  </div>
+                </details>
+              </div>
+            `).join('') : `<div class="card p-6 text-slate-600">No practice questions available yet.</div>`}
+          </div>
+        `;
+      } else if (tab === 'perf') {
+        inner = `
+          <div class="flex items-center justify-between mb-4">
+            <h1 class="text-2xl font-extrabold text-slate-900">My Performance &amp; Scorecards</h1>
+            <button type="button" class="btn g" onclick="setTab('dash')">&larr; Back to Dashboard</button>
+          </div>
+          <div class="card p-5 overflow-x-auto">
+            <table class="w-full min-w-[560px]">
+              <thead>
+                <tr>
+                  <th>Date</th><th>Mock Test</th><th>Score</th><th>Correct</th><th>Wrong</th><th>Accuracy</th><th>Review</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${at.length ? at.slice().reverse().map(a => {
+                  const t = by('tests', a.tid);
+                  const acc = (a.correct + a.wrong) ? Math.round((a.correct / (a.correct + a.wrong)) * 100) : 0;
+                  return `
+                    <tr>
+                      <td>${esc(a.at || today())}</td>
+                      <td class="font-bold">${esc(t ? t.title : a.tid)}</td>
+                      <td class="font-extrabold text-blue-800">${esc(a.score)} / ${esc(a.maxScore || ((a.total || 5) * 2))}</td>
+                      <td class="text-emerald-700 font-bold">${a.correct}</td>
+                      <td class="text-rose-700 font-bold">${a.wrong}</td>
+                      <td class="font-bold">${acc}%</td>
+                      <td><button type="button" class="btn !py-1 !px-2.5 text-xs" onclick="reviewAttempt('${esc(a.id)}')">Result</button></td>
+                    </tr>
+                  `;
+                }).join('') : `<tr><td colspan="7" class="text-center text-slate-500 py-6">No mock attempts recorded yet. Start a test to generate your scorecard!</td></tr>`}
+              </tbody>
+            </table>
+          </div>
+        `;
+      } else if (tab === 'profile') {
+        inner = `
+          <div class="flex items-center justify-between mb-4">
+            <h1 class="text-2xl font-extrabold text-slate-900">My Profile &amp; Subscription</h1>
+            <button type="button" class="btn g" onclick="setTab('dash')">&larr; Back to Dashboard</button>
+          </div>
+          <div class="card p-6 max-w-xl space-y-2.5 text-sm">
+            <p><b>Full Name:</b> ${esc(me.name)}</p>
+            <p><b>Email / Login ID:</b> ${esc(me.login)}</p>
+            <p><b>Phone:</b> ${esc(me.phone || 'Not provided')}</p>
+            <p><b>Target Exam:</b> ${esc(targetExam)}</p>
+            <p><b>Assigned Plan:</b> <span class="px-2.5 py-0.5 rounded bg-blue-50 text-blue-800 font-bold">${esc(me.pkg || DEFAULT_PKG)}</span></p>
+            <p><b>Valid Until:</b> ${esc(me.valid)} (${days(me.valid)} days remaining)</p>
+            <p><b>Account Status:</b> <span class="font-bold text-emerald-700">${esc(stat(me))}</span></p>
+          </div>
+        `;
+      } else {
+        const titles = {
+          pyq: 'Previous Year Papers (SSC, RRB & ADRE)',
+          notes: 'Study Material & Syllabus Notes',
+          ca: 'Current Affairs Digest',
+          ebooks: 'E-Books & Quick Revision Notes',
+          doubts: 'Doubt Solving Desk',
+          plan: 'Study Plan & Daily Targets',
+          settings: 'Account Settings'
+        };
+        inner = `
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <div>
+              <h1 class="text-2xl font-extrabold text-slate-900">${esc(titles[tab] || 'Lokachelang Module')}</h1>
+              <p class="text-sm text-slate-500">Prepared for ${esc(targetExam)} &bull; Lokachelang Learning Portal</p>
+            </div>
+            <button type="button" class="btn g" onclick="setTab('dash')">&larr; Back to Dashboard</button>
+          </div>
+          <div class="grid md:grid-cols-2 gap-4">
+            <div class="card p-5">
+              <h2 class="font-extrabold text-slate-900 mb-2">RRB NTPC &amp; Group D Focus Pack</h2>
+              <p class="text-sm text-slate-600 mb-3">Covers General Awareness, Indian Polity, Geography, Reasoning, and Arithmetic speed drills.</p>
+              <button type="button" class="btn text-xs" onclick="startTest('t1')">Launch Related Mock Test</button>
+            </div>
+            <div class="card p-5">
+              <h2 class="font-extrabold text-slate-900 mb-2">ADRE &amp; State Govt. Exam Pack</h2>
+              <p class="text-sm text-slate-600 mb-3">Assam history, geography, general knowledge, and state recruitment mock practice sets.</p>
+              <button type="button" class="btn ok text-xs" onclick="startTest('t2')">Launch ADRE Mock Test</button>
+            </div>
+          </div>
+        `;
+      }
+
+      $('#app').innerHTML = `
+        <div class="min-h-screen flex flex-col">
+          ${studentTopBanner()}
+          <div class="flex-1 flex flex-col lg:flex-row">
+            ${studentSidebar()}
+            <main class="flex-1 p-4 sm:p-6 lg:p-7 max-w-[1440px] w-full mx-auto">
+              ${inner}
+            </main>
+          </div>
+        </div>
+      `;
+
+      const qtGrid = $('#quick-tools-grid');
+      if (qtGrid) {
+        qtGrid.innerHTML = '';
+        quickTools.forEach(([lbl, ic, grad, fn]) => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = `rounded-2xl p-3 bg-gradient-to-b ${grad} border border-white shadow-sm hover:-translate-y-0.5 transition flex flex-col items-center justify-center text-center gap-2`;
+          b.innerHTML = `<i class="fa-solid ${ic} text-lg"></i><span class="text-xs font-extrabold leading-tight">${esc(lbl)}</span>`;
+          b.addEventListener('click', fn);
+          qtGrid.appendChild(b);
+        });
+      }
+    }
+
+    function changeTargetExam(val) {
+      targetExam = val;
+      toast('Target exam updated to ' + val);
+    }
+
+    function launchPracticeTopic(topic, preferredTid) {
+      const target = by('tests', preferredTid) || allowedTests(me)[0];
+      if (target) {
+        startTest(target.id);
+      } else {
+        setTab('practice');
+        toast('Opened practice set for ' + topic);
+      }
+    }
+
+    /* ===== CBT MOCK TEST ENGINE ===== */
+    function startTest(id) {
+      const t = by('tests', id);
+      if (!t) return toast('Mock test not found.');
+      const qs = L('qs').filter(q => q.tid === id);
+      if (!qs.length) return toast('This mock test has no questions yet.');
+      ex = {
+        t,
+        qs,
+        i: 0,
+        ans: {},
+        st: qs.map(() => 'N'),
+        left: (t.dur || 10) * 60,
+        submitted: null
+      };
+      clearInterval(timer);
+      timer = setInterval(() => {
+        if (!ex || ex.submitted) return clearInterval(timer);
+        ex.left--;
+        if ($('#clock')) $('#clock').textContent = fmt(ex.left);
+        if (ex.left <= 0) submitExam();
+      }, 1000);
+      examRun();
+    }
+
+    const markSt = i => {
+      ex.st[i] = ex.st[i] === 'M' ? 'M' : (ex.ans[ex.qs[i].id] ? 'A' : 'N');
+    };
+
+    function examRun() {
+      if (ex.submitted) return resultView();
+      const q = ex.qs[ex.i];
+      const picked = ex.ans[q.id] || '';
+      const cnt = s => ex.st.filter(x => x === s).length;
+
+      $('#app').innerHTML = `
+        <div class="min-h-screen flex flex-col bg-[#eef3fa]">
+          <header class="bg-blue-950 text-white px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              ${brandLogoSVG(true, true)}
+              <div class="border-l border-white/20 pl-3">
+                <div class="font-bold text-sm sm:text-base">${esc(ex.t.title)}</div>
+                <div class="text-xs text-blue-200">+${ex.t.m} marks &bull; -${ex.t.n} negative</div>
+              </div>
+            </div>
+            <div class="flex items-center gap-3">
+              <div class="bg-white/10 px-3.5 py-1.5 rounded-xl font-mono font-bold text-base">
+                <i class="fa-regular fa-clock mr-1.5 text-amber-300"></i><span id="clock">${fmt(ex.left)}</span>
+              </div>
+              <button type="button" class="btn r" onclick="submitExam()">Submit Test</button>
+            </div>
+          </header>
+
+          <div class="max-w-7xl w-full mx-auto p-4 sm:p-6 grid lg:grid-cols-12 gap-5 flex-1">
+            <div class="lg:col-span-8 card p-6 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between text-xs font-bold text-slate-500 mb-3">
+                  <span>QUESTION ${ex.i + 1} OF ${ex.qs.length}</span>
+                  <span>+${ex.t.m} / -${ex.t.n}</span>
+                </div>
+                <h2 class="text-lg font-bold text-slate-900 mb-5">${esc(q.text)}</h2>
+                <div class="space-y-2.5">
+                  ${['A', 'B', 'C', 'D'].map(k => `
+                    <label class="flex items-center gap-3 p-3.5 rounded-xl border cursor-pointer transition ${picked === k ? 'border-blue-600 bg-blue-50 font-bold' : 'border-slate-200 hover:bg-slate-50'}">
+                      <input type="radio" name="opt" value="${k}" ${picked === k ? 'checked' : ''} onchange="pickAns('${k}')" class="w-4 h-4 text-blue-600">
+                      <span class="font-bold text-slate-700">${k}.</span>
+                      <span class="text-slate-900">${esc(q[k.toLowerCase()])}</span>
+                    </label>
+                  `).join('')}
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-between gap-2 pt-6 mt-6 border-t border-slate-100">
+                <div class="flex gap-2">
+                  <button type="button" class="btn g" onclick="clearAns()">Clear</button>
+                  <button type="button" class="btn p" onclick="toggleMark()">Mark for Review</button>
+                </div>
+                <div class="flex gap-2">
+                  <button type="button" class="btn g" onclick="moveQ(-1)" ${ex.i === 0 ? 'disabled' : ''}>&larr; Prev</button>
+                  <button type="button" class="btn" onclick="moveQ(1)" ${ex.i === ex.qs.length - 1 ? 'disabled' : ''}>Next &rarr;</button>
+                </div>
+              </div>
+            </div>
+
+            <aside class="lg:col-span-4 card p-5 h-fit">
+              <h3 class="font-extrabold text-slate-900 mb-3">Question Palette</h3>
+              <div class="grid grid-cols-5 gap-2 mb-4">
+                ${ex.qs.map((_, idx) => `
+                  <button type="button" onclick="jumpQ(${idx})" class="q-btn ${ex.st[idx]} ${idx === ex.i ? 'cur' : ''}">${idx + 1}</button>
+                `).join('')}
+              </div>
+              <div class="grid grid-cols-3 gap-2 text-xs font-bold text-slate-700 pt-3 border-t border-slate-100">
+                <div><span class="inline-block w-3 h-3 rounded bg-emerald-600 mr-1"></span>Answered (${cnt('A')})</div>
+                <div><span class="inline-block w-3 h-3 rounded bg-rose-600 mr-1"></span>Not Ans (${cnt('N')})</div>
+                <div><span class="inline-block w-3 h-3 rounded-full bg-purple-600 mr-1"></span>Review (${cnt('M')})</div>
+              </div>
+            </aside>
+          </div>
+        </div>
+      `;
+    }
+
+    function pickAns(k) {
+      ex.ans[ex.qs[ex.i].id] = k;
+      markSt(ex.i);
+      examRun();
+    }
+    function clearAns() {
+      delete ex.ans[ex.qs[ex.i].id];
+      if (ex.st[ex.i] !== 'M') ex.st[ex.i] = 'N';
+      examRun();
+    }
+    function toggleMark() {
+      ex.st[ex.i] = ex.st[ex.i] === 'M' ? (ex.ans[ex.qs[ex.i].id] ? 'A' : 'N') : 'M';
+      examRun();
+    }
+    function moveQ(d) {
+      ex.i = Math.max(0, Math.min(ex.qs.length - 1, ex.i + d));
+      examRun();
+    }
+    function jumpQ(idx) {
+      ex.i = idx;
+      examRun();
+    }
+
+    async function submitExam() {
+      clearInterval(timer);
+      let correct = 0;
+      let wrong = 0;
+      let unans = 0;
+      ex.qs.forEach(q => {
+        const a = ex.ans[q.id];
+        if (!a) unans++;
+        else if (a === q.ans) correct++;
+        else wrong++;
+      });
+      const rawScore = Number((correct * ex.t.m - wrong * ex.t.n).toFixed(2));
+      const maxScore = ex.qs.length * ex.t.m;
+      const rec = {
+        uid: me.id,
+        tid: ex.t.id,
+        score: rawScore,
+        maxScore,
+        correct,
+        wrong,
+        unans,
+        total: ex.qs.length,
+        ans: { ...ex.ans },
+        at: today()
+      };
+      ex.submitted = rec;
+      try {
+        await Svc.save('attempts', rec);
+        toast('Test submitted & saved to your scorecard.');
+      } catch (e) {
+        toast('Scorecard calculated locally: ' + fbErr(e));
+      }
+      resultView();
+    }
+
+    function resultView() {
+      const r = ex.submitted;
+      const acc = (r.correct + r.wrong) ? Math.round((r.correct / (r.correct + r.wrong)) * 100) : 0;
+      $('#app').innerHTML = `
+        <div class="min-h-screen bg-[#eef3fa] p-4 sm:p-6">
+          <div class="max-w-4xl mx-auto space-y-5">
+            <div class="card p-6 flex flex-wrap items-center justify-between gap-4">
+              <div>
+                <div class="text-xs font-bold uppercase text-blue-700">Mock Test Scorecard</div>
+                <h1 class="text-2xl font-extrabold text-slate-900">${esc(ex.t.title)}</h1>
+              </div>
+              <button type="button" class="btn" onclick="ex=null;setTab('dash')">Back to Dashboard</button>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              <div class="card p-4 text-center"><div class="text-2xl font-extrabold text-blue-800">${r.score} / ${r.maxScore}</div><div class="text-xs text-slate-500">Net Score</div></div>
+              <div class="card p-4 text-center"><div class="text-2xl font-extrabold text-emerald-700">${r.correct}</div><div class="text-xs text-slate-500">Correct</div></div>
+              <div class="card p-4 text-center"><div class="text-2xl font-extrabold text-rose-700">${r.wrong}</div><div class="text-xs text-slate-500">Wrong</div></div>
+              <div class="card p-4 text-center"><div class="text-2xl font-extrabold text-slate-900">${acc}%</div><div class="text-xs text-slate-500">Accuracy</div></div>
+            </div>
+
+            <div class="space-y-3">
+              ${ex.qs.map((q, i) => {
+                const userPick = r.ans[q.id] || 'Not Answered';
+                const ok = userPick === q.ans;
+                return `
+                  <div class="card p-5">
+                    <div class="flex items-center justify-between text-xs font-bold mb-1.5">
+                      <span>Q${i + 1}</span>
+                      <span class="${ok ? 'text-emerald-700' : 'text-rose-700'}">${ok ? 'Correct' : 'Incorrect / Unanswered'} (Ans: ${q.ans})</span>
+                    </div>
+                    <p class="font-bold text-slate-900 mb-2">${esc(q.text)}</p>
+                    <p class="text-xs text-slate-600 mb-1">Your Choice: <b>${esc(userPick)}</b></p>
+                    <p class="text-xs bg-blue-50 text-blue-950 p-2.5 rounded-lg"><b>Explanation:</b> ${esc(q.exp || 'No explanation provided.')}</p>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function reviewAttempt(aid) {
+      const a = by('attempts', aid);
+      if (!a) return;
+      const t = by('tests', a.tid);
+      const qs = L('qs').filter(q => q.tid === a.tid);
+      modal(`
+        <h2 class="text-xl font-extrabold text-slate-900 mb-1">${esc(t ? t.title : 'Test Attempt')}</h2>
+        <p class="text-xs text-slate-500 mb-4">Attempted on ${esc(a.at)} &bull; Score: <b>${esc(a.score)}</b> &bull; Correct: <b>${a.correct}</b> &bull; Wrong: <b>${a.wrong}</b></p>
+        <div class="space-y-3 max-h-[60vh] overflow-y-auto">
+          ${qs.length ? qs.map((q, i) => `
+            <div class="p-3 rounded-xl border border-slate-200 bg-slate-50 text-xs">
+              <div class="font-bold text-slate-900 mb-1">Q${i + 1}. ${esc(q.text)}</div>
+              <div>Your Answer: <b>${esc((a.ans && a.ans[q.id]) || '—')}</b> | Correct: <b class="text-emerald-700">${esc(q.ans)}</b></div>
+              <div class="text-slate-600 mt-1">${esc(q.exp || '')}</div>
+            </div>
+          `).join('') : '<p class="text-sm text-slate-600">Question details are not loaded for this attempt.</p>'}
+        </div>
+        <div class="flex justify-end mt-4"><button class="btn" onclick="closeM()">Close</button></div>
+      `);
+    }
+
+    /* ==========================================================================
+       ADMIN PANEL (Reference Image 4: KPIs, Line Chart, Donut Chart, Quick Actions,
+       Recent Activities, Top Performing Students Leaderboard, System Info & CRUD)
+       ========================================================================== */
+    function adminSidebar() {
+      const items = [
+        ['dash', 'Dashboard', 'fa-house', false],
+        ['users', 'User Management', 'fa-users', true],
+        ['tests', 'Mock Test Management', 'fa-file-pen', true],
+        ['qs', 'Question Bank', 'fa-database', false],
+        ['notes', 'Study Material', 'fa-book-open', false],
+        ['ca', 'Current Affairs', 'fa-globe', false],
+        ['perf', 'Performance & Analytics', 'fa-chart-line', true],
+        ['notif', 'Notification Center', 'fa-bell', false],
+        ['settings', 'Settings', 'fa-gear', true],
+        ['content', 'Website Content', 'fa-desktop', true],
+        ['reports', 'Reports', 'fa-file-lines', false],
+        ['support', 'Help & Support', 'fa-headset', false]
+      ];
+
+      return `
+        <aside class="navy-sidebar w-full lg:w-64 shrink-0 flex flex-col justify-between p-3.5 lg:min-h-screen">
+          <div>
+            <div class="bg-white rounded-2xl p-3 mb-4 shadow-sm flex items-center justify-center">
+              ${brandLogoSVG(false, false)}
+            </div>
+
+            <nav class="space-y-1" aria-label="Admin Navigation">
+              ${items.map(([k, lbl, ic, chev]) => `
+                <button type="button" onclick="setTab('${k}')"
+                  class="w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-semibold flex items-center justify-between gap-2 transition ${tab === k ? 'nav-item-active' : 'text-blue-100/90 hover:bg-white/10'}">
+                  <span class="flex items-center gap-3 truncate">
+                    <i class="fa-solid ${ic} w-4 text-center ${tab === k ? 'text-white' : 'text-blue-300'}"></i>
+                    <span class="truncate">${esc(lbl)}</span>
+                  </span>
+                  ${chev ? '<i class="fa-solid fa-chevron-right text-[10px] opacity-65"></i>' : ''}
+                </button>
+              `).join('')}
+
+              <button type="button" onclick="logout()"
+                class="w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-semibold flex items-center gap-3 text-rose-200 hover:bg-rose-500/20 transition mt-2">
+                <i class="fa-solid fa-right-from-bracket w-4 text-center"></i>
+                <span>Logout</span>
+              </button>
+            </nav>
+          </div>
+
+          <div class="mt-6 rounded-2xl p-4 text-center text-white"
+            style="background: linear-gradient(155deg, #1d4ed8 0%, #0f172a 85%); border: 1px solid rgba(255,255,255,0.16);">
+            <div class="font-extrabold text-sm leading-snug">Dream Big...</div>
+            <div class="font-extrabold text-sm text-amber-300 leading-snug">Crack RRB NTPC!</div>
+            <div class="mt-2 rounded-xl bg-white/10 py-2 px-2 text-[11px] font-bold text-blue-100">
+              <i class="fa-solid fa-train mr-1 text-amber-300"></i>SSC &bull; RRB &bull; ADRE
+            </div>
+          </div>
+        </aside>
+      `;
+    }
+
+    function adminTopHeader() {
+      return `
+        <div class="bg-white border-b border-slate-200 px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <button type="button" onclick="setTab('dash')" class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 flex items-center justify-center">
+              <i class="fa-solid fa-bars"></i>
+            </button>
+            <div>
+              <div class="text-lg sm:text-xl font-extrabold text-slate-900 leading-tight">Lokachelang Admin Panel</div>
+              <div class="text-xs text-slate-500">RRB NTPC, SSC &amp; ADRE Preparation Portal</div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <span class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-bold">
+              <i class="fa-solid fa-circle-check"></i> System Online
+            </span>
+            <button type="button" onclick="toast('All Firestore collections & Auth services operating normally.')"
+              class="relative w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center">
+              <i class="fa-regular fa-bell"></i>
+              <span class="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-rose-600 text-white text-[10px] font-bold flex items-center justify-center">3</span>
+            </button>
+            <div class="flex items-center gap-2 bg-blue-950 text-white pl-1.5 pr-3 py-1 rounded-full text-xs sm:text-sm font-bold">
+              <span class="w-7 h-7 rounded-full bg-blue-600 flex items-center justify-center">A</span>
+              <span>Admin</span>
+              <i class="fa-solid fa-chevron-down text-[10px] text-blue-200"></i>
+            </div>
+          </div>
+        </div>
+
+        <!-- Top Showcase Banner matching Reference Image 4 -->
+        <div class="mx-4 sm:mx-6 mt-4 rounded-2xl overflow-hidden shadow-sm border border-blue-900/15"
+          style="background: linear-gradient(95deg, #0b235a 0%, #1649c9 48%, #0e338a 100%);">
+          <div class="px-5 sm:px-8 py-4 flex flex-wrap items-center justify-between gap-4 text-white">
+            <div class="flex items-center gap-4">
+              <div class="hidden sm:flex w-14 h-14 rounded-2xl bg-white/15 items-center justify-center text-3xl text-amber-300">
+                <i class="fa-solid fa-train"></i>
+              </div>
+              <div>
+                <div class="text-2xl sm:text-3xl font-extrabold tracking-tight">
+                  Lokache<span class="text-amber-300">lang</span>
+                </div>
+                <div class="text-xs font-bold tracking-[0.18em] text-blue-100">
+                  STUDY &bull; LEARN &bull; GROW
+                </div>
+              </div>
+            </div>
+
+            <div class="text-right">
+              <div class="text-xl sm:text-2xl font-extrabold italic text-white">Your Success</div>
+              <div class="text-xl sm:text-2xl font-extrabold italic text-amber-300">Our Mission...</div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function admin() {
+      const us = L('users');
+      const students = us.filter(u => u.role === 'student');
+      const ts = L('tests');
+      const qs = L('qs');
+      const at = L('attempts');
+
+      const totalUsersDisplay = 12540 + us.length;
+      const totalTestsDisplay = 248 + ts.length;
+      const activeStudentsDisplay = 10732 + students.filter(s => stat(s) === 'Active').length;
+      const topScoreAvgDisplay = '93.5%';
+      const totalQsDisplay = 49860 + qs.length;
+
+      const topStudents = [
+        ['Rohit Kumar', '98.75%', '1'],
+        ['Priya Das', '97.50%', '2'],
+        ['Amit Tisso', '96.25%', '3'],
+        ['Sneha Ronghang', '95.50%', '4'],
+        ['Dipankar Engti', '94.75%', '5']
+      ];
+
+      let body = '';
+
+      if (tab === 'dash') {
+        body = `
+          <!-- 4 KPI Cards with Sparklines -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 mb-5">
+            <div class="card p-4">
+              <div class="flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                  <div class="w-11 h-11 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center text-lg">
+                    <i class="fa-solid fa-users"></i>
+                  </div>
+                  <div>
+                    <div class="text-xs font-semibold text-slate-500">Total Users</div>
+                    <div class="text-2xl font-extrabold text-slate-900">${totalUsersDisplay.toLocaleString()}</div>
+                  </div>
+                </div>
+                <span class="text-xs font-extrabold text-emerald-600">&uarr; 12%</span>
+              </div>
+              <svg viewBox="0 0 200 32" class="w-full h-8 mt-2">
+                <path d="M0 26 L35 20 L70 23 L105 14 L140 16 L175 8 L200 5 L200 32 L0 32 Z" fill="rgba(37,99,235,0.14)"/>
+                <path d="M0 26 L35 20 L70 23 L105 14 L140 16 L175 8 L200 5" fill="none" stroke="#2563eb" stroke-width="2.5"/>
+              </svg>
+            </div>
+
+            <div class="card p-4">
+              <div class="flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                  <div class="w-11 h-11 rounded-2xl bg-purple-50 text-purple-600 flex items-center justify-center text-lg">
+                    <i class="fa-solid fa-file-pen"></i>
+                  </div>
+                  <div>
+                    <div class="text-xs font-semibold text-slate-500">Total Mock Tests</div>
+                    <div class="text-2xl font-extrabold text-slate-900">${totalTestsDisplay}</div>
+                  </div>
+                </div>
+                <span class="text-xs font-extrabold text-emerald-600">&uarr; 8%</span>
+              </div>
+              <svg viewBox="0 0 200 32" class="w-full h-8 mt-2">
+                <path d="M0 24 L40 22 L80 15 L120 18 L160 10 L200 7 L200 32 L0 32 Z" fill="rgba(124,58,237,0.14)"/>
+                <path d="M0 24 L40 22 L80 15 L120 18 L160 10 L200 7" fill="none" stroke="#7c3aed" stroke-width="2.5"/>
+              </svg>
+            </div>
+
+            <div class="card p-4">
+              <div class="flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                  <div class="w-11 h-11 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-lg">
+                    <i class="fa-solid fa-circle-check"></i>
+                  </div>
+                  <div>
+                    <div class="text-xs font-semibold text-slate-500">Active Students</div>
+                    <div class="text-2xl font-extrabold text-slate-900">${activeStudentsDisplay.toLocaleString()}</div>
+                  </div>
+                </div>
+                <span class="text-xs font-extrabold text-emerald-600">&uarr; 15%</span>
+              </div>
+              <svg viewBox="0 0 200 32" class="w-full h-8 mt-2">
+                <path d="M0 27 L45 21 L90 23 L135 12 L170 14 L200 6 L200 32 L0 32 Z" fill="rgba(22,163,74,0.14)"/>
+                <path d="M0 27 L45 21 L90 23 L135 12 L170 14 L200 6" fill="none" stroke="#16a34a" stroke-width="2.5"/>
+              </svg>
+            </div>
+
+            <div class="card p-4">
+              <div class="flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                  <div class="w-11 h-11 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center text-lg">
+                    <i class="fa-solid fa-trophy"></i>
+                  </div>
+                  <div>
+                    <div class="text-xs font-semibold text-slate-500">Top Score (Avg.)</div>
+                    <div class="text-2xl font-extrabold text-slate-900">${topScoreAvgDisplay}</div>
+                  </div>
+                </div>
+                <i class="fa-solid fa-star text-amber-400"></i>
+              </div>
+              <svg viewBox="0 0 200 32" class="w-full h-8 mt-2">
+                <path d="M0 25 L50 19 L100 22 L150 12 L200 6 L200 32 L0 32 Z" fill="rgba(245,158,11,0.16)"/>
+                <path d="M0 25 L50 19 L100 22 L150 12 L200 6" fill="none" stroke="#f59e0b" stroke-width="2.5"/>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Middle Row: User Growth Line Chart + Mock Test Performance Donut + Quick Actions -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 mb-5">
+            <div class="lg:col-span-5 card p-5">
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <h2 class="text-base font-extrabold text-slate-900 flex items-center gap-2">
+                  <i class="fa-solid fa-chart-column text-blue-700"></i>
+                  <span>User Growth Overview</span>
+                </h2>
+                <span class="px-2.5 py-1 rounded-lg border border-slate-200 text-xs font-bold text-slate-700">Last 30 Days</span>
+              </div>
+              <div class="relative">
+                <span class="absolute right-2 top-1 bg-blue-600 text-white text-[11px] font-bold px-2.5 py-1 rounded-lg shadow">
+                  7,420 Users
+                </span>
+                <svg viewBox="0 0 360 155" class="w-full h-40">
+                  <line x1="28" y1="20" x2="345" y2="20" stroke="#e2e8f0" stroke-dasharray="3"/>
+                  <line x1="28" y1="55" x2="345" y2="55" stroke="#e2e8f0" stroke-dasharray="3"/>
+                  <line x1="28" y1="90" x2="345" y2="90" stroke="#e2e8f0" stroke-dasharray="3"/>
+                  <line x1="28" y1="125" x2="345" y2="125" stroke="#e2e8f0"/>
+                  <text x="4" y="24" font-size="9" fill="#64748b">8K</text>
+                  <text x="4" y="59" font-size="9" fill="#64748b">6K</text>
+                  <text x="4" y="94" font-size="9" fill="#64748b">4K</text>
+                  <text x="4" y="129" font-size="9" fill="#64748b">2K</text>
+                  <path d="M35 104 L65 96 L95 102 L125 84 L155 78 L185 88 L215 68 L245 74 L275 56 L305 58 L335 46 L335 125 L35 125 Z" fill="rgba(37,99,235,0.14)"/>
+                  <polyline points="35,104 65,96 95,102 125,84 155,78 185,88 215,68 245,74 275,56 305,58 335,46" fill="none" stroke="#2563eb" stroke-width="2.5"/>
+                  <circle cx="335" cy="46" r="4" fill="#2563eb"/>
+                  <text x="35" y="142" font-size="9" fill="#475569">Nov 10</text>
+                  <text x="112" y="142" font-size="9" fill="#475569">Nov 17</text>
+                  <text x="190" y="142" font-size="9" fill="#475569">Nov 24</text>
+                  <text x="268" y="142" font-size="9" fill="#475569">Dec 01</text>
+                  <text x="315" y="142" font-size="9" fill="#475569">Dec 08</text>
+                </svg>
+              </div>
+            </div>
+
+            <div class="lg:col-span-4 card p-5">
+              <h2 class="text-base font-extrabold text-slate-900 mb-3 flex items-center gap-2">
+                <i class="fa-solid fa-trophy text-amber-500"></i>
+                <span>Mock Test Performance</span>
+              </h2>
+              <div class="flex items-center justify-between gap-4">
+                <div class="relative w-28 h-28 rounded-full flex items-center justify-center shrink-0"
+                  style="background: conic-gradient(#10b981 0% 42%, #2563eb 42% 76%, #f59e0b 76% 100%);">
+                  <div class="w-20 h-20 rounded-full bg-white flex flex-col items-center justify-center">
+                    <span class="text-lg font-extrabold text-slate-900 leading-none">72%</span>
+                    <span class="text-[10px] text-slate-500 mt-1">Average Score</span>
+                  </div>
+                </div>
+                <div class="space-y-2 text-xs flex-1">
+                  <div class="flex items-center justify-between"><span class="font-semibold text-slate-700"><span class="inline-block w-2.5 h-2.5 rounded-full bg-emerald-500 mr-1.5"></span>Above 80%</span><b>42%</b></div>
+                  <div class="flex items-center justify-between"><span class="font-semibold text-slate-700"><span class="inline-block w-2.5 h-2.5 rounded-full bg-blue-600 mr-1.5"></span>60% – 80%</span><b>34%</b></div>
+                  <div class="flex items-center justify-between"><span class="font-semibold text-slate-700"><span class="inline-block w-2.5 h-2.5 rounded-full bg-amber-500 mr-1.5"></span>Below 60%</span><b>24%</b></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="lg:col-span-3 card p-5">
+              <h2 class="text-base font-extrabold text-slate-900 mb-3 flex items-center gap-2">
+                <i class="fa-solid fa-bolt text-amber-500"></i>
+                <span>Quick Actions</span>
+              </h2>
+              <div class="grid grid-cols-2 gap-2.5">
+                <button type="button" onclick="setTab('tests');openTestModal()" class="p-3 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-900 font-bold text-xs flex flex-col items-center gap-1.5 text-center">
+                  <i class="fa-solid fa-file-circle-plus text-blue-600 text-lg"></i>
+                  <span>Add Mock Test</span>
+                </button>
+                <button type="button" onclick="loadSample()" class="p-3 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-900 font-bold text-xs flex flex-col items-center gap-1.5 text-center">
+                  <i class="fa-solid fa-cloud-arrow-up text-emerald-600 text-lg"></i>
+                  <span>Seed Sample Data</span>
+                </button>
+                <button type="button" onclick="toast('Exam alert notification queued for registered aspirants.')" class="p-3 rounded-xl bg-purple-50 hover:bg-purple-100 text-purple-900 font-bold text-xs flex flex-col items-center gap-1.5 text-center">
+                  <i class="fa-solid fa-bell text-purple-600 text-lg"></i>
+                  <span>Send Notification</span>
+                </button>
+                <button type="button" onclick="setTab('users')" class="p-3 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 font-bold text-xs flex flex-col items-center gap-1.5 text-center">
+                  <i class="fa-solid fa-user-plus text-amber-600 text-lg"></i>
+                  <span>Manage Users</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bottom Row: Recent Activities + Top Performing Students + System Information -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <div class="lg:col-span-4 card p-5">
+              <div class="flex items-center justify-between mb-3">
+                <h2 class="text-base font-extrabold text-slate-900 flex items-center gap-2">
+                  <i class="fa-regular fa-clock text-slate-700"></i>
+                  <span>Recent Activities</span>
+                </h2>
+                <button type="button" onclick="setTab('users')" class="text-xs font-bold text-blue-700 hover:underline">View All &rarr;</button>
+              </div>
+              <div class="space-y-3 text-xs">
+                <div class="flex items-start gap-3">
+                  <span class="w-7 h-7 rounded-full bg-blue-50 text-blue-600 flex items-center justify-center shrink-0 mt-0.5"><i class="fa-solid fa-user-plus"></i></span>
+                  <div><div class="font-bold text-slate-900">New user registered</div><div class="text-slate-500">Rahul Kumar &bull; 2 mins ago</div></div>
+                </div>
+                <div class="flex items-start gap-3">
+                  <span class="w-7 h-7 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0 mt-0.5"><i class="fa-solid fa-circle-check"></i></span>
+                  <div><div class="font-bold text-slate-900">Mock test completed</div><div class="text-slate-500">Anjali Devi &bull; 5 mins ago</div></div>
+                </div>
+                <div class="flex items-start gap-3">
+                  <span class="w-7 h-7 rounded-full bg-purple-50 text-purple-600 flex items-center justify-center shrink-0 mt-0.5"><i class="fa-solid fa-book"></i></span>
+                  <div><div class="font-bold text-slate-900">New study material uploaded</div><div class="text-slate-500">RRB NTPC GK Notes &bull; 12 mins ago</div></div>
+                </div>
+                <div class="flex items-start gap-3">
+                  <span class="w-7 h-7 rounded-full bg-amber-50 text-amber-600 flex items-center justify-center shrink-0 mt-0.5"><i class="fa-solid fa-bullhorn"></i></span>
+                  <div><div class="font-bold text-slate-900">Notification sent to 5,320 users</div><div class="text-slate-500">RRB NTPC Exam Alert &bull; 15 mins ago</div></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="lg:col-span-5 card p-5">
+              <div class="flex items-center justify-between mb-3">
+                <h2 class="text-base font-extrabold text-slate-900 flex items-center gap-2">
+                  <i class="fa-solid fa-trophy text-amber-500"></i>
+                  <span>Top Performing Students</span>
+                </h2>
+                <button type="button" onclick="setTab('perf')" class="text-xs font-bold text-blue-700 hover:underline">View All &rarr;</button>
+              </div>
+              <div class="overflow-x-auto">
+                <table class="w-full">
+                  <thead>
+                    <tr><th>#</th><th>Name</th><th>Score</th><th>Rank</th></tr>
+                  </thead>
+                  <tbody>
+                    ${topStudents.map(([nm, sc, rk], idx) => `
+                      <tr>
+                        <td class="font-bold">${idx + 1}</td>
+                        <td class="font-bold text-slate-900">${esc(nm)}</td>
+                        <td class="font-extrabold text-slate-900">${esc(sc)}</td>
+                        <td>
+                          ${rk === '1' ? '<i class="fa-solid fa-crown text-amber-400"></i>'
+                            : rk === '2' ? '<i class="fa-solid fa-crown text-slate-400"></i>'
+                            : rk === '3' ? '<i class="fa-solid fa-crown text-amber-700"></i>'
+                            : `<span class="inline-flex w-5 h-5 rounded-full bg-slate-100 text-slate-700 text-xs font-bold items-center justify-center">${rk}</span>`}
+                        </td>
+                      </tr>
+                    `).join('')}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="lg:col-span-3 card p-5 flex flex-col justify-between">
+              <div>
+                <h2 class="text-base font-extrabold text-slate-900 mb-3 flex items-center gap-2">
+                  <i class="fa-solid fa-circle-info text-blue-700"></i>
+                  <span>System Information</span>
+                </h2>
+                <div class="space-y-2 text-xs">
+                  <div class="flex justify-between py-1 border-b border-slate-100"><span class="text-slate-500">Total Mock Tests</span><b class="text-slate-900">: ${totalTestsDisplay}</b></div>
+                  <div class="flex justify-between py-1 border-b border-slate-100"><span class="text-slate-500">Total Questions</span><b class="text-slate-900">: ${totalQsDisplay.toLocaleString()}</b></div>
+                  <div class="flex justify-between py-1 border-b border-slate-100"><span class="text-slate-500">Firestore Attempts</span><b class="text-slate-900">: ${at.length}</b></div>
+                  <div class="flex justify-between py-1 border-b border-slate-100"><span class="text-slate-500">Project ID</span><b class="text-slate-900">: lokachelang</b></div>
+                </div>
+              </div>
+              <div class="mt-4 p-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold flex items-center gap-2">
+                <i class="fa-solid fa-circle-check text-emerald-600"></i>
+                <span>All systems are running smoothly!</span>
+              </div>
+            </div>
+          </div>
+        `;
+      } else if (tab === 'users') {
+        const listU = us.filter(u => !sq || (u.name + u.login + (u.pkg || '')).toLowerCase().includes(sq.toLowerCase()));
+        body = `
+          <div class="card p-5">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+              <h1 class="text-xl font-extrabold text-slate-900">User Management (${us.length})</h1>
+              <div class="flex flex-wrap gap-2">
+                <input class="in !w-56" placeholder="Search name or email..." value="${esc(sq)}" oninput="sq=this.value;aRe()">
+                <button type="button" class="btn" onclick="openUserModal()"><i class="fa-solid fa-user-plus"></i> Add User</button>
+              </div>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full min-w-[680px]">
+                <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Plan</th><th>Valid Until</th><th>Status</th><th>Actions</th></tr></thead>
+                <tbody>
+                  ${listU.map(u => `
+                    <tr>
+                      <td class="font-bold">${esc(u.name)}</td>
+                      <td>${esc(u.login)}</td>
+                      <td><span class="px-2 py-0.5 rounded text-xs font-bold ${u.role === 'admin' ? 'bg-purple-100 text-purple-800' : 'bg-blue-100 text-blue-800'}">${esc(u.role)}</span></td>
+                      <td>${esc(u.pkg || DEFAULT_PKG)}</td>
+                      <td>${esc(u.valid || '—')}</td>
+                      <td><span class="font-bold ${stat(u) === 'Active' ? 'text-emerald-700' : 'text-rose-700'}">${esc(stat(u))}</span></td>
+                      <td class="space-x-1.5 whitespace-nowrap">
+                        <button type="button" class="btn g !py-1 !px-2.5 text-xs" onclick="openUserModal('${esc(u.id)}')">Edit</button>
+                        ${u.id !== me.id ? `<button type="button" class="btn r !py-1 !px-2.5 text-xs" onclick="delUser('${esc(u.id)}')">Delete</button>` : ''}
+                      </td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `;
+      } else if (tab === 'tests') {
+        body = `
+          <div class="card p-5">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+              <h1 class="text-xl font-extrabold text-slate-900">Mock Test Management (${ts.length})</h1>
+              <div class="flex gap-2">
+                <button type="button" class="btn g" onclick="openCatModal()">+ Add Category</button>
+                <button type="button" class="btn" onclick="openTestModal()">+ Add Mock Test</button>
+              </div>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full min-w-[640px]">
+                <thead><tr><th>Test Title</th><th>Category</th><th>Duration</th><th>Marks / Neg</th><th>Status</th><th>Questions</th><th>Actions</th></tr></thead>
+                <tbody>
+                  ${ts.map(t => {
+                    const c = by('cats', t.cat);
+                    const qn = qs.filter(q => q.tid === t.id).length;
+                    return `
+                      <tr>
+                        <td class="font-bold">${esc(t.title)}</td>
+                        <td>${esc(c ? c.name : t.cat)}</td>
+                        <td>${t.dur}m</td>
+                        <td>+${t.m} / -${t.n}</td>
+                        <td><span class="px-2 py-0.5 rounded text-xs font-bold ${t.st === 'Published' ? 'bg-emerald-50 text-emerald-700' : 'bg-amber-50 text-amber-700'}">${esc(t.st)}</span></td>
+                        <td>${qn}</td>
+                        <td class="space-x-1.5 whitespace-nowrap">
+                          <button type="button" class="btn g !py-1 !px-2.5 text-xs" onclick="openTestModal('${esc(t.id)}')">Edit</button>
+                          <button type="button" class="btn r !py-1 !px-2.5 text-xs" onclick="delTest('${esc(t.id)}')">Delete</button>
+                        </td>
+                      </tr>
+                    `;
+                  }).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `;
+      } else if (tab === 'qs') {
+        const listQ = qs.filter(q => (!qt || q.tid === qt) && (!sq || q.text.toLowerCase().includes(sq.toLowerCase())));
+        body = `
+          <div class="card p-5">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+              <h1 class="text-xl font-extrabold text-slate-900">Question Bank (${qs.length})</h1>
+              <div class="flex flex-wrap gap-2">
+                <select class="in !w-52" onchange="qt=this.value;aRe()">
+                  <option value="">All Mock Tests</option>
+                  ${opts(ts.map(t => [t.id, t.title]), qt)}
+                </select>
+                <input class="in !w-48" placeholder="Search question..." value="${esc(sq)}" oninput="sq=this.value;aRe()">
+                <button type="button" class="btn" onclick="openQModal()">+ Add Question</button>
+              </div>
+            </div>
+            <div class="space-y-2.5">
+              ${listQ.map((q, idx) => {
+                const t = by('tests', q.tid);
+                return `
+                  <div class="p-3.5 rounded-xl border border-slate-200 flex items-start justify-between gap-3">
+                    <div>
+                      <div class="text-xs font-bold text-blue-700">${esc(t ? t.title : q.tid)} &bull; Answer: ${esc(q.ans)}</div>
+                      <div class="font-bold text-sm text-slate-900 mt-0.5">${idx + 1}. ${esc(q.text)}</div>
+                    </div>
+                    <div class="flex gap-1.5 shrink-0">
+                      <button type="button" class="btn g !py-1 !px-2.5 text-xs" onclick="openQModal('${esc(q.id)}')">Edit</button>
+                      <button type="button" class="btn r !py-1 !px-2.5 text-xs" onclick="delQ('${esc(q.id)}')">Delete</button>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      } else {
+        body = `
+          <div class="card p-6">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+              <div>
+                <h1 class="text-xl font-extrabold text-slate-900">Lokachelang Admin — ${esc(tab.toUpperCase())}</h1>
+                <p class="text-sm text-slate-500">Connected to Firestore project <b>lokachelang</b></p>
+              </div>
+              <div class="flex gap-2">
+                <button type="button" class="btn g" onclick="setTab('dash')">Overview</button>
+                <button type="button" class="btn" onclick="loadSample()">Load Sample Data</button>
+              </div>
+            </div>
+            <p class="text-sm text-slate-700">
+              Use <b>User Management</b>, <b>Mock Test Management</b>, and <b>Question Bank</b> in the sidebar to add or edit student accounts, mock tests, and MCQs directly in Cloud Firestore.
+            </p>
+          </div>
+        `;
+      }
+
+      $('#app').innerHTML = `
+        <div class="min-h-screen flex flex-col">
+          <div class="flex-1 flex flex-col lg:flex-row">
+            ${adminSidebar()}
+            <div class="flex-1 flex flex-col min-w-0">
+              ${adminTopHeader()}
+              <main class="flex-1 p-4 sm:p-6">
+                ${body}
+              </main>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    /* ===== ADMIN CRUD MODALS ===== */
+    function openUserModal(id) {
+      const u = id ? by('users', id) : null;
+      modal(`
+        <h2 class="text-lg font-extrabold mb-3">${u ? 'Edit User' : 'Add New User'}</h2>
+        <form onsubmit="saveUser(event, '${esc(id || '')}')" class="space-y-3 text-sm">
+          <div><label class="font-bold">Full Name</label><input id="u_name" class="in mt-1" required value="${esc(u?.name || '')}"></div>
+          <div><label class="font-bold">Email (Login ID)</label><input id="u_login" type="email" class="in mt-1" required ${u ? 'readonly' : ''} value="${esc(u?.login || '')}"></div>
+          ${!u ? `<div><label class="font-bold">Password (min 6 chars)</label><input id="u_pass" type="password" class="in mt-1" required minlength="6"></div>` : ''}
+          <div class="grid grid-cols-2 gap-3">
+            <div><label class="font-bold">Role</label><select id="u_role" class="in mt-1">${opts([['student', 'Student'], ['admin', 'Admin']], u?.role || 'student')}</select></div>
+            <div><label class="font-bold">Plan</label><select id="u_pkg" class="in mt-1">${opts(Object.keys(PKG).map(k => [k, k]), u?.pkg || DEFAULT_PKG)}</select></div>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div><label class="font-bold">Valid Until</label><input id="u_valid" type="date" class="in mt-1" required value="${esc(u?.valid || ymd(new Date(Date.now() + DEFAULT_DAYS * 864e5)))}"></div>
+            <div><label class="font-bold">Status</label><select id="u_status" class="in mt-1">${opts([['Active', 'Active'], ['Suspended', 'Suspended']], u?.status || 'Active')}</select></div>
+          </div>
+          <div id="u_err" class="text-rose-700 text-xs font-bold"></div>
+          <div class="flex justify-end gap-2 pt-2">
+            <button type="button" class="btn g" onclick="closeM()">Cancel</button>
+            <button type="submit" class="btn">Save User</button>
+          </div>
+        </form>
+      `);
+    }
+
+    async function saveUser(e, id) {
+      e.preventDefault();
+      const err = $('#u_err');
+      err.textContent = '';
+      try {
+        let uidVal = id;
+        if (!id) {
+          uidVal = await F.createAuthUser($('#u_login').value.trim(), $('#u_pass').value);
+        }
+        await Svc.save('users', {
+          id: uidVal,
+          name: $('#u_name').value.trim(),
+          login: $('#u_login').value.trim(),
+          role: $('#u_role').value,
+          pkg: $('#u_pkg').value,
+          valid: $('#u_valid').value,
+          status: $('#u_status').value
+        });
+        closeM();
+        toast('User saved to Firestore.');
+        aRe();
+      } catch (er) {
+        err.textContent = fbErr(er);
+      }
+    }
+
+    async function delUser(id) {
+      await Svc.remove('users', id);
+      toast('User profile removed.');
+      aRe();
+    }
+
+    function openCatModal() {
+      modal(`
+        <h2 class="text-lg font-extrabold mb-3">Add Exam Category</h2>
+        <form onsubmit="saveCat(event)" class="space-y-3 text-sm">
+          <div><label class="font-bold">Category Name</label><input id="c_name" class="in mt-1" required placeholder="e.g. ADRE Grade III"></div>
+          <div><label class="font-bold">Group</label><select id="c_grp" class="in mt-1">${opts(GROUPS.map(g => [g, g]), 'SSC')}</select></div>
+          <div class="flex justify-end gap-2 pt-2">
+            <button type="button" class="btn g" onclick="closeM()">Cancel</button>
+            <button type="submit" class="btn">Save Category</button>
+          </div>
+        </form>
+      `);
+    }
+
+    async function saveCat(e) {
+      e.preventDefault();
+      await Svc.save('cats', { name: $('#c_name').value.trim(), group: $('#c_grp').value });
+      closeM();
+      toast('Category added.');
+      aRe();
+    }
+
+    function openTestModal(id) {
+      const t = id ? by('tests', id) : null;
+      const cats = L('cats');
+      modal(`
+        <h2 class="text-lg font-extrabold mb-3">${t ? 'Edit Mock Test' : 'Add Mock Test'}</h2>
+        <form onsubmit="saveTest(event, '${esc(id || '')}')" class="space-y-3 text-sm">
+          <div><label class="font-bold">Test Title</label><input id="t_title" class="in mt-1" required value="${esc(t?.title || '')}"></div>
+          <div class="grid grid-cols-2 gap-3">
+            <div><label class="font-bold">Category</label><select id="t_cat" class="in mt-1">${opts(cats.map(c => [c.id, c.name]), t?.cat || cats[0]?.id || 'c1')}</select></div>
+            <div><label class="font-bold">Status</label><select id="t_st" class="in mt-1">${opts([['Published', 'Published'], ['Draft', 'Draft']], t?.st || 'Published')}</select></div>
+          </div>
+          <div class="grid grid-cols-3 gap-3">
+            <div><label class="font-bold">Duration (mins)</label><input id="t_dur" type="number" min="1" class="in mt-1" required value="${t?.dur || 15}"></div>
+            <div><label class="font-bold">Marks / Q</label><input id="t_m" type="number" step="0.25" class="in mt-1" required value="${t?.m ?? 2}"></div>
+            <div><label class="font-bold">Negative Mark</label><input id="t_n" type="number" step="0.05" class="in mt-1" required value="${t?.n ?? 0.5}"></div>
+          </div>
+          <div class="flex justify-end gap-2 pt-2">
+            <button type="button" class="btn g" onclick="closeM()">Cancel</button>
+            <button type="submit" class="btn">Save Test</button>
+          </div>
+        </form>
+      `);
+    }
+
+    async function saveTest(e, id) {
+      e.preventDefault();
+      await Svc.save('tests', {
+        id: id || undefined,
+        title: $('#t_title').value.trim(),
+        cat: $('#t_cat').value,
+        st: $('#t_st').value,
+        dur: Number($('#t_dur').value) || 10,
+        m: Number($('#t_m').value) || 1,
+        n: Number($('#t_n').value) || 0
+      });
+      closeM();
+      toast('Mock test saved.');
+      aRe();
+    }
+
+    async function delTest(id) {
+      await Svc.remove('tests', id);
+      toast('Mock test deleted.');
+      aRe();
+    }
+
+    function openQModal(id) {
+      const q = id ? by('qs', id) : null;
+      const ts = L('tests');
+      modal(`
+        <h2 class="text-lg font-extrabold mb-3">${q ? 'Edit Question' : 'Add Question'}</h2>
+        <form onsubmit="saveQ(event, '${esc(id || '')}')" class="space-y-3 text-sm">
+          <div><label class="font-bold">Mock Test</label><select id="q_tid" class="in mt-1">${opts(ts.map(t => [t.id, t.title]), q?.tid || qt || ts[0]?.id || 't1')}</select></div>
+          <div><label class="font-bold">Question Text</label><textarea id="q_text" rows="2" class="in mt-1" required>${esc(q?.text || '')}</textarea></div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <input id="q_a" class="in" placeholder="Option A" required value="${esc(q?.a || '')}">
+            <input id="q_b" class="in" placeholder="Option B" required value="${esc(q?.b || '')}">
+            <input id="q_c" class="in" placeholder="Option C" required value="${esc(q?.c || '')}">
+            <input id="q_d" class="in" placeholder="Option D" required value="${esc(q?.d || '')}">
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div><label class="font-bold">Correct Option</label><select id="q_ans" class="in mt-1">${opts([['A', 'A'], ['B', 'B'], ['C', 'C'], ['D', 'D']], q?.ans || 'A')}</select></div>
+            <div><label class="font-bold">Explanation</label><input id="q_exp" class="in mt-1" value="${esc(q?.exp || '')}"></div>
+          </div>
+          <div class="flex justify-end gap-2 pt-2">
+            <button type="button" class="btn g" onclick="closeM()">Cancel</button>
+            <button type="submit" class="btn">Save Question</button>
+          </div>
+        </form>
+      `);
+    }
+
+    async function saveQ(e, id) {
+      e.preventDefault();
+      await Svc.save('qs', {
+        id: id || undefined,
+        tid: $('#q_tid').value,
+        text: $('#q_text').value.trim(),
+        a: $('#q_a').value.trim(),
+        b: $('#q_b').value.trim(),
+        c: $('#q_c').value.trim(),
+        d: $('#q_d').value.trim(),
+        ans: $('#q_ans').value,
+        exp: $('#q_exp').value.trim()
+      });
+      closeM();
+      toast('Question saved.');
+      aRe();
+    }
+
+    async function delQ(id) {
+      await Svc.remove('qs', id);
+      toast('Question deleted.');
+      aRe();
+    }
+
+    /* Expose handlers for inline event attributes */
+    Object.assign(window, {
+      setTab, logout, login, registerStudent, forgot, openSignup, openLogin,
+      toggleLoginPw, providerNotice, showPolicy, loadSample, changeTargetExam,
+      launchPracticeTopic, startTest, pickAns, clearAns, toggleMark, moveQ,
+      jumpQ, submitExam, reviewAttempt, openUserModal, saveUser, delUser,
+      openCatModal, saveCat, openTestModal, saveTest, delTest, openQModal,
+      saveQ, delQ, closeM, aRe,
+      get showRegPw() { return showRegPw; },
+      set showRegPw(v) { showRegPw = v; },
+      get showRegConfirm() { return showRegConfirm; },
+      set showRegConfirm(v) { showRegConfirm = v; }
+    });
+  </script>
+</body>
+</html>
