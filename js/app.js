@@ -117,7 +117,7 @@ const SUPPORT_EMAIL = 'ronghangcomputer@gmail.com';
       },
       async load(u) {
         const C = this.cache = { users: [], cats: [], tests: [], qs: [], attempts: [], materials: [], ca: [], doubts: [], notifs: [], allAttempts: [] };
-        this.board = null; this.boardAt = 0; this.qMem = {}; this.qAll = false; this.qCount = 0;
+        this.board = null; this.sd = null; this.boardAt = 0; this.qMem = {}; this.qAll = false; this.qCount = 0;
         const adm = u.role === 'admin';
         const safe = async (col, f, v) => { try { return await F.list(col, f, v); } catch (_) { return []; } };
         const add = (c, l) => l.forEach(([id, o]) => C[c].push(fromDoc(c, id, o)));
@@ -163,18 +163,29 @@ const SUPPORT_EMAIL = 'ronghangcomputer@gmail.com';
         this.boardAt = Date.now();
         try { this.board = (await F.page('leaderboard', { order: ['total', 'desc'], size: 200 })).rows.map(([id, o]) => ({ id, ...o })); }
         catch (_) { this.board = this.board || []; }
+        if (me && me.role === 'student' && this.cache.attempts.length && !this.board.find(x => x.id === me.id)) { this.board.push({ id: me.id, ...this.selfDoc() }); this.writeBoard().catch(() => {}); }
       },
-      async writeBoard() {
+      selfDoc() {
         const best = {}; let accSum = 0, accN = 0;
         for (const a of this.cache.attempts) {
-          const s = Number(a.score) || 0;
-          if (best[a.tid] === undefined || s > best[a.tid]) best[a.tid] = s;
+          const sc = Number(a.score) || 0;
+          if (best[a.tid] === undefined || sc > best[a.tid]) best[a.tid] = sc;
           const dn = (a.correct || 0) + (a.wrong || 0);
           if (dn) { accSum += a.correct / dn * 100; accN++; }
         }
-        const total = Number(Object.values(best).reduce((s, v) => s + v, 0).toFixed(2));
-        await F.set('leaderboard', me.id, { name: me.name, targetExam: me.targetExam || 'RRB NTPC UG', status: stat(me), best, accSum, accN, total });
-        this.boardAt = 0;
+        const total = Number(Object.values(best).reduce((x, y) => x + y, 0).toFixed(2));
+        return { name: me.name, targetExam: me.targetExam || 'RRB NTPC UG', status: stat(me), best, accSum, accN, total };
+      },
+      async writeBoard() { await F.set('leaderboard', me.id, this.selfDoc()); this.boardAt = 0; },
+      async fillQn() { for (const t of this.cache.tests) if (t.qn === undefined) { try { t.qn = await F.count('questions', 'testId', t.id); } catch (_) { t.qn = 0; } } },
+      async loadSD() {
+        if (this.sd) return;
+        const o = await F.get('studentData', me.id).catch(() => null);
+        this.sd = { mistakes: {}, bm: {}, ...(o || {}) };
+      },
+      async saveSD() {
+        for (const k of ['mistakes', 'bm']) { const ids = Object.keys(this.sd[k]); if (ids.length > 300) ids.slice(0, ids.length - 300).forEach(i => delete this.sd[k][i]); }
+        await F.set('studentData', me.id, this.sd);
       },
       async rebuildStats() {
         const att = await F.list('attempts'), users = new Map((await F.list('users')).map(([id, o]) => [id, fromDoc('users', id, o)]));
@@ -278,6 +289,23 @@ const SUPPORT_EMAIL = 'ronghangcomputer@gmail.com';
     }
     const prSet = (k, v) => { PR[k] = v; PR.items = null; PR.cursors = [null]; PR.page = 0; go(); };
     const prMove = d => { PR.page += d; PR.items = null; go(); };
+    const SUBJECTS = ['General Awareness', 'Mathematics', 'Reasoning', 'English', 'General Science', 'Assam GK & History', 'Computer', 'Current Affairs'];
+    let nbMode = 'mistakes';
+    const snap = q => ({ id: q.id, subject: q.subject, text: q.text, a: q.a, b: q.b, c: q.c, d: q.d, ans: q.ans, exp: q.exp || '' });
+    const myCats = () => (me && me.catId && me.catId !== 'ALL') ? L('cats').filter(c => c.id === me.catId) : L('cats');
+    function goPractice(cat, subj) { PR.cat = cat; PR.subj = subj; PR.items = null; PR.cursors = [null]; PR.page = 0; PR.key = ''; setTab('practice'); }
+    function goTests(cat) { testCatFilter = cat; setTab('tests'); }
+    async function toggleBm(id) { await Svc.loadSD(); const q = (PR.items || []).find(x => x.id === id); if (!q) return; if (Svc.sd.bm[id]) delete Svc.sd.bm[id]; else Svc.sd.bm[id] = snap(q); go(); try { await Svc.saveSD(); } catch (er) { toast(fbErr(er)); } }
+    async function rmNb(k, id) { await Svc.loadSD(); delete Svc.sd[k][id]; go(); try { await Svc.saveSD(); } catch (er) { toast(fbErr(er)); } }
+    function catGrid() {
+      const cs = myCats();
+      if (!cs.length) return '<div class="card p-4 text-sm text-slate-500 mb-5">No categories yet.</div>';
+      const chip = 'px-2.5 py-1 rounded-full text-xs font-bold border bg-blue-50 text-blue-800 border-blue-200 hover:bg-blue-100';
+      return `<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3.5 mb-5">${cs.map(c => {
+        const n = L('tests').filter(t => t.cat === c.id && t.st === 'Published').length;
+        return `<div class="card p-4"><div class="flex items-center justify-between gap-2 mb-3"><div class="font-extrabold">${esc(c.name)}</div><button type="button" class="btn g text-xs" onclick="goTests('${esc(c.id)}')">${n} Mock Tests</button></div><div class="flex flex-wrap gap-1.5"><button type="button" class="${chip}" onclick="goPractice('${esc(c.id)}','ALL')">All Subjects</button>${SUBJECTS.map(x => `<button type="button" class="${chip}" onclick="goPractice('${esc(c.id)}','${esc(x)}')">${esc(x)}</button>`).join('')}</div></div>`;
+      }).join('')}</div>`;
+    }
     let qt = '', ex = null, timer = null, authMode = 'login', notifOpen = false;
 
     const L = c => Svc.list(c);
@@ -319,6 +347,10 @@ const SUPPORT_EMAIL = 'ronghangcomputer@gmail.com';
     function needData() {
       const adm = me.role === 'admin';
       if (!ex && (tab === 'ranking' || (!adm && tab === 'dash')) && Svc.boardStale()) { Svc.boardAt = Date.now(); Svc.loadBoard().then(go); }
+      if (!adm) {
+        if (['practice', 'mistakes'].includes(tab) && !Svc.sd && !Svc._sdl) { Svc._sdl = 1; Svc.loadSD().then(() => { Svc._sdl = 0; go(); }); }
+        if (!Svc._qn && Svc.cache.tests.some(t => t.qn === undefined)) { Svc._qn = 1; Svc.fillQn().then(go); }
+      }
       if (adm && tab === 'qs' && !Svc.qAll) { Svc.qAll = true; Svc.loadAllQs().then(go); }
     }
 
@@ -516,7 +548,9 @@ const SUPPORT_EMAIL = 'ronghangcomputer@gmail.com';
         ['dash', 'Dashboard', 'fa-house'],
         ['tests', 'Mock Tests', 'fa-square-check'],
         ['ranking', 'Ranking', 'fa-trophy'],
+        ['cat', 'Categories', 'fa-layer-group'],
         ['practice', 'Practice', 'fa-circle-question'],
+        ['mistakes', 'Notebook', 'fa-book-bookmark'],
         ['ebooks', 'E-Books (PDF)', 'fa-book-open'],
         ['pyq', 'PYQ Papers', 'fa-file-lines'],
         ['ca', 'Current Affairs', 'fa-globe'],
@@ -545,8 +579,8 @@ const SUPPORT_EMAIL = 'ronghangcomputer@gmail.com';
     function student() {
       if (ex) return examRun();
       const at = L('attempts').filter(a => a.uid === me.id);
-      const cats = L('cats');
-      const tests = L('tests').filter(t => t.st === 'Published');
+      const cats = myCats();
+      const tests = L('tests').filter(t => t.st === 'Published' && cats.some(c => c.id === t.cat));
       const ranks = computeRankings(rankingCatFilter);
       const allRanks = computeRankings('ALL');
       const myRankIdx = allRanks.findIndex(r => r.uid === me.id);
@@ -563,6 +597,7 @@ const SUPPORT_EMAIL = 'ronghangcomputer@gmail.com';
               <button type="button" class="btn p" onclick="setTab('ranking')"><i class="fa-solid fa-trophy"></i> Rank ${myRankIdx >= 0 ? '#' + (myRankIdx + 1) : '—'}</button>
             </div>
           </div>
+          ${catGrid()}
           <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 mb-5">
             <div class="card p-4"><div class="text-xs text-slate-500">Question Bank</div><div class="text-2xl font-extrabold">${tests.reduce((s, t) => s + (t.qn || 0), 0)}</div></div>
             <div class="card p-4"><div class="text-xs text-slate-500">Accuracy</div><div class="text-2xl font-extrabold text-emerald-700">${avgAcc}%</div></div>
@@ -593,7 +628,7 @@ const SUPPORT_EMAIL = 'ronghangcomputer@gmail.com';
             <span><b>Avg Accuracy:</b> ${myRankData.avgAccuracy}%</span>
           </div>` : ''}
           <div class="card p-4 overflow-x-auto">
-            <table class="w-full min-w-[540px]">
+            <div class="tbl-wrap"><table class="w-full min-w-[540px]">
               <thead><tr><th>Rank</th><th>Student</th><th>Target</th><th>Unique Mocks</th><th>Best Total Marks</th><th>Accuracy</th></tr></thead>
               <tbody>
                 ${ranks.length ? ranks.map((r, i) => `
@@ -606,14 +641,14 @@ const SUPPORT_EMAIL = 'ronghangcomputer@gmail.com';
                     <td>${r.avgAccuracy}%</td>
                   </tr>`).join('') : '<tr><td colspan="6" class="text-center text-slate-500 py-6">No rankings yet.</td></tr>'}
               </tbody>
-            </table>
+            </table></div>
           </div>`;
       } else if (tab === 'tests') {
         const listT = sortTestsAsc(tests.filter(t => testCatFilter === 'ALL' || t.cat === testCatFilter));
         inner = `
           <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
             <h1 class="text-2xl font-extrabold">Mock Tests</h1>
-            <select class="in !w-52" onchange="testCatFilter=this.value;aRe()">
+            <select class="in !w-full sm:!w-52" onchange="testCatFilter=this.value;aRe()">
               <option value="ALL">All Categories</option>
               ${opts(cats.map(c => [c.id, c.name]), testCatFilter)}
             </select>
@@ -674,9 +709,9 @@ const SUPPORT_EMAIL = 'ronghangcomputer@gmail.com';
           <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
             <h1 class="text-2xl font-extrabold">Practice</h1>
             <div class="flex flex-wrap gap-2 items-center">
-              <select class="in !w-44" onchange="prSet('cat',this.value)"><option value="ALL">All Exams</option>${opts(cats.map(c => [c.id, c.name]), PR.cat)}</select>
-              <select class="in !w-44" onchange="prSet('subj',this.value)">${opts([['ALL','All Subjects'],['General Awareness','General Awareness'],['Mathematics','Mathematics'],['Reasoning','Reasoning']], PR.subj)}</select>
-              <input class="in !w-44" placeholder="Search this page" value="${esc(PR.q)}" oninput="PR.q=this.value;clearTimeout(window._ps);window._ps=setTimeout(go,300)">
+              <select class="in !w-full sm:!w-44" onchange="prSet('cat',this.value)"><option value="ALL">All Exams</option>${opts(cats.map(c => [c.id, c.name]), PR.cat)}</select>
+              <select class="in !w-full sm:!w-44" onchange="prSet('subj',this.value)">${opts([['ALL','All Subjects'], ...SUBJECTS.map(x => [x, x])], PR.subj)}</select>
+              <input class="in !w-full sm:!w-44" placeholder="Search this page" value="${esc(PR.q)}" oninput="PR.q=this.value;clearTimeout(window._ps);window._ps=setTimeout(go,300)">
               <button type="button" class="btn p" onclick="PR.items=null;loadPractice(true)"><i class="fa-solid fa-shuffle"></i> Random 20</button>
             </div>
           </div>
@@ -689,7 +724,7 @@ const SUPPORT_EMAIL = 'ronghangcomputer@gmail.com';
             ${listQ.map((q, i) => {
               const p = practiceAnswers[q.id];
               return `<div class="card p-4">
-                <div class="text-xs font-bold text-blue-700 mb-1">Q${PR.page * 20 + i + 1} &bull; ${esc(q.subject)}</div>
+                <div class="flex justify-between items-start gap-2"><div class="text-xs font-bold text-blue-700 mb-1">Q${PR.page * 20 + i + 1} &bull; ${esc(q.subject)}</div><button type="button" aria-label="Bookmark" onclick="toggleBm('${esc(q.id)}')" class="text-lg ${Svc.sd && Svc.sd.bm[q.id] ? 'text-amber-500' : 'text-slate-300'}"><i class="fa-solid fa-star"></i></button></div>
                 <p class="font-bold text-sm mb-2">${esc(q.text)}</p>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
                   ${['A','B','C','D'].map(k => `<button type="button" onclick="practiceAnswers['${esc(q.id)}']='${k}';aRe()" class="p-2.5 rounded-xl border text-left ${p===k?(k===q.ans?'border-emerald-600 bg-emerald-50 font-bold':'border-rose-600 bg-rose-50 font-bold'):'border-slate-200'}"><b>${k}.</b> ${esc(q[k.toLowerCase()])}</button>`).join('')}
@@ -698,12 +733,19 @@ const SUPPORT_EMAIL = 'ronghangcomputer@gmail.com';
               </div>`;
             }).join('')}
           </div>`;
+      } else if (tab === 'cat') {
+        inner = `<h1 class="text-2xl font-extrabold mb-1">Categories &amp; Subjects</h1><p class="text-sm text-slate-500 mb-4">Pick a category, then any subject to practise.</p>${catGrid()}`;
+      } else if (tab === 'mistakes') {
+        const sd = Svc.sd || { mistakes: {}, bm: {} }, arr = Object.values(sd[nbMode] || {}).reverse();
+        const tb = (k, t) => `<button type="button" class="btn ${nbMode === k ? '' : 'g'} text-xs" onclick="nbMode='${k}';go()">${t} (${Object.keys(sd[k] || {}).length})</button>`;
+        inner = `<h1 class="text-2xl font-extrabold mb-3">Notebook</h1><div class="flex flex-wrap gap-2 mb-4">${tb('mistakes', 'Mistakes')}${tb('bm', 'Bookmarks')}</div>
+          <div class="space-y-3">${!Svc.sd ? '<div class="card p-4 text-sm">Loading...</div>' : arr.length ? arr.map(q => `<div class="card p-4"><div class="flex justify-between gap-2 items-start"><div class="text-xs font-bold text-blue-700 mb-1">${esc(q.subject)}</div><button type="button" class="text-xs text-rose-600 font-bold" onclick="rmNb('${nbMode}','${esc(q.id)}')"><i class="fa-solid fa-trash"></i> Remove</button></div><p class="font-bold text-sm mb-2">${esc(q.text)}</p><div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-xs">${['a','b','c','d'].map(k => `<div class="p-2 rounded-lg border ${q.ans === k.toUpperCase() ? 'border-emerald-600 bg-emerald-50' : 'border-slate-200'}">${k.toUpperCase()}. ${esc(q[k])}</div>`).join('')}</div>${q.exp ? `<details class="mt-2 text-xs"><summary class="cursor-pointer font-bold text-blue-700">Explanation</summary>${esc(q.exp)}</details>` : ''}</div>`).join('') : `<div class="card p-6 text-sm text-slate-500">${nbMode === 'bm' ? 'Tap the star in Practice to bookmark questions.' : 'Wrong answers from your mock tests are collected here automatically.'}</div>`}</div>`;
       } else if (tab === 'ca') {
         inner = `<h1 class="text-2xl font-extrabold mb-4">Current Affairs</h1><div class="space-y-3">${L('ca').slice().reverse().map(c => `<div class="card p-4"><div class="text-xs text-emerald-700 font-bold">${esc(c.category)} &bull; ${esc(c.date)}</div><h2 class="font-extrabold">${esc(c.title)}</h2><p class="text-sm text-slate-600 mt-1">${esc(c.content)}</p></div>`).join('')}</div>`;
       } else if (tab === 'doubts') {
         inner = `<h1 class="text-2xl font-extrabold mb-4">Doubts</h1><form onsubmit="submitDoubt(event)" class="card p-4 mb-4 space-y-2 max-w-xl"><input id="d_subj" class="in" required placeholder="Subject"><textarea id="d_text" class="in" rows="3" required placeholder="Ask your doubt..."></textarea><button class="btn">Submit</button></form><div class="space-y-2">${L('doubts').slice().reverse().map(d => `<div class="card p-3 text-sm"><b>${esc(d.subject)}:</b> ${esc(d.question)}${d.reply ? `<div class="mt-1 text-emerald-700 text-xs"><b>Reply:</b> ${esc(d.reply)}</div>` : ''}</div>`).join('')}</div>`;
       } else if (tab === 'perf') {
-        inner = `<h1 class="text-2xl font-extrabold mb-4">Performance</h1><div class="card p-4 overflow-x-auto"><table class="w-full min-w-[520px]"><thead><tr><th>Date</th><th>Test</th><th>Score</th><th>Correct</th><th>Wrong</th></tr></thead><tbody>${at.slice().reverse().map(a => `<tr><td>${esc(a.at)}</td><td>${esc(by('tests',a.tid)?.title||a.tid)}</td><td class="font-bold">${a.score}</td><td class="text-emerald-700">${a.correct}</td><td class="text-rose-700">${a.wrong}</td></tr>`).join('')}</tbody></table></div>`;
+        inner = `<h1 class="text-2xl font-extrabold mb-4">Performance</h1><div class="card p-4 overflow-x-auto"><div class="tbl-wrap"><table class="w-full min-w-[520px]"><thead><tr><th>Date</th><th>Test</th><th>Score</th><th>Correct</th><th>Wrong</th></tr></thead><tbody>${at.slice().reverse().map(a => `<tr><td>${esc(a.at)}</td><td>${esc(by('tests',a.tid)?.title||a.tid)}</td><td class="font-bold">${a.score}</td><td class="text-emerald-700">${a.correct}</td><td class="text-rose-700">${a.wrong}</td></tr>`).join('')}</tbody></table></div></div>`;
       }
 
       $('#app').innerHTML = `
@@ -749,7 +791,7 @@ const SUPPORT_EMAIL = 'ronghangcomputer@gmail.com';
       const picked = ex.ans[q.id] || '';
       $('#app').innerHTML = `
         <div class="min-h-screen flex flex-col">
-          <header class="bg-blue-950 text-white px-4 py-3 flex items-center justify-between">
+          <header class="bg-blue-950 text-white px-3 sm:px-4 py-3 flex items-center justify-between gap-2 sticky top-0 z-30">
             <div><div class="font-bold text-sm sm:text-base">${esc(ex.t.title)}</div><div class="text-xs text-blue-200">+${ex.t.m} / -${ex.t.n}</div></div>
             <div class="flex items-center gap-2"><span class="bg-white/10 px-3 py-1 rounded-lg font-mono font-bold" id="clock">${fmt(ex.left)}</span><button class="btn r text-xs" onclick="submitExam()">Submit</button></div>
           </header>
@@ -758,13 +800,13 @@ const SUPPORT_EMAIL = 'ronghangcomputer@gmail.com';
               <div class="text-xs font-bold text-slate-500 mb-2">Q${ex.i+1}/${ex.qs.length} &bull; ${esc(q.subject)}</div>
               <h2 class="font-bold text-base mb-4">${esc(q.text)}</h2>
               <div class="space-y-2">${['A','B','C','D'].map(k => `<label class="flex gap-2.5 p-3 rounded-xl border cursor-pointer ${picked===k?'border-blue-600 bg-blue-50 font-bold':'border-slate-200'}"><input type="radio" name="opt" ${picked===k?'checked':''} onchange="ex.ans['${esc(q.id)}']='${k}';ex.st[ex.i]='A';examRun()"><span><b>${k}.</b> ${esc(q[k.toLowerCase()])}</span></label>`).join('')}</div>
-              <div class="flex justify-between mt-5 pt-4 border-t">
+              <div class="flex flex-wrap gap-2 justify-between mt-5 pt-4 border-t">
                 <div class="flex gap-2"><button class="btn g text-xs" onclick="delete ex.ans['${esc(q.id)}'];ex.st[ex.i]='N';examRun()">Clear</button><button class="btn p text-xs" onclick="ex.st[ex.i]='M';if(ex.i<ex.qs.length-1)ex.i++;examRun()">Review</button></div>
                 <div class="flex gap-2"><button class="btn g text-xs" onclick="if(ex.i>0)ex.i--;examRun()">Prev</button><button class="btn text-xs" onclick="if(ex.i<ex.qs.length-1)ex.i++;examRun()">Next</button></div>
               </div>
             </div>
             <aside class="lg:col-span-4 card p-4 h-fit">
-              <div class="grid grid-cols-5 gap-2">${ex.qs.map((_, idx) => `<button class="q-btn ${ex.st[idx]} ${idx===ex.i?'cur':''}" onclick="ex.i=${idx};examRun()">${idx+1}</button>`).join('')}</div>
+              <div class="grid grid-cols-5 sm:grid-cols-8 lg:grid-cols-5 gap-2">${ex.qs.map((_, idx) => `<button class="q-btn ${ex.st[idx]} ${idx===ex.i?'cur':''}" onclick="ex.i=${idx};examRun()">${idx+1}</button>`).join('')}</div>
             </aside>
           </div>
         </div>`;
@@ -779,14 +821,15 @@ const SUPPORT_EMAIL = 'ronghangcomputer@gmail.com';
       ex.submitted = rec;
       await Svc.save('attempts', rec);
       Svc.writeBoard().catch(() => {});
+      try { await Svc.loadSD(); ex.qs.forEach(q => { const a = ex.ans[q.id]; if (a && a !== q.ans) Svc.sd.mistakes[q.id] = snap(q); else if (a === q.ans) delete Svc.sd.mistakes[q.id]; }); await Svc.saveSD(); } catch (_) {}
       toast(auto ? 'Time up! Submitted.' : 'Submitted! Highest score updates ranking.');
       resultView();
     }
 
     function resultView() {
       const r = ex.submitted;
-      $('#app').innerHTML = `<div class="min-h-screen p-6 max-w-3xl mx-auto space-y-4">
-        <div class="card p-5 flex items-center justify-between"><div><h1 class="text-xl font-extrabold">${esc(ex.t.title)}</h1><p class="text-sm text-slate-600">Score: <b>${r.score}</b> / ${r.maxScore} &bull; Correct: ${r.correct} &bull; Wrong: ${r.wrong}</p></div><button class="btn" onclick="ex=null;setTab('ranking')">View Ranking</button></div>
+      $('#app').innerHTML = `<div class="min-h-screen p-3 sm:p-6 max-w-3xl mx-auto space-y-4">
+        <div class="card p-4 sm:p-5 flex flex-wrap gap-2 items-center justify-between"><div><h1 class="text-xl font-extrabold">${esc(ex.t.title)}</h1><p class="text-sm text-slate-600">Score: <b>${r.score}</b> / ${r.maxScore} &bull; Correct: ${r.correct} &bull; Wrong: ${r.wrong}</p></div><button class="btn" onclick="ex=null;setTab('ranking')">View Ranking</button></div>
         ${ex.qs.map((q, i) => `<div class="card p-4 text-sm"><div class="font-bold">Q${i+1}. ${esc(q.text)}</div><div class="text-xs mt-1">Your: <b>${esc(r.ans[q.id]||'—')}</b> | Correct: <b class="text-emerald-700">${q.ans}</b></div><div class="text-xs text-slate-600 mt-1">${esc(q.exp||'')}</div></div>`).join('')}
       </div>`;
     }
@@ -825,14 +868,14 @@ const SUPPORT_EMAIL = 'ronghangcomputer@gmail.com';
         </div>`;
       } else if (tab === 'cats') {
         body = `<div class="card p-5"><div class="flex justify-between mb-4"><h1 class="text-xl font-extrabold">Exam Categories (${cats.length})</h1><button class="btn" onclick="openCatModal()">+ Add Category</button></div>
-          <table class="w-full"><thead><tr><th>Name</th><th>Group</th><th>Default Marks</th><th>Action</th></tr></thead><tbody>
+          <div class="tbl-wrap"><table class="w-full"><thead><tr><th>Name</th><th>Group</th><th>Default Marks</th><th>Action</th></tr></thead><tbody>
             ${cats.map(c => `<tr><td class="font-bold">${esc(c.name)}</td><td>${esc(c.group||'EXAM')}</td><td>+${c.defM ?? 1} / -${c.defN ?? 0.33}</td><td><button class="btn r text-xs !py-1 !px-2" onclick="delCat('${esc(c.id)}')">Delete</button></td></tr>`).join('')}
-          </tbody></table></div>`;
+          </tbody></table></div></div>`;
       } else if (tab === 'tests') {
         body = `<div class="card p-5"><div class="flex justify-between mb-4"><h1 class="text-xl font-extrabold">Mock Tests (${ts.length})</h1><button class="btn" onclick="openTestModal()">+ Add Mock Test</button></div>
-          <table class="w-full"><thead><tr><th>Title</th><th>Category</th><th>Dur</th><th>Marks</th><th>Status</th><th>Action</th></tr></thead><tbody>
+          <div class="tbl-wrap"><table class="w-full"><thead><tr><th>Title</th><th>Category</th><th>Dur</th><th>Marks</th><th>Status</th><th>Action</th></tr></thead><tbody>
             ${sortTestsAsc(ts).map(t => `<tr><td class="font-bold">${esc(t.title)}</td><td>${esc(by('cats',t.cat)?.name||t.cat)}</td><td>${t.dur}m</td><td>+${t.m}/-${t.n}</td><td>${esc(t.st)}</td><td><button class="btn r text-xs !py-1 !px-2" onclick="delTest('${esc(t.id)}')">Delete</button></td></tr>`).join('')}
-          </tbody></table></div>`;
+          </tbody></table></div></div>`;
       } else if (tab === 'qs') {
         const listQ = qs.filter(q => !qt || q.tid === qt);
         body = `<div class="card p-5 space-y-4">
@@ -851,23 +894,23 @@ const SUPPORT_EMAIL = 'ronghangcomputer@gmail.com';
       } else if (tab === 'materials') {
         body = `<div class="card p-5"><div class="flex justify-between mb-4"><h1 class="text-xl font-extrabold">PDF E-Books &amp; PYQs (${mats.length})</h1><button class="btn" onclick="openPdfLinkModal()">+ Add PDF Link</button></div>
           <p class="text-xs text-slate-500 mb-3">100% Free Forever: Upload PDFs to your Google Drive (set "Anyone with the link") or GitHub and paste the link below.</p>
-          <table class="w-full"><thead><tr><th>Title</th><th>Type</th><th>Category</th><th>Subject</th><th>File</th><th>Action</th></tr></thead><tbody>
+          <div class="tbl-wrap"><table class="w-full"><thead><tr><th>Title</th><th>Type</th><th>Category</th><th>Subject</th><th>File</th><th>Action</th></tr></thead><tbody>
             ${mats.map(m=>{const subj=m.subject||'All Subjects';return `<tr><td class="font-bold">${esc(m.title)}</td><td>${esc(m.type)}</td><td>${esc(by('cats',m.catId)?.name||m.group||'—')}</td><td><span class="text-xs font-bold px-2 py-0.5 rounded-full border ${subjectBadgeColor(subj)}">${esc(subj)}</span></td><td><button class="text-blue-700 underline text-xs font-bold" onclick="viewPdfModal('${esc(m.title)}','${esc(m.url)}')">Preview PDF</button></td><td><button class="btn r text-xs !py-1 !px-2" onclick="delMat('${esc(m.id)}')">Delete</button></td></tr>`;}).join('')}
-          </tbody></table></div>`;
+          </tbody></table></div></div>`;
       } else if (tab === 'users') {
         body = `<div class="card p-5">
           <div class="flex items-center justify-between mb-4">
             <h1 class="text-xl font-extrabold">Users (${us.length})</h1>
             <button class="btn" onclick="openCreateStudentModal()"><i class="fa-solid fa-user-plus"></i> Create Student Login</button>
           </div>
-          <table class="w-full"><thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Target</th><th>Status</th><th>Action</th></tr></thead><tbody>
+          <div class="tbl-wrap"><table class="w-full"><thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Target</th><th>Status</th><th>Action</th></tr></thead><tbody>
             ${us.map(u=>`<tr><td class="font-bold">${esc(u.name)}</td><td>${esc(u.login)}</td><td>${esc(u.role)}</td><td>${esc(u.targetExam||'—')}</td><td>${esc(stat(u))}</td><td>${u.id!==me.id?`<button class="btn g text-xs !py-1 !px-2" onclick="toggleSuspend('${esc(u.id)}')">${u.status==='Suspended'?'Activate':'Suspend'}</button>`:''}</td></tr>`).join('')}
-          </tbody></table></div>`;
+          </tbody></table></div></div>`;
       } else if (tab === 'ranking') {
         const ranks = computeRankings('ALL');
-        body = `<div class="card p-5"><div class="flex justify-between items-center mb-4"><h1 class="text-xl font-extrabold">Deduplicated Ranking</h1><button class="btn g text-xs" onclick="if(confirm('Re-read all attempts and questions once to rebuild the leaderboard and question counts?'))Svc.rebuildStats().then(()=>{Svc.boardAt=0;aRe()})">Rebuild leaderboard &amp; counts</button></div><table class="w-full"><thead><tr><th>#</th><th>Student</th><th>Unique Mocks</th><th>Best Total Marks</th><th>Accuracy</th></tr></thead><tbody>
+        body = `<div class="card p-5"><div class="flex justify-between items-center mb-4"><h1 class="text-xl font-extrabold">Deduplicated Ranking</h1><button class="btn g text-xs" onclick="if(confirm('Re-read all attempts and questions once to rebuild the leaderboard and question counts?'))Svc.rebuildStats().then(()=>{Svc.boardAt=0;aRe()})">Rebuild leaderboard &amp; counts</button></div><div class="tbl-wrap"><table class="w-full"><thead><tr><th>#</th><th>Student</th><th>Unique Mocks</th><th>Best Total Marks</th><th>Accuracy</th></tr></thead><tbody>
           ${ranks.map((r,i)=>`<tr><td>${i+1}</td><td class="font-bold">${esc(r.name)}</td><td>${r.uniqueMocks}</td><td class="font-extrabold text-blue-800">${r.totalBestMarks}</td><td>${r.avgAccuracy}%</td></tr>`).join('')}
-        </tbody></table></div>`;
+        </tbody></table></div></div>`;
       } else if (tab === 'ca') {
         body = `<div class="card p-5"><div class="flex justify-between mb-3"><h1 class="text-xl font-extrabold">Current Affairs</h1><button class="btn" onclick="openCAModal()">+ Post</button></div>${L('ca').map(c=>`<div class="p-3 border rounded-xl mb-2"><b>${esc(c.title)}</b> <span class="text-xs text-slate-500">(${esc(c.date)})</span></div>`).join('')}</div>`;
       } else if (tab === 'notifs') {
@@ -944,6 +987,7 @@ const SUPPORT_EMAIL = 'ronghangcomputer@gmail.com';
           <input id="ns_email" type="email" class="in" required placeholder="Student Email">
           <input id="ns_pass" type="password" minlength="6" class="in" required placeholder="Temporary Password (min 6 chars)">
           <select id="ns_exam" class="in">${optsExam}</select>
+          <select id="ns_cat" class="in"><option value="ALL">All Categories &amp; All Subjects</option>${opts(cats.map(c => [c.id, c.name]), 'ALL')}</select>
           <div id="ns_err" class="text-xs font-semibold text-red-700"></div>
           <button class="btn ok w-full">Create Auth &amp; Profile</button>
         </form>`);
@@ -957,7 +1001,7 @@ const SUPPORT_EMAIL = 'ronghangcomputer@gmail.com';
       const targetExam = $('#ns_exam').value;
       try {
         const newUid = await F.createAuthUser(email, pass);
-        const profile = { id: newUid, name, login: email, role: 'student', status: 'Active', targetExam };
+        const profile = { id: newUid, name, login: email, role: 'student', status: 'Active', targetExam, catId: $('#ns_cat').value };
         await F.set('users', newUid, toDoc('users', profile));
         Svc.cache.users.push(fromDoc('users', newUid, toDoc('users', profile)));
         closeM();
@@ -1000,7 +1044,7 @@ const SUPPORT_EMAIL = 'ronghangcomputer@gmail.com';
       const ts = L('tests');
       modal(`<h2 class="text-lg font-extrabold mb-3">Add Question</h2><form onsubmit="saveQ(event)" class="space-y-2.5 text-sm">
         <select id="q_tid" class="in">${opts(ts.map(t=>[t.id,t.title]), qt||ts[0]?.id||'')}</select>
-        <select id="q_subj" class="in"><option>General Awareness</option><option>Mathematics</option><option>Reasoning</option></select>
+        <select id="q_subj" class="in">${SUBJECTS.map(x => `<option>${esc(x)}</option>`).join('')}</select>
         <textarea id="q_text" class="in" rows="2" required placeholder="Question"></textarea>
         <div class="grid grid-cols-2 gap-2"><input id="q_a" class="in" required placeholder="Option A"><input id="q_b" class="in" required placeholder="Option B"><input id="q_c" class="in" required placeholder="Option C"><input id="q_d" class="in" required placeholder="Option D"></div>
         <div class="grid grid-cols-2 gap-2"><select id="q_ans" class="in"><option>A</option><option>B</option><option>C</option><option>D</option></select><input id="q_exp" class="in" placeholder="Explanation"></div>
