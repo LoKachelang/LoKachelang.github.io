@@ -387,7 +387,20 @@
     }
 
     let F, me = null, tab = 'dash', mobileMenuOpen = false, lerr = '';
-    let testCatFilter = 'ALL', rankingCatFilter = 'ALL', practiceSubject = 'ALL', practiceAnswers = {};
+    let testCatFilter = 'ALL', rankingCatFilter = 'ALL', practiceSubject = 'ALL', ebookSubjectFilter = 'ALL', practiceAnswers = {};
+    const EBOOK_SUBJECTS = ['All Subjects', 'General Awareness', 'Mathematics', 'Reasoning', 'English', 'General Science', 'Assam GK & History', 'Computer', 'Current Affairs'];
+    const sortTestsAsc = list => list.slice().sort((a, b) => String(a.title || '').localeCompare(String(b.title || ''), undefined, { numeric: true, sensitivity: 'base' }));
+    const subjectBadgeColor = s => ({
+      'All Subjects': 'bg-slate-100 text-slate-800 border-slate-300',
+      'General Awareness': 'bg-amber-50 text-amber-800 border-amber-200',
+      'Mathematics': 'bg-emerald-50 text-emerald-800 border-emerald-200',
+      'Reasoning': 'bg-purple-50 text-purple-800 border-purple-200',
+      'English': 'bg-sky-50 text-sky-800 border-sky-200',
+      'General Science': 'bg-teal-50 text-teal-800 border-teal-200',
+      'Assam GK & History': 'bg-rose-50 text-rose-800 border-rose-200',
+      'Computer': 'bg-indigo-50 text-indigo-800 border-indigo-200',
+      'Current Affairs': 'bg-orange-50 text-orange-800 border-orange-200'
+    }[s] || 'bg-blue-50 text-blue-800 border-blue-200');
     let qt = '', ex = null, timer = null, authMode = 'login', notifOpen = false;
 
     const L = c => Svc.list(c);
@@ -741,7 +754,7 @@
             </table>
           </div>`;
       } else if (tab === 'tests') {
-        const listT = tests.filter(t => testCatFilter === 'ALL' || t.cat === testCatFilter);
+        const listT = sortTestsAsc(tests.filter(t => testCatFilter === 'ALL' || t.cat === testCatFilter));
         inner = `
           <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
             <h1 class="text-2xl font-extrabold">Mock Tests</h1>
@@ -766,22 +779,37 @@
           </div>`;
       } else if (tab === 'ebooks' || tab === 'pyq') {
         const want = tab === 'ebooks' ? 'ebook' : 'pyq';
-        const items = L('materials').filter(m => m.type === want || (tab === 'ebooks' && m.type === 'note'));
+        const allItems = L('materials').filter(m => m.type === want || (tab === 'ebooks' && m.type === 'note'));
+        const availSubjects = [...new Set([...EBOOK_SUBJECTS, ...allItems.map(m => m.subject || 'All Subjects')])];
+        const items = allItems.filter(m => ebookSubjectFilter === 'ALL' || (m.subject || 'All Subjects') === ebookSubjectFilter || (m.subject || 'All Subjects') === 'All Subjects');
         inner = `
-          <h1 class="text-2xl font-extrabold mb-4">${tab === 'ebooks' ? 'PDF E-Books & Study Notes' : 'Previous Year Papers'}</h1>
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <h1 class="text-2xl font-extrabold">${tab === 'ebooks' ? 'PDF E-Books & Study Notes' : 'Previous Year Papers'}</h1>
+            <select class="in !w-56" onchange="ebookSubjectFilter=this.value;aRe()">
+              <option value="ALL" ${ebookSubjectFilter === 'ALL' ? 'selected' : ''}>Filter: All Subjects</option>
+              ${availSubjects.map(s => `<option value="${esc(s)}" ${ebookSubjectFilter === s ? 'selected' : ''}>${esc(s)}</option>`).join('')}
+            </select>
+          </div>
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            ${items.length ? items.map(m => `
+            ${items.length ? items.map(m => {
+              const subj = m.subject || 'All Subjects';
+              const badgeCls = subjectBadgeColor(subj);
+              return `
               <div class="card p-5 flex flex-col justify-between gap-3">
                 <div>
-                  <span class="text-xs font-bold px-2 py-0.5 rounded bg-blue-50 text-blue-700">${esc(by('cats', m.catId)?.name || m.group || 'General')}</span>
-                  <h2 class="text-base font-extrabold mt-2">${esc(m.title)}</h2>
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-100">${esc(by('cats', m.catId)?.name || m.group || 'General')}</span>
+                    <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full border ${badgeCls}"><i class="fa-solid fa-tag mr-1"></i>${esc(subj)}</span>
+                  </div>
+                  <h2 class="text-base font-extrabold mt-2.5">${esc(m.title)}</h2>
                   <p class="text-xs text-slate-600 mt-1">${esc(m.desc || '')}</p>
                 </div>
                 <div class="flex gap-2">
                   <button type="button" class="btn text-xs" onclick="viewPdfModal('${esc(m.title)}','${esc(m.url)}')"><i class="fa-solid fa-eye"></i> Read PDF</button>
                   <a href="${esc(m.url)}" target="_blank" rel="noopener" class="btn g text-xs"><i class="fa-solid fa-arrow-up-right-from-square"></i> Open Link</a>
                 </div>
-              </div>`).join('') : '<div class="card p-6 text-slate-500 text-sm">No PDFs added yet.</div>'}
+              </div>`;
+            }).join('') : '<div class="card p-6 text-slate-500 text-sm">No PDFs found for this subject.</div>'}
           </div>`;
       } else if (tab === 'practice') {
         const listQ = L('qs').filter(q => practiceSubject === 'ALL' || q.subject === practiceSubject);
@@ -936,7 +964,7 @@
       } else if (tab === 'tests') {
         body = `<div class="card p-5"><div class="flex justify-between mb-4"><h1 class="text-xl font-extrabold">Mock Tests (${ts.length})</h1><button class="btn" onclick="openTestModal()">+ Add Mock Test</button></div>
           <table class="w-full"><thead><tr><th>Title</th><th>Category</th><th>Dur</th><th>Marks</th><th>Status</th><th>Action</th></tr></thead><tbody>
-            ${ts.map(t => `<tr><td class="font-bold">${esc(t.title)}</td><td>${esc(by('cats',t.cat)?.name||t.cat)}</td><td>${t.dur}m</td><td>+${t.m}/-${t.n}</td><td>${esc(t.st)}</td><td><button class="btn r text-xs !py-1 !px-2" onclick="delTest('${esc(t.id)}')">Delete</button></td></tr>`).join('')}
+            ${sortTestsAsc(ts).map(t => `<tr><td class="font-bold">${esc(t.title)}</td><td>${esc(by('cats',t.cat)?.name||t.cat)}</td><td>${t.dur}m</td><td>+${t.m}/-${t.n}</td><td>${esc(t.st)}</td><td><button class="btn r text-xs !py-1 !px-2" onclick="delTest('${esc(t.id)}')">Delete</button></td></tr>`).join('')}
           </tbody></table></div>`;
       } else if (tab === 'qs') {
         const listQ = qs.filter(q => !qt || q.tid === qt);
@@ -944,7 +972,7 @@
           <div class="flex flex-wrap items-center justify-between gap-2">
             <h1 class="text-xl font-extrabold">Questions &amp; Excel (${listQ.length})</h1>
             <div class="flex flex-wrap gap-2">
-              <select class="in !w-48" onchange="qt=this.value;aRe()"><option value="">All Tests</option>${opts(ts.map(t=>[t.id,t.title]),qt)}</select>
+              <select class="in !w-48" onchange="qt=this.value;aRe()"><option value="">All Tests</option>${opts(sortTestsAsc(ts).map(t=>[t.id,t.title]),qt)}</select>
               <button class="btn g text-xs" onclick="downloadExcelTemplate()"><i class="fa-solid fa-download"></i> Template .xlsx</button>
               <label class="btn ok text-xs cursor-pointer"><i class="fa-solid fa-file-import"></i> Import .xlsx<input type="file" accept=".xlsx,.xls,.csv" class="hidden" onchange="importExcelQuestions(event)"></label>
               <button class="btn p text-xs" onclick="exportExcelQuestions()"><i class="fa-solid fa-file-export"></i> Export .xlsx</button>
@@ -956,8 +984,8 @@
       } else if (tab === 'materials') {
         body = `<div class="card p-5"><div class="flex justify-between mb-4"><h1 class="text-xl font-extrabold">PDF E-Books &amp; PYQs (${mats.length})</h1><button class="btn" onclick="openPdfLinkModal()">+ Add PDF Link</button></div>
           <p class="text-xs text-slate-500 mb-3">100% Free Forever: Upload PDFs to your Google Drive (set "Anyone with the link") or GitHub and paste the link below.</p>
-          <table class="w-full"><thead><tr><th>Title</th><th>Type</th><th>Category</th><th>File</th><th>Action</th></tr></thead><tbody>
-            ${mats.map(m=>`<tr><td class="font-bold">${esc(m.title)}</td><td>${esc(m.type)}</td><td>${esc(by('cats',m.catId)?.name||m.group||'—')}</td><td><button class="text-blue-700 underline text-xs font-bold" onclick="viewPdfModal('${esc(m.title)}','${esc(m.url)}')">Preview PDF</button></td><td><button class="btn r text-xs !py-1 !px-2" onclick="delMat('${esc(m.id)}')">Delete</button></td></tr>`).join('')}
+          <table class="w-full"><thead><tr><th>Title</th><th>Type</th><th>Category</th><th>Subject</th><th>File</th><th>Action</th></tr></thead><tbody>
+            ${mats.map(m=>{const subj=m.subject||'All Subjects';return `<tr><td class="font-bold">${esc(m.title)}</td><td>${esc(m.type)}</td><td>${esc(by('cats',m.catId)?.name||m.group||'—')}</td><td><span class="text-xs font-bold px-2 py-0.5 rounded-full border ${subjectBadgeColor(subj)}">${esc(subj)}</span></td><td><button class="text-blue-700 underline text-xs font-bold" onclick="viewPdfModal('${esc(m.title)}','${esc(m.url)}')">Preview PDF</button></td><td><button class="btn r text-xs !py-1 !px-2" onclick="delMat('${esc(m.id)}')">Delete</button></td></tr>`;}).join('')}
           </tbody></table></div>`;
       } else if (tab === 'users') {
         body = `<div class="card p-5">
@@ -1162,9 +1190,10 @@
       const cats = L('cats');
       modal(`<h2 class="text-lg font-extrabold mb-3">Add Free PDF E-Book / PYQ Link</h2><form onsubmit="savePdfMaterial(event)" class="space-y-3 text-sm">
         <input id="pdf_title" class="in" required placeholder="Book / PYQ Title">
-        <div class="grid grid-cols-2 gap-2">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
           <select id="pdf_type" class="in"><option value="ebook">E-Book PDF</option><option value="pyq">PYQ Paper PDF</option></select>
           <select id="pdf_cat" class="in">${opts(cats.map(c=>[c.id,c.name]), cats[0]?.id||'')}</select>
+          <select id="pdf_subject" class="in">${EBOOK_SUBJECTS.map(s=>`<option value="${esc(s)}">${esc(s)}</option>`).join('')}</select>
         </div>
         <input id="pdf_url" type="url" required class="in" placeholder="Paste Google Drive share link or direct .pdf URL">
         <textarea id="pdf_desc" class="in" rows="2" placeholder="Description"></textarea>
@@ -1177,6 +1206,7 @@
         title: $('#pdf_title').value.trim(),
         type: $('#pdf_type').value,
         catId: $('#pdf_cat').value,
+        subject: $('#pdf_subject').value || 'All Subjects',
         url: $('#pdf_url').value.trim(),
         desc: $('#pdf_desc').value.trim()
       });
