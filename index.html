@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Lokachelang — RRB NTPC UG CBT-1, SSC &amp; ADRE Portal</title>
-  <meta name="description" content="Free RRB NTPC UG CBT-1, SSC, and ADRE preparation portal with mock tests, Excel question import/export, permanent PDF e-books, analytics, and deduplicated rankings.">
+  <meta name="description" content="Free RRB NTPC UG CBT-1, SSC, and ADRE preparation portal with mock tests, Excel question import/export, PDF e-books, analytics, and deduplicated rankings.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://lokachelang.web.app/">
 
@@ -132,19 +132,15 @@
       initializeFirestore, collection, doc, getDoc, getDocs, setDoc, deleteDoc,
       query, where, Timestamp
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-    import {
-      getStorage, ref, uploadBytesResumable, getDownloadURL, deleteObject
-    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-storage.js";
 
     const FILE = location.protocol === 'file:';
-    let auth, db, storage, initError;
+    let auth, db, initError;
 
     if (!FILE) {
       try {
         const app = initializeApp(firebaseConfig);
         auth = getAuth(app);
         db = initializeFirestore(app, { ignoreUndefinedProperties: true });
-        storage = getStorage(app);
       } catch (e) { initError = e; }
     }
 
@@ -189,22 +185,7 @@
       },
       set: (c, id, d) => setDoc(doc(db, c, id), d),
       del: (c, id) => deleteDoc(doc(db, c, id)),
-      ts: s => Timestamp.fromDate(new Date((s || '2099-12-31') + 'T23:59:59')),
-      uploadFile(path, file, onProg) {
-        return new Promise((resolve, reject) => {
-          const r = ref(storage, path);
-          const task = uploadBytesResumable(r, file);
-          task.on('state_changed',
-            snap => onProg && onProg(Math.round((snap.bytesTransferred / snap.totalBytes) * 100)),
-            reject,
-            async () => resolve({ url: await getDownloadURL(task.snapshot.ref), path })
-          );
-        });
-      },
-      async deleteFile(path) {
-        if (!path) return;
-        await deleteObject(ref(storage, path)).catch(() => {});
-      }
+      ts: s => Timestamp.fromDate(new Date((s || '2099-12-31') + 'T23:59:59'))
     };
 
     window.addEventListener('DOMContentLoaded', () => window.startApp && window.startApp(FB));
@@ -236,6 +217,40 @@
     const today = () => new Date().toISOString().slice(0, 10);
     const fmt = s => String(Math.floor(Math.max(0, s) / 60)).padStart(2, '0') + ':' + String(Math.max(0, s) % 60).padStart(2, '0');
     const opts = (it, v) => it.map(([a, b]) => `<option value="${esc(a)}" ${a === v ? 'selected' : ''}>${esc(b)}</option>`).join('');
+
+    /* Automatically turns Google Drive /view links into embeddable /preview links */
+    function normalizePdfUrl(url) {
+      const u = String(url || '').trim();
+      const driveMatch = u.match(/drive\.google\.com\/file\/d\/([^/]+)/);
+      if (driveMatch) return `https://drive.google.com/file/d/${driveMatch[1]}/preview`;
+      return u;
+    }
+
+    /* Compresses uploaded images in-browser so they fit 100% free inside Firestore (no Storage billing!) */
+    function compressImageToDataUrl(file, maxW = 1280, quality = 0.78) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = reject;
+        reader.onload = ev => {
+          const img = new Image();
+          img.onerror = reject;
+          img.onload = () => {
+            const scale = Math.min(1, maxW / img.width);
+            const w = Math.round(img.width * scale);
+            const h = Math.round(img.height * scale);
+            const canvas = document.createElement('canvas');
+            canvas.width = w; canvas.height = h;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, w, h);
+            const dataUrl = canvas.toDataURL('image/webp', quality);
+            if (dataUrl.length > 650000) reject(new Error('Image too large even after compression. Use a smaller image or paste an image URL.'));
+            else resolve(dataUrl);
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
 
     const ren = (o, m, rev) => {
       const r = {};
@@ -280,9 +295,7 @@
         royalColor: '#1649c9',
         canvasColor: '#eef3fa',
         logoUrl: '',
-        logoPath: '',
-        wallpaperUrl: '',
-        wallpaperPath: ''
+        wallpaperUrl: ''
       },
       async loadPortalSettings() {
         try {
@@ -467,11 +480,11 @@
               <div>
                 <div class="bg-white rounded-2xl px-4 py-2.5 inline-flex mb-5">${brandLogoHTML(false, false)}</div>
                 <h2 class="text-2xl sm:text-3xl font-extrabold italic">${signupOpen ? '100% Free Forever' : 'Invite & Fee-Managed Access'}</h2>
-                <p class="text-blue-100 text-sm mt-2">RRB NTPC UG CBT-1, ADRE, SSC &amp; custom exams with deduplicated highest-score rankings and permanent PDF e-books.</p>
+                <p class="text-blue-100 text-sm mt-2">RRB NTPC UG CBT-1, ADRE, SSC &amp; custom exams with deduplicated highest-score rankings and PDF e-books.</p>
               </div>
               <div class="grid grid-cols-2 gap-2.5 mt-6 text-xs font-bold">
                 <div class="bg-white/15 rounded-xl p-3"><i class="fa-solid fa-file-excel mr-1.5 text-emerald-300"></i>Excel Q Import/Export</div>
-                <div class="bg-white/15 rounded-xl p-3"><i class="fa-solid fa-book-open mr-1.5 text-amber-300"></i>Permanent PDF E-Books</div>
+                <div class="bg-white/15 rounded-xl p-3"><i class="fa-solid fa-book-open mr-1.5 text-amber-300"></i>Google Drive PDF Reader</div>
                 <div class="bg-white/15 rounded-xl p-3"><i class="fa-solid fa-trophy mr-1.5 text-sky-300"></i>Highest-Score Ranking</div>
                 <div class="bg-white/15 rounded-xl p-3"><i class="fa-solid fa-layer-group mr-1.5 text-purple-300"></i>Future Exam Categories</div>
               </div>
@@ -534,7 +547,7 @@
       'auth/invalid-credential': 'Invalid email or password.',
       'auth/email-already-in-use': 'Email already registered. Please login.',
       'app/email-taken': 'Email already registered. Please login.',
-      'permission-denied': 'Firestore/Storage permission denied. Check sign-up status, admin role, and Firebase rules.'
+      'permission-denied': 'Firestore permission denied. Check sign-up status, admin role, and Firebase rules.'
     }[e?.code] || e?.message || 'Something went wrong.');
 
     async function login(e) {
@@ -755,7 +768,7 @@
         const want = tab === 'ebooks' ? 'ebook' : 'pyq';
         const items = L('materials').filter(m => m.type === want || (tab === 'ebooks' && m.type === 'note'));
         inner = `
-          <h1 class="text-2xl font-extrabold mb-4">${tab === 'ebooks' ? 'Permanent PDF E-Books & Notes' : 'Previous Year Papers'}</h1>
+          <h1 class="text-2xl font-extrabold mb-4">${tab === 'ebooks' ? 'PDF E-Books & Study Notes' : 'Previous Year Papers'}</h1>
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
             ${items.length ? items.map(m => `
               <div class="card p-5 flex flex-col justify-between gap-3">
@@ -766,9 +779,9 @@
                 </div>
                 <div class="flex gap-2">
                   <button type="button" class="btn text-xs" onclick="viewPdfModal('${esc(m.title)}','${esc(m.url)}')"><i class="fa-solid fa-eye"></i> Read PDF</button>
-                  <a href="${esc(m.url)}" target="_blank" rel="noopener" download class="btn g text-xs"><i class="fa-solid fa-download"></i> Download</a>
+                  <a href="${esc(m.url)}" target="_blank" rel="noopener" class="btn g text-xs"><i class="fa-solid fa-arrow-up-right-from-square"></i> Open Link</a>
                 </div>
-              </div>`).join('') : '<div class="card p-6 text-slate-500 text-sm">No PDFs uploaded yet.</div>'}
+              </div>`).join('') : '<div class="card p-6 text-slate-500 text-sm">No PDFs added yet.</div>'}
           </div>`;
       } else if (tab === 'practice') {
         const listQ = L('qs').filter(q => practiceSubject === 'ALL' || q.subject === practiceSubject);
@@ -814,8 +827,9 @@
     }
 
     function viewPdfModal(title, url) {
+      const embedUrl = normalizePdfUrl(url);
       modal(`<div class="flex items-center justify-between mb-3"><h2 class="font-extrabold text-base">${esc(title)}</h2><button class="btn g text-xs" onclick="closeM()">Close</button></div>
-        <iframe src="${esc(url)}" class="w-full h-[68vh] rounded-xl border border-slate-200"></iframe>`);
+        <iframe src="${esc(embedUrl)}" class="w-full h-[68vh] rounded-xl border border-slate-200" allow="autoplay"></iframe>`);
     }
 
     async function submitDoubt(e) {
@@ -912,7 +926,7 @@
           <button class="btn ok" onclick="openTestModal()">+ New Mock Test</button>
           <button class="btn p" onclick="openCreateStudentModal()">+ Create Student Login</button>
           <button class="btn g" onclick="setTab('qs')">Excel Import / Export</button>
-          <button class="btn g" onclick="setTab('materials')">Upload PDF E-Book</button>
+          <button class="btn g" onclick="setTab('materials')">+ Add PDF E-Book</button>
         </div>`;
       } else if (tab === 'cats') {
         body = `<div class="card p-5"><div class="flex justify-between mb-4"><h1 class="text-xl font-extrabold">Exam Categories (${cats.length})</h1><button class="btn" onclick="openCatModal()">+ Add Category</button></div>
@@ -940,9 +954,10 @@
           <div class="space-y-2">${listQ.map((q,i)=>`<div class="p-3 rounded-xl border flex justify-between gap-2"><div><div class="text-xs font-bold text-blue-700">${esc(by('tests',q.tid)?.title||q.tid)} &bull; ${esc(q.subject)} &bull; Ans: ${q.ans}</div><div class="font-bold text-sm">${i+1}. ${esc(q.text)}</div><div class="text-xs text-slate-500">${esc(q.exp||'')}</div></div><button class="btn r text-xs !py-1 !px-2 h-fit" onclick="delQ('${esc(q.id)}')">Delete</button></div>`).join('')}</div>
         </div>`;
       } else if (tab === 'materials') {
-        body = `<div class="card p-5"><div class="flex justify-between mb-4"><h1 class="text-xl font-extrabold">Permanent PDF E-Books &amp; PYQs (${mats.length})</h1><button class="btn" onclick="openPdfUploadModal()">+ Upload PDF</button></div>
+        body = `<div class="card p-5"><div class="flex justify-between mb-4"><h1 class="text-xl font-extrabold">PDF E-Books &amp; PYQs (${mats.length})</h1><button class="btn" onclick="openPdfLinkModal()">+ Add PDF Link</button></div>
+          <p class="text-xs text-slate-500 mb-3">100% Free Forever: Upload PDFs to your Google Drive (set "Anyone with the link") or GitHub and paste the link below.</p>
           <table class="w-full"><thead><tr><th>Title</th><th>Type</th><th>Category</th><th>File</th><th>Action</th></tr></thead><tbody>
-            ${mats.map(m=>`<tr><td class="font-bold">${esc(m.title)}</td><td>${esc(m.type)}</td><td>${esc(by('cats',m.catId)?.name||m.group||'—')}</td><td><a href="${esc(m.url)}" target="_blank" class="text-blue-700 underline text-xs">Open PDF</a></td><td><button class="btn r text-xs !py-1 !px-2" onclick="delMat('${esc(m.id)}','${esc(m.storagePath||'')}')">Delete</button></td></tr>`).join('')}
+            ${mats.map(m=>`<tr><td class="font-bold">${esc(m.title)}</td><td>${esc(m.type)}</td><td>${esc(by('cats',m.catId)?.name||m.group||'—')}</td><td><button class="text-blue-700 underline text-xs font-bold" onclick="viewPdfModal('${esc(m.title)}','${esc(m.url)}')">Preview PDF</button></td><td><button class="btn r text-xs !py-1 !px-2" onclick="delMat('${esc(m.id)}')">Delete</button></td></tr>`).join('')}
           </tbody></table></div>`;
       } else if (tab === 'users') {
         body = `<div class="card p-5">
@@ -967,7 +982,7 @@
       } else if (tab === 'settings') {
         const p = Svc.portal;
         body = `<div class="card p-6 max-w-2xl space-y-5">
-          <h1 class="text-xl font-extrabold">Sign-Up Control, Themes &amp; Branding</h1>
+          <h1 class="text-xl font-extrabold">Sign-Up Control, Themes &amp; Branding (100% Free)</h1>
           <div class="p-4 rounded-2xl border border-slate-200 bg-slate-50 space-y-2">
             <label class="flex items-center justify-between gap-3 cursor-pointer">
               <div>
@@ -988,10 +1003,17 @@
             <button type="submit" class="btn col-span-2 sm:col-span-4">Save Colors Globally</button>
           </form>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-3 border-t text-xs">
-            <div><label class="font-bold block mb-1">Upload Logo (PNG/SVG/WEBP)</label><input type="file" accept="image/*" onchange="uploadBranding(event,'logo')" class="in"></div>
-            <div><label class="font-bold block mb-1">Upload Login Wallpaper</label><input type="file" accept="image/*" onchange="uploadBranding(event,'wallpaper')" class="in"></div>
+            <div class="space-y-1.5">
+              <label class="font-bold block">Upload Logo (Auto-compressed, Free)</label>
+              <input type="file" accept="image/*" onchange="uploadBrandingFree(event,'logo')" class="in">
+              ${p.logoUrl ? `<button type="button" class="btn g text-xs" onclick="clearBranding('logo')">Reset Default Logo</button>` : ''}
+            </div>
+            <div class="space-y-1.5">
+              <label class="font-bold block">Upload Login Wallpaper (Auto-compressed, Free)</label>
+              <input type="file" accept="image/*" onchange="uploadBrandingFree(event,'wallpaper')" class="in">
+              ${p.wallpaperUrl ? `<button type="button" class="btn g text-xs" onclick="clearBranding('wallpaper')">Reset Default Wallpaper</button>` : ''}
+            </div>
           </div>
-          <div id="brand_prog" class="text-xs font-bold text-blue-700"></div>
         </div>`;
       }
 
@@ -1015,7 +1037,7 @@
         </div>`;
     }
 
-    /* Admin Modals, Student Login Creation, Sign-Up Toggle, Excel & Storage Handlers */
+    /* Admin Modals, Student Login Creation, Sign-Up Toggle, Excel & Free Storage Handlers */
     function openCreateStudentModal() {
       const cats = L('cats');
       const optsExam = (cats.length ? cats.map(c => c.name) : ['RRB NTPC UG', 'ADRE Grade III & IV', 'SSC CGL / CHSL'])
@@ -1136,34 +1158,32 @@
       XLSX.writeFile(wb, 'lokachelang-questions-export.xlsx');
     }
 
-    function openPdfUploadModal() {
+    function openPdfLinkModal() {
       const cats = L('cats');
-      modal(`<h2 class="text-lg font-extrabold mb-3">Upload Permanent PDF E-Book / PYQ</h2><form onsubmit="savePdfMaterial(event)" class="space-y-3 text-sm">
+      modal(`<h2 class="text-lg font-extrabold mb-3">Add Free PDF E-Book / PYQ Link</h2><form onsubmit="savePdfMaterial(event)" class="space-y-3 text-sm">
         <input id="pdf_title" class="in" required placeholder="Book / PYQ Title">
         <div class="grid grid-cols-2 gap-2">
           <select id="pdf_type" class="in"><option value="ebook">E-Book PDF</option><option value="pyq">PYQ Paper PDF</option></select>
           <select id="pdf_cat" class="in">${opts(cats.map(c=>[c.id,c.name]), cats[0]?.id||'')}</select>
         </div>
-        <input id="pdf_file" type="file" accept="application/pdf" required class="in">
+        <input id="pdf_url" type="url" required class="in" placeholder="Paste Google Drive share link or direct .pdf URL">
         <textarea id="pdf_desc" class="in" rows="2" placeholder="Description"></textarea>
-        <div id="pdf_prog" class="text-xs font-bold text-blue-700"></div>
-        <button class="btn w-full">Upload Permanently</button></form>`);
+        <button class="btn w-full">Save PDF E-Book</button></form>`);
     }
 
     async function savePdfMaterial(e) {
       e.preventDefault();
-      const file = $('#pdf_file').files?.[0]; if (!file) return;
-      const id = F.newId('materials');
-      const path = `ebooks/${id}/${Date.now()}_${file.name.replace(/[^a-zA-Z0-9._-]/g,'_')}`;
-      const up = await F.uploadFile(path, file, p => { $('#pdf_prog').textContent = `Uploading: ${p}%`; });
       await Svc.save('materials', {
-        id, title: $('#pdf_title').value.trim(), type: $('#pdf_type').value,
-        catId: $('#pdf_cat').value, url: up.url, storagePath: up.path, desc: $('#pdf_desc').value.trim()
+        title: $('#pdf_title').value.trim(),
+        type: $('#pdf_type').value,
+        catId: $('#pdf_cat').value,
+        url: $('#pdf_url').value.trim(),
+        desc: $('#pdf_desc').value.trim()
       });
-      closeM(); toast('PDF stored permanently in Firebase Storage!'); aRe();
+      closeM(); toast('PDF saved!'); aRe();
     }
 
-    async function delMat(id, path) { await F.deleteFile(path); await Svc.remove('materials', id); toast('Deleted.'); aRe(); }
+    async function delMat(id) { await Svc.remove('materials', id); toast('Deleted.'); aRe(); }
     async function toggleSuspend(id) { const u = by('users', id); if (!u) return; u.status = u.status === 'Suspended' ? 'Active' : 'Suspended'; await Svc.save('users', u); aRe(); }
     async function openCAModal() { modal(`<form onsubmit="saveCA(event)" class="space-y-3"><input id="ca_t" class="in" required placeholder="Headline"><input id="ca_c" class="in" value="National"><textarea id="ca_b" class="in" rows="3" required></textarea><button class="btn">Publish</button></form>`); }
     async function saveCA(e) { e.preventDefault(); await Svc.save('ca', { title: $('#ca_t').value.trim(), category: $('#ca_c').value.trim(), content: $('#ca_b').value.trim(), date: today() }); closeM(); aRe(); }
@@ -1180,14 +1200,19 @@
       await Svc.savePortalSettings({ themeKey: 'custom', sidebarColor: $('#c_side').value, darkColor: $('#c_dark').value, royalColor: $('#c_royal').value, canvasColor: $('#c_canvas').value });
       toast('Custom colors saved!'); aRe();
     }
-    async function uploadBranding(e, kind) {
+    async function uploadBrandingFree(e, kind) {
       const file = e.target.files?.[0]; if (!file) return;
-      const oldPath = kind === 'logo' ? Svc.portal.logoPath : Svc.portal.wallpaperPath;
-      await F.deleteFile(oldPath);
-      const path = `branding/${kind}/${Date.now()}_${file.name.replace(/[^a-zA-Z0-9._-]/g,'_')}`;
-      const up = await F.uploadFile(path, file, p => { $('#brand_prog').textContent = `Uploading ${kind}: ${p}%`; });
-      await Svc.savePortalSettings(kind === 'logo' ? { logoUrl: up.url, logoPath: up.path } : { wallpaperUrl: up.url, wallpaperPath: up.path });
-      toast(`${kind} updated globally!`); aRe();
+      try {
+        const dataUrl = await compressImageToDataUrl(file, kind === 'logo' ? 480 : 1280, 0.78);
+        await Svc.savePortalSettings(kind === 'logo' ? { logoUrl: dataUrl } : { wallpaperUrl: dataUrl });
+        toast(`${kind} saved in Firestore (100% Free)!`); aRe();
+      } catch (err) {
+        toast(err.message || 'Could not process image.');
+      }
+    }
+    async function clearBranding(kind) {
+      await Svc.savePortalSettings(kind === 'logo' ? { logoUrl: '' } : { wallpaperUrl: '' });
+      toast(`Reset ${kind} to default.`); aRe();
     }
 
     Object.assign(window, {
@@ -1195,8 +1220,9 @@
       closeM, aRe, openCreateStudentModal, createStudentAccount, toggleSignupOpen,
       openCatModal, saveCat, delCat, openTestModal, saveTest, delTest,
       openQModal, saveQ, delQ, downloadExcelTemplate, importExcelQuestions, exportExcelQuestions,
-      openPdfUploadModal, savePdfMaterial, delMat, viewPdfModal, toggleSuspend,
-      openCAModal, saveCA, saveNotif, replyDoubt, applyPresetTheme, saveCustomTheme, uploadBranding
+      openPdfLinkModal, savePdfMaterial, delMat, viewPdfModal, toggleSuspend,
+      openCAModal, saveCA, saveNotif, replyDoubt, applyPresetTheme, saveCustomTheme,
+      uploadBrandingFree, clearBranding
     });
   </script>
 </body>
