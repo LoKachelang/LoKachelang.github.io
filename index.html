@@ -1,0 +1,1203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lokachelang — RRB NTPC UG CBT-1, SSC &amp; ADRE Portal</title>
+  <meta name="description" content="Free RRB NTPC UG CBT-1, SSC, and ADRE preparation portal with mock tests, Excel question import/export, permanent PDF e-books, analytics, and deduplicated rankings.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://lokachelang.web.app/">
+
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --navy-sidebar: #0c2454;
+      --navy-dark: #071433;
+      --royal-blue: #1649c9;
+      --bg-canvas: #eef3fa;
+      --ink-primary: #14223b;
+      --border-soft: #dce5f2;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0;
+      font-family: 'Public Sans', system-ui, -apple-system, sans-serif;
+      background: var(--bg-canvas); color: var(--ink-primary);
+      overflow-x: hidden; min-height: 100vh;
+    }
+    .in {
+      width: 100%; border: 1px solid #cbd7e8; border-radius: 0.65rem;
+      padding: 0.58rem 0.78rem; background: #fff; color: #14223b; font-size: 0.88rem;
+    }
+    .in:focus, button:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-visible {
+      outline: 2px solid var(--royal-blue); outline-offset: 1px; border-color: var(--royal-blue);
+    }
+    .btn {
+      padding: 0.55rem 1rem; border-radius: 0.6rem; font-weight: 700; font-size: 0.84rem;
+      background: linear-gradient(135deg, var(--royal-blue) 0%, var(--navy-sidebar) 100%);
+      color: #fff; border: none; cursor: pointer; display: inline-flex;
+      align-items: center; justify-content: center; gap: 0.45rem; white-space: nowrap;
+    }
+    .btn:hover:not(:disabled) { filter: brightness(1.07); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn.g { background: #fff; color: var(--navy-sidebar); border: 1px solid #cbd7e8; }
+    .btn.r { background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%); }
+    .btn.ok { background: linear-gradient(135deg, #16a34a 0%, #15803d 100%); }
+    .btn.p { background: linear-gradient(135deg, #7c3aed 0%, #5b21b6 100%); }
+    .card {
+      background: #fff; border: 1px solid var(--border-soft); border-radius: 1rem;
+      box-shadow: 0 4px 18px -8px rgba(15, 38, 84, 0.08);
+    }
+    th {
+      text-align: left; background: #eef4fc; color: #1e335c;
+      font-weight: 700; font-size: 0.74rem; text-transform: uppercase; white-space: nowrap;
+    }
+    th, td { padding: 0.62rem 0.78rem; border-bottom: 1px solid #e8eef7; font-size: 0.84rem; }
+    .q-btn {
+      width: 2.3rem; height: 2.3rem; border-radius: 0.5rem; font-weight: 700; font-size: 0.8rem;
+      color: #fff; background: #94a3b8; border: none; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+    .q-btn.A { background: #16a34a; }
+    .q-btn.N { background: #dc2626; }
+    .q-btn.M { background: #7c3aed; border-radius: 999px; }
+    .q-btn.cur { outline: 3px solid var(--royal-blue); outline-offset: 2px; }
+    .auth-backdrop {
+      background-color: var(--navy-dark);
+      background-image: radial-gradient(circle at 15% 15%, rgba(255,255,255,0.16) 0%, transparent 45%),
+        linear-gradient(135deg, var(--royal-blue) 0%, var(--navy-sidebar) 58%, var(--navy-dark) 100%);
+      background-size: cover; background-position: center; min-height: 100vh;
+    }
+    .auth-left-panel {
+      background: rgba(7, 20, 51, 0.66); backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+    }
+    .navy-sidebar {
+      background: linear-gradient(180deg, var(--navy-sidebar) 0%, var(--navy-dark) 100%);
+      color: #dce7fa;
+    }
+    .nav-item-active {
+      background: linear-gradient(90deg, var(--royal-blue) 0%, #2563eb 100%);
+      color: #fff !important;
+    }
+    .banner-sky {
+      background: linear-gradient(90deg, #fff 0%, #e7f2ff 55%, #cfe5ff 100%);
+      border-bottom: 1px solid #d5e4f7;
+    }
+    .sidebar-drawer { transition: transform 0.24s ease; }
+    @media (max-width: 1023px) {
+      .sidebar-drawer {
+        position: fixed; top: 0; left: 0; bottom: 0; width: 272px; max-width: 85vw;
+        z-index: 50; transform: translateX(-100%); overflow-y: auto;
+      }
+      .sidebar-drawer.open { transform: translateX(0); }
+    }
+    .custom-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
+    .custom-scroll::-webkit-scrollbar-thumb { background: rgba(100, 116, 139, 0.35); border-radius: 999px; }
+  </style>
+</head>
+<body>
+  <div id="app">
+    <div class="min-h-screen flex items-center justify-center p-6">
+      <div class="text-center space-y-2">
+        <div class="w-10 h-10 border-4 border-blue-600 border-t-transparent rounded-full animate-spin mx-auto"></div>
+        <p class="text-slate-600 font-semibold text-sm">Loading Lokachelang Portal...</p>
+      </div>
+    </div>
+  </div>
+  <div id="modal"></div>
+  <div id="toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 bg-slate-900 text-white px-4 py-2.5 rounded-xl shadow-xl z-[80] text-sm font-medium max-w-[92vw] text-center"></div>
+
+  <script type="module">
+    const firebaseConfig = {
+      apiKey: "AIzaSyAQ-lyf43GXdlm4FnH6AZ8krv9hAZVYYU0",
+      authDomain: "lokachelang.firebaseapp.com",
+      projectId: "lokachelang",
+      storageBucket: "lokachelang.firebasestorage.app",
+      messagingSenderId: "855469324256",
+      appId: "1:855469324256:web:4d5c146d4c0d5613db9d85",
+      measurementId: "G-DWHJ1HZDE4"
+    };
+
+    import { initializeApp, deleteApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getAuth, onAuthStateChanged, signInWithEmailAndPassword, signInWithPopup,
+      GoogleAuthProvider, signOut, createUserWithEmailAndPassword, sendPasswordResetEmail
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import {
+      initializeFirestore, collection, doc, getDoc, getDocs, setDoc, deleteDoc,
+      query, where, Timestamp
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    import {
+      getStorage, ref, uploadBytesResumable, getDownloadURL, deleteObject
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-storage.js";
+
+    const FILE = location.protocol === 'file:';
+    let auth, db, storage, initError;
+
+    if (!FILE) {
+      try {
+        const app = initializeApp(firebaseConfig);
+        auth = getAuth(app);
+        db = initializeFirestore(app, { ignoreUndefinedProperties: true });
+        storage = getStorage(app);
+      } catch (e) { initError = e; }
+    }
+
+    const FB = {
+      blocked: FILE, initError,
+      configured: Boolean(firebaseConfig.apiKey && !firebaseConfig.apiKey.startsWith('PASTE')),
+      onAuth: cb => onAuthStateChanged(auth, cb),
+      signIn: (e, p) => signInWithEmailAndPassword(auth, e, p),
+      signInGoogle: () => {
+        const p = new GoogleAuthProvider();
+        p.setCustomParameters({ prompt: 'select_account' });
+        return signInWithPopup(auth, p);
+      },
+      signOut: () => signOut(auth),
+      busy: false,
+      current: () => (auth ? auth.currentUser : null),
+      async signUpOrResume(email, pass) {
+        try {
+          return (await createUserWithEmailAndPassword(auth, email, pass)).user.uid;
+        } catch (e) {
+          if (e.code !== 'auth/email-already-in-use') throw e;
+          const id = (await signInWithEmailAndPassword(auth, email, pass)).user.uid;
+          if (await FB.get('users', id)) throw { code: 'app/email-taken' };
+          return id;
+        }
+      },
+      resetPw: e => sendPasswordResetEmail(auth, e),
+      async createAuthUser(email, pass) {
+        const s = initializeApp(firebaseConfig, 'secondary-' + Date.now());
+        const a = getAuth(s);
+        try { return (await createUserWithEmailAndPassword(a, email, pass)).user.uid; }
+        finally { await signOut(a).catch(() => {}); await deleteApp(s); }
+      },
+      newId: c => doc(collection(db, c)).id,
+      async get(c, id) {
+        const x = await getDoc(doc(db, c, id));
+        return x.exists() ? x.data() : null;
+      },
+      async list(c, field, val) {
+        const q = field ? query(collection(db, c), where(field, '==', val)) : collection(db, c);
+        return (await getDocs(q)).docs.map(d => [d.id, d.data()]);
+      },
+      set: (c, id, d) => setDoc(doc(db, c, id), d),
+      del: (c, id) => deleteDoc(doc(db, c, id)),
+      ts: s => Timestamp.fromDate(new Date((s || '2099-12-31') + 'T23:59:59')),
+      uploadFile(path, file, onProg) {
+        return new Promise((resolve, reject) => {
+          const r = ref(storage, path);
+          const task = uploadBytesResumable(r, file);
+          task.on('state_changed',
+            snap => onProg && onProg(Math.round((snap.bytesTransferred / snap.totalBytes) * 100)),
+            reject,
+            async () => resolve({ url: await getDownloadURL(task.snapshot.ref), path })
+          );
+        });
+      },
+      async deleteFile(path) {
+        if (!path) return;
+        await deleteObject(ref(storage, path)).catch(() => {});
+      }
+    };
+
+    window.addEventListener('DOMContentLoaded', () => window.startApp && window.startApp(FB));
+  </script>
+
+  <script>
+    const SUPPORT_EMAIL = 'ronghangcomputer@gmail.com';
+    const THEMES = {
+      navy: { label: 'Lokachelang Royal Navy', sidebar: '#0c2454', dark: '#071433', royal: '#1649c9', canvas: '#eef3fa' },
+      emerald: { label: 'Emerald Academy', sidebar: '#064e3b', dark: '#022c22', royal: '#059669', canvas: '#ecfdf5' },
+      indigo: { label: 'Saffron & Indigo', sidebar: '#1e1b4b', dark: '#0f0d2e', royal: '#d97706', canvas: '#f5f3ff' },
+      crimson: { label: 'Crimson Scholar', sidebar: '#1e293b', dark: '#0f172a', royal: '#dc2626', canvas: '#fef2f2' }
+    };
+
+    const COL = {
+      users: 'users', cats: 'exams', tests: 'exams', qs: 'questions',
+      attempts: 'attempts', materials: 'materials', ca: 'current_affairs',
+      doubts: 'doubts', notifs: 'notifications'
+    };
+    const R = {
+      users: { login: 'email' },
+      qs: { tid: 'testId' },
+      attempts: { uid: 'studentId', tid: 'testId', ans: 'selectedAnswers', at: 'timestamp' }
+    };
+    const TYPE = { cats: 'category', tests: 'test' };
+
+    const $ = s => document.querySelector(s);
+    const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+    const today = () => new Date().toISOString().slice(0, 10);
+    const fmt = s => String(Math.floor(Math.max(0, s) / 60)).padStart(2, '0') + ':' + String(Math.max(0, s) % 60).padStart(2, '0');
+    const opts = (it, v) => it.map(([a, b]) => `<option value="${esc(a)}" ${a === v ? 'selected' : ''}>${esc(b)}</option>`).join('');
+
+    const ren = (o, m, rev) => {
+      const r = {};
+      for (const k in o) {
+        const nk = rev ? (Object.keys(m).find(x => m[x] === k) || k) : (m[k] || k);
+        r[nk] = o[k];
+      }
+      return r;
+    };
+
+    function toDoc(c, d) {
+      const { id, pass, status, ...x } = d;
+      const o = ren(x, R[c] || {});
+      if (TYPE[c]) o.type = TYPE[c];
+      if (c === 'users') o.isActive = status !== 'Suspended';
+      if (c === 'attempts') o.accuracy = (d.correct + d.wrong) ? Math.round((d.correct / (d.correct + d.wrong)) * 100) : 0;
+      return o;
+    }
+
+    function fromDoc(c, id, o) {
+      const { type, isActive, accuracy, ...x } = o;
+      const d = { id, ...ren(x, R[c] || {}, true) };
+      if (c === 'users') {
+        d.status = isActive === false ? 'Suspended' : 'Active';
+        d.role = d.role || 'student';
+        d.name = d.name || (d.login ? d.login.split('@')[0] : 'Aspirant');
+        d.plan = 'Free Forever';
+      }
+      if (c === 'attempts' && !d.at) d.at = today();
+      return d;
+    }
+
+    const Svc = {
+      cache: { users: [], cats: [], tests: [], qs: [], attempts: [], materials: [], ca: [], doubts: [], notifs: [], allAttempts: [] },
+      portal: {
+        portalName: 'Lokachelang',
+        supportEmail: SUPPORT_EMAIL,
+        signupOpen: true,
+        themeKey: 'navy',
+        sidebarColor: '#0c2454',
+        darkColor: '#071433',
+        royalColor: '#1649c9',
+        canvasColor: '#eef3fa',
+        logoUrl: '',
+        logoPath: '',
+        wallpaperUrl: '',
+        wallpaperPath: ''
+      },
+      async loadPortalSettings() {
+        try {
+          const docData = await F.get('settings', 'portal');
+          if (docData) this.portal = { ...this.portal, ...docData, supportEmail: docData.supportEmail || SUPPORT_EMAIL };
+        } catch (_) {}
+        applyTheme();
+      },
+      async savePortalSettings(next) {
+        this.portal = { ...this.portal, ...next, supportEmail: SUPPORT_EMAIL };
+        await F.set('settings', 'portal', this.portal);
+        applyTheme();
+      },
+      async load(u) {
+        const C = this.cache = { users: [], cats: [], tests: [], qs: [], attempts: [], materials: [], ca: [], doubts: [], notifs: [], allAttempts: [] };
+        const adm = u.role === 'admin';
+        const safe = async (col, f, v) => { try { return await F.list(col, f, v); } catch (_) { return []; } };
+        const add = (c, l) => l.forEach(([id, o]) => C[c].push(fromDoc(c, id, o)));
+
+        (await safe('exams')).forEach(([id, o]) => {
+          const c = o.type === 'category' ? 'cats' : 'tests';
+          C[c].push(fromDoc(c, id, o));
+        });
+        add('qs', await safe('questions'));
+        add('materials', await safe('materials'));
+        add('ca', await safe('current_affairs'));
+        add('notifs', await safe('notifications'));
+        add('doubts', adm ? await safe('doubts') : await safe('doubts', 'studentId', u.id));
+
+        const rawAttempts = (await safe('attempts')).map(([id, o]) => fromDoc('attempts', id, o));
+        C.allAttempts = rawAttempts;
+        C.attempts = adm ? rawAttempts : rawAttempts.filter(a => a.uid === u.id);
+
+        if (adm) add('users', await safe('users'));
+        else {
+          const publicUsers = (await safe('users')).map(([id, o]) => fromDoc('users', id, o));
+          C.users = publicUsers.length ? publicUsers : [u];
+        }
+      },
+      list(c) { return this.cache[c] || []; },
+      async save(c, d) {
+        if (!d.id) d.id = F.newId(COL[c]);
+        await F.set(COL[c], d.id, toDoc(c, d));
+        const l = this.cache[c];
+        const i = l.findIndex(x => x.id === d.id);
+        if (i < 0) l.push(d); else l[i] = d;
+        if (c === 'attempts') {
+          const ai = this.cache.allAttempts.findIndex(x => x.id === d.id);
+          if (ai < 0) this.cache.allAttempts.push(d); else this.cache.allAttempts[ai] = d;
+        }
+        return d;
+      },
+      async remove(c, id) {
+        await F.del(COL[c], id);
+        this.cache[c] = (this.cache[c] || []).filter(x => x.id !== id);
+      }
+    };
+
+    function applyTheme() {
+      const p = Svc.portal;
+      const root = document.documentElement.style;
+      root.setProperty('--navy-sidebar', p.sidebarColor || '#0c2454');
+      root.setProperty('--navy-dark', p.darkColor || '#071433');
+      root.setProperty('--royal-blue', p.royalColor || '#1649c9');
+      root.setProperty('--bg-canvas', p.canvasColor || '#eef3fa');
+    }
+
+    function brandLogoHTML(compact = false, lightText = false) {
+      if (Svc.portal.logoUrl) {
+        return `<div class="inline-flex items-center gap-2 select-none">
+          <img src="${esc(Svc.portal.logoUrl)}" alt="${esc(Svc.portal.portalName)}" class="${compact ? 'h-9' : 'h-12'} w-auto max-w-[170px] object-contain">
+        </div>`;
+      }
+      const mainText = lightText ? '#ffffff' : '#0f1d3a';
+      const subText = lightText ? '#cfe0ff' : '#1e293b';
+      return `<div class="inline-flex items-center gap-2.5 select-none">
+        <svg width="${compact ? 36 : 44}" height="${compact ? 34 : 42}" viewBox="0 0 120 110" fill="none">
+          <path d="M58 92 C44 84, 24 83, 12 86 L12 38 C26 35, 44 37, 58 46 Z" stroke="#1d4ed8" stroke-width="6" fill="rgba(29,78,216,0.1)"/>
+          <path d="M62 92 C76 84, 96 83, 108 86 L108 38 C94 35, 76 37, 62 46 Z" stroke="#0d9488" stroke-width="6" fill="rgba(13,148,136,0.1)"/>
+          <path d="M60 8 C67 16, 71 23, 68 31 C73 29, 75 23, 71 38 C60 39, 49 38, 48 22 C52 24, 55 15, 60 8 Z" fill="#f59e0b"/>
+        </svg>
+        <div class="leading-none">
+          <div class="font-extrabold tracking-tight ${compact ? 'text-lg' : 'text-2xl'}" style="color:${mainText}">
+            lokache<span style="color:#f59e0b">la</span><span style="color:#0d9488">ng</span>
+          </div>
+          <div class="${compact ? 'text-[9px]' : 'text-[10px]'} font-bold tracking-[0.16em]" style="color:${subText}">FREE &bull; CBT &bull; GROW</div>
+        </div>
+      </div>`;
+    }
+
+    let F, me = null, tab = 'dash', mobileMenuOpen = false, lerr = '';
+    let testCatFilter = 'ALL', rankingCatFilter = 'ALL', practiceSubject = 'ALL', practiceAnswers = {};
+    let qt = '', ex = null, timer = null, authMode = 'login', notifOpen = false;
+
+    const L = c => Svc.list(c);
+    const by = (c, id) => L(c).find(x => x.id === id);
+    const stat = u => u.status === 'Suspended' ? 'Suspended' : 'Active';
+
+    function toast(m) {
+      const t = $('#toast');
+      if (!t) return;
+      t.textContent = m; t.classList.remove('hidden');
+      clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.add('hidden'), 3800);
+    }
+    const modal = h => { $('#modal').innerHTML = `<div class="fixed inset-0 bg-slate-950/60 z-[70] flex items-center justify-center p-3" onclick="if(event.target===this)closeM()"><div class="card p-5 sm:p-6 w-full max-w-2xl max-h-[90vh] overflow-y-auto custom-scroll">${h}</div></div>`; };
+    const closeM = () => { $('#modal').innerHTML = ''; };
+    function toggleDrawer(force) {
+      mobileMenuOpen = typeof force === 'boolean' ? force : !mobileMenuOpen;
+      $('#sidebar-drawer')?.classList.toggle('open', mobileMenuOpen);
+      $('#drawer-backdrop')?.classList.toggle('hidden', !mobileMenuOpen);
+    }
+    function setTab(k) { tab = k; mobileMenuOpen = false; notifOpen = false; go(); window.scrollTo({ top: 0, behavior: 'instant' }); }
+    const aRe = () => go();
+    function logout() { clearInterval(timer); ex = null; tab = 'dash'; authMode = 'login'; F.signOut(); }
+
+    /* Deduplicated Highest-Score-Per-Mock-Test Ranking */
+    function computeRankings(catFilter = 'ALL') {
+      const tests = L('tests').filter(t => t.st === 'Published');
+      const allowedTestIds = new Set(
+        tests.filter(t => catFilter === 'ALL' || t.cat === catFilter).map(t => t.id)
+      );
+      const users = L('users').filter(u => u.role === 'student');
+      const userMap = new Map(users.map(u => [u.id, u]));
+      const perStudent = new Map();
+
+      for (const a of Svc.cache.allAttempts) {
+        if (!allowedTestIds.has(a.tid)) continue;
+        const u = userMap.get(a.uid);
+        if (!u || stat(u) !== 'Active') continue;
+        if (!perStudent.has(a.uid)) {
+          perStudent.set(a.uid, { user: u, bestByTest: new Map(), accSum: 0, accCount: 0 });
+        }
+        const entry = perStudent.get(a.uid);
+        const score = Number(a.score) || 0;
+        const prev = entry.bestByTest.get(a.tid);
+        if (prev === undefined || score > prev) entry.bestByTest.set(a.tid, score);
+        const denom = (a.correct || 0) + (a.wrong || 0);
+        if (denom > 0) { entry.accSum += (a.correct / denom) * 100; entry.accCount++; }
+      }
+
+      return [...perStudent.values()]
+        .map(e => ({
+          uid: e.user.id,
+          name: e.user.name,
+          targetExam: e.user.targetExam || 'RRB NTPC UG',
+          uniqueMocks: e.bestByTest.size,
+          totalBestMarks: Number([...e.bestByTest.values()].reduce((s, v) => s + v, 0).toFixed(2)),
+          avgAccuracy: e.accCount ? Math.round(e.accSum / e.accCount) : 0
+        }))
+        .sort((a, b) => b.totalBestMarks - a.totalBestMarks || b.avgAccuracy - a.avgAccuracy);
+    }
+
+    function go() {
+      clearInterval(timer);
+      if (!me) return authMode === 'signup' ? signupPage() : loginPage();
+      return me.role === 'admin' ? admin() : student();
+    }
+
+    function wallpaperStyle() {
+      return Svc.portal.wallpaperUrl ? `style="background-image:url('${esc(Svc.portal.wallpaperUrl)}');"` : '';
+    }
+
+    function signupClosedCard() {
+      const contact = esc(Svc.portal.supportEmail || SUPPORT_EMAIL);
+      return `
+        <div class="rounded-2xl border border-amber-200 bg-amber-50 p-5 text-sm text-slate-800 space-y-2">
+          <div class="font-extrabold text-amber-900 flex items-center gap-2">
+            <i class="fa-solid fa-lock"></i> Public Sign-Up Is Currently Closed
+          </div>
+          <p>Self-registration is paused by the administrator. Future access or fee-based onboarding can be requested by contacting <a href="mailto:${contact}" class="font-bold text-blue-700 underline">${contact}</a>, or ask an admin to create your student login.</p>
+          <button type="button" onclick="authMode='login';loginPage()" class="btn mt-2">Back to Login</button>
+        </div>`;
+    }
+
+    function loginPage() {
+      const signupOpen = Svc.portal.signupOpen !== false;
+      const contact = esc(Svc.portal.supportEmail || SUPPORT_EMAIL);
+      $('#app').innerHTML = `
+        <div class="auth-backdrop p-4 sm:p-8 flex items-center justify-center" ${wallpaperStyle()}>
+          <div class="w-full max-w-5xl grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+            <section class="lg:col-span-6 auth-left-panel rounded-3xl p-6 sm:p-8 text-white flex flex-col justify-between">
+              <div>
+                <div class="bg-white rounded-2xl px-4 py-2.5 inline-flex mb-5">${brandLogoHTML(false, false)}</div>
+                <h2 class="text-2xl sm:text-3xl font-extrabold italic">${signupOpen ? '100% Free Forever' : 'Invite & Fee-Managed Access'}</h2>
+                <p class="text-blue-100 text-sm mt-2">RRB NTPC UG CBT-1, ADRE, SSC &amp; custom exams with deduplicated highest-score rankings and permanent PDF e-books.</p>
+              </div>
+              <div class="grid grid-cols-2 gap-2.5 mt-6 text-xs font-bold">
+                <div class="bg-white/15 rounded-xl p-3"><i class="fa-solid fa-file-excel mr-1.5 text-emerald-300"></i>Excel Q Import/Export</div>
+                <div class="bg-white/15 rounded-xl p-3"><i class="fa-solid fa-book-open mr-1.5 text-amber-300"></i>Permanent PDF E-Books</div>
+                <div class="bg-white/15 rounded-xl p-3"><i class="fa-solid fa-trophy mr-1.5 text-sky-300"></i>Highest-Score Ranking</div>
+                <div class="bg-white/15 rounded-xl p-3"><i class="fa-solid fa-layer-group mr-1.5 text-purple-300"></i>Future Exam Categories</div>
+              </div>
+            </section>
+            <section class="lg:col-span-6 bg-white rounded-3xl p-6 sm:p-8 shadow-2xl flex flex-col justify-center">
+              <h1 class="text-2xl font-extrabold text-slate-900 text-center">Welcome Back</h1>
+              <p class="text-slate-500 text-sm text-center mb-4">${signupOpen ? 'Free login for students & admins' : 'Sign-up paused — contact ' + contact}</p>
+              ${lerr ? `<div class="mb-3 rounded-xl bg-red-50 border border-red-200 text-red-700 px-3.5 py-2 text-xs font-semibold">${esc(lerr)}</div>` : ''}
+              <form onsubmit="login(event)" class="space-y-3.5">
+                <input id="lg" type="email" required placeholder="Email address" class="in">
+                <input id="pw" type="password" required placeholder="Password" class="in">
+                <div class="flex justify-between text-xs">
+                  <button type="button" onclick="forgot()" class="text-blue-700 font-semibold hover:underline">Forgot Password?</button>
+                  <button type="button" onclick="authMode='signup';signupPage()" class="text-blue-700 font-bold hover:underline">${signupOpen ? 'Create Free Account' : 'Sign-Up Info'}</button>
+                </div>
+                <button type="submit" class="btn w-full py-3">Login</button>
+              </form>
+              <button type="button" onclick="loginGoogle()" class="btn g w-full mt-3 py-2.5"><i class="fa-brands fa-google text-blue-600"></i> Continue with Google</button>
+            </section>
+          </div>
+        </div>`;
+    }
+
+    function signupPage() {
+      if (Svc.portal.signupOpen === false) {
+        $('#app').innerHTML = `
+          <div class="auth-backdrop p-4 sm:p-8 flex items-center justify-center" ${wallpaperStyle()}>
+            <div class="w-full max-w-lg bg-white rounded-3xl p-6 sm:p-8 shadow-2xl space-y-4">
+              ${brandLogoHTML(true, false)}
+              ${signupClosedCard()}
+            </div>
+          </div>`;
+        return;
+      }
+      const catOptions = (Svc.cache.cats.length ? Svc.cache.cats : [
+        { name: 'RRB NTPC UG' }, { name: 'ADRE Grade III & IV' }, { name: 'SSC CGL / CHSL' }
+      ]).map(c => `<option value="${esc(c.name)}">${esc(c.name)}</option>`).join('');
+      $('#app').innerHTML = `
+        <div class="auth-backdrop p-4 sm:p-8 flex items-center justify-center" ${wallpaperStyle()}>
+          <div class="w-full max-w-xl bg-white rounded-3xl p-6 sm:p-8 shadow-2xl">
+            <div class="flex items-center justify-between mb-4">
+              ${brandLogoHTML(true, false)}
+              <span class="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-extrabold">FREE FOREVER</span>
+            </div>
+            <h1 class="text-2xl font-extrabold text-slate-900">Free Student Sign Up</h1>
+            <div id="rerr" class="text-red-700 text-xs font-semibold mt-1"></div>
+            <form onsubmit="registerStudent(event)" class="space-y-3 mt-3">
+              <input id="reg_name" required placeholder="Full Name" class="in">
+              <input id="reg_email" type="email" required placeholder="Email Address" class="in">
+              <select id="reg_exam" class="in">${catOptions}</select>
+              <input id="reg_pass" type="password" required minlength="6" placeholder="Password (min 6 chars)" class="in">
+              <button type="submit" class="btn ok w-full py-3">Create Free Account</button>
+            </form>
+            <div class="mt-4 text-center text-sm">Already registered? <button type="button" onclick="authMode='login';loginPage()" class="text-blue-700 font-bold hover:underline">Login</button></div>
+          </div>
+        </div>`;
+    }
+
+    const fbErr = e => ({
+      'auth/invalid-credential': 'Invalid email or password.',
+      'auth/email-already-in-use': 'Email already registered. Please login.',
+      'app/email-taken': 'Email already registered. Please login.',
+      'permission-denied': 'Firestore/Storage permission denied. Check sign-up status, admin role, and Firebase rules.'
+    }[e?.code] || e?.message || 'Something went wrong.');
+
+    async function login(e) {
+      e.preventDefault(); lerr = '';
+      try { await F.signIn($('#lg').value.trim(), $('#pw').value); }
+      catch (er) { lerr = fbErr(er); loginPage(); }
+    }
+
+    async function loginGoogle() {
+      F.busy = true;
+      try {
+        await Svc.loadPortalSettings();
+        const { user: fu } = await F.signInGoogle();
+        let o = await F.get('users', fu.uid);
+        if (!o) {
+          if (Svc.portal.signupOpen === false) {
+            await F.signOut();
+            authMode = 'signup';
+            return signupPage();
+          }
+          const profile = { id: fu.uid, name: fu.displayName || fu.email.split('@')[0], login: fu.email, role: 'student', status: 'Active', targetExam: 'RRB NTPC UG' };
+          await F.set('users', fu.uid, toDoc('users', profile));
+          o = toDoc('users', profile);
+        }
+        const u = fromDoc('users', fu.uid, o);
+        if (stat(u) === 'Suspended') { await F.signOut(); lerr = 'Account suspended.'; return loginPage(); }
+        await Svc.loadPortalSettings();
+        await Svc.load(u);
+        me = Svc.cache.users.find(x => x.id === u.id) || u;
+        tab = 'dash'; go();
+      } catch (er) { lerr = fbErr(er); loginPage(); }
+      finally { F.busy = false; }
+    }
+
+    async function registerStudent(e) {
+      e.preventDefault();
+      await Svc.loadPortalSettings();
+      if (Svc.portal.signupOpen === false) { authMode = 'signup'; return signupPage(); }
+      F.busy = true;
+      try {
+        const email = $('#reg_email').value.trim();
+        const uidNew = await F.signUpOrResume(email, $('#reg_pass').value);
+        const profile = {
+          id: uidNew, name: $('#reg_name').value.trim(), login: email,
+          role: 'student', status: 'Active', targetExam: $('#reg_exam').value
+        };
+        await F.set('users', uidNew, toDoc('users', profile));
+        await Svc.loadPortalSettings();
+        await Svc.load(profile);
+        me = Svc.cache.users.find(x => x.id === uidNew) || profile;
+        authMode = 'login'; tab = 'dash'; toast('Free account created!'); go();
+      } catch (er) { $('#rerr').textContent = fbErr(er); }
+      finally { F.busy = false; }
+    }
+
+    async function forgot() {
+      const m = $('#lg')?.value.trim();
+      if (!m) return toast('Enter your email first.');
+      try { await F.resetPw(m); toast('Reset link sent to ' + m); } catch (er) { toast(fbErr(er)); }
+    }
+
+    window.startApp = async function(fb) {
+      F = fb;
+      if (F.blocked) return $('#app').innerHTML = '<div class="p-8 text-center font-bold">Open via Firebase Hosting or local server (not file://).</div>';
+      await Svc.loadPortalSettings();
+      F.onAuth(async fu => {
+        if (F.busy) return;
+        if (!fu) { me = null; return go(); }
+        try {
+          const o = await F.get('users', fu.uid);
+          if (!o) throw new Error('User profile missing in Firestore users/' + fu.uid);
+          const u = fromDoc('users', fu.uid, o);
+          if (u.role === 'student' && stat(u) === 'Suspended') { lerr = 'Account suspended.'; return F.signOut(); }
+          await Svc.loadPortalSettings();
+          await Svc.load(u);
+          me = Svc.cache.users.find(x => x.id === u.id) || u;
+          go();
+        } catch (er) { lerr = fbErr(er); F.signOut(); }
+      });
+    };
+
+    function notifBellHTML() {
+      const list = L('notifs').slice().reverse();
+      return `<div class="relative">
+        <button type="button" onclick="notifOpen=!notifOpen;aRe()" class="w-9 h-9 rounded-full bg-white border border-blue-200 text-slate-700 flex items-center justify-center relative">
+          <i class="fa-regular fa-bell"></i>
+          ${list.length ? `<span class="absolute -top-1 -right-1 bg-rose-600 text-white text-[10px] font-bold px-1 rounded-full">${list.length}</span>` : ''}
+        </button>
+        <div class="${notifOpen ? '' : 'hidden'} absolute right-0 mt-2 w-72 card p-3 z-50 space-y-2">
+          ${list.length ? list.map(n => `<div class="p-2 rounded-lg bg-blue-50 text-xs"><b>${esc(n.title)}</b><div class="text-slate-600">${esc(n.message)}</div></div>`).join('') : '<div class="text-xs text-slate-500">No alerts</div>'}
+        </div>
+      </div>`;
+    }
+
+    /* ================= STUDENT PORTAL ================= */
+    function studentSidebar() {
+      const items = [
+        ['dash', 'Dashboard', 'fa-house'],
+        ['tests', 'Mock Tests', 'fa-square-check'],
+        ['ranking', 'Ranking', 'fa-trophy'],
+        ['practice', 'Practice', 'fa-circle-question'],
+        ['ebooks', 'E-Books (PDF)', 'fa-book-open'],
+        ['pyq', 'PYQ Papers', 'fa-file-lines'],
+        ['ca', 'Current Affairs', 'fa-globe'],
+        ['doubts', 'Doubt Solving', 'fa-comments'],
+        ['perf', 'Performance', 'fa-chart-column']
+      ];
+      return `
+        <div id="drawer-backdrop" onclick="toggleDrawer(false)" class="hidden fixed inset-0 bg-slate-950/50 z-40 lg:hidden"></div>
+        <aside id="sidebar-drawer" class="sidebar-drawer navy-sidebar w-64 shrink-0 p-3.5 lg:min-h-screen flex flex-col justify-between">
+          <nav class="space-y-1">
+            ${items.map(([k, lbl, ic]) => `
+              <button type="button" onclick="setTab('${k}')" class="w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-semibold flex items-center gap-3 ${tab === k ? 'nav-item-active' : 'text-blue-100/90 hover:bg-white/10'}">
+                <i class="fa-solid ${ic} w-4 text-center"></i><span>${esc(lbl)}</span>
+              </button>`).join('')}
+            <button type="button" onclick="logout()" class="w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-semibold flex items-center gap-3 text-rose-200 hover:bg-rose-500/20 mt-3">
+              <i class="fa-solid fa-right-from-bracket w-4 text-center"></i><span>Logout</span>
+            </button>
+          </nav>
+          <div class="rounded-2xl p-3 bg-white/10 text-center text-xs mt-6">
+            <div class="font-extrabold text-amber-300">100% Free Access</div>
+            <div class="text-blue-100 mt-0.5">Highest score per mock counts</div>
+          </div>
+        </aside>`;
+    }
+
+    function student() {
+      if (ex) return examRun();
+      const at = L('attempts').filter(a => a.uid === me.id);
+      const cats = L('cats');
+      const tests = L('tests').filter(t => t.st === 'Published');
+      const ranks = computeRankings(rankingCatFilter);
+      const allRanks = computeRankings('ALL');
+      const myRankIdx = allRanks.findIndex(r => r.uid === me.id);
+      const myRankData = myRankIdx >= 0 ? allRanks[myRankIdx] : null;
+
+      let inner = '';
+      if (tab === 'dash') {
+        const avgAcc = at.length ? Math.round(at.reduce((s, x) => s + ((x.correct + x.wrong) ? (x.correct / (x.correct + x.wrong)) * 100 : 0), 0) / at.length) : 0;
+        inner = `
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+            <div><h1 class="text-2xl font-extrabold text-slate-900">Welcome, ${esc(me.name)}!</h1><p class="text-sm text-slate-500">Target: <b>${esc(me.targetExam || 'RRB NTPC UG')}</b> &bull; Free Forever</p></div>
+            <div class="flex gap-2">
+              <button type="button" class="btn" onclick="setTab('tests')">Start Mock Test</button>
+              <button type="button" class="btn p" onclick="setTab('ranking')"><i class="fa-solid fa-trophy"></i> Rank ${myRankIdx >= 0 ? '#' + (myRankIdx + 1) : '—'}</button>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 mb-5">
+            <div class="card p-4"><div class="text-xs text-slate-500">Question Bank</div><div class="text-2xl font-extrabold">${L('qs').length}</div></div>
+            <div class="card p-4"><div class="text-xs text-slate-500">Accuracy</div><div class="text-2xl font-extrabold text-emerald-700">${avgAcc}%</div></div>
+            <div class="card p-4"><div class="text-xs text-slate-500">Ranking Marks</div><div class="text-2xl font-extrabold text-blue-700">${myRankData ? myRankData.totalBestMarks : 0}</div></div>
+            <div class="card p-4"><div class="text-xs text-slate-500">Tests Taken</div><div class="text-2xl font-extrabold">${at.length}</div></div>
+          </div>
+          <div class="card p-5">
+            <h2 class="font-extrabold text-base mb-3">Exam Categories</h2>
+            <div class="flex flex-wrap gap-2">
+              ${cats.map(c => `<button type="button" onclick="testCatFilter='${esc(c.id)}';setTab('tests')" class="px-3.5 py-2 rounded-xl bg-blue-50 text-blue-800 font-bold text-xs hover:bg-blue-100">${esc(c.name)} (${esc(c.group || 'EXAM')})</button>`).join('')}
+            </div>
+          </div>`;
+      } else if (tab === 'ranking') {
+        inner = `
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <div>
+              <h1 class="text-2xl font-extrabold text-slate-900">Student Ranking</h1>
+              <p class="text-xs text-slate-500">Total marks count each unique Mock Test only once using your <b>highest score</b>.</p>
+            </div>
+            <select class="in !w-56" onchange="rankingCatFilter=this.value;aRe()">
+              <option value="ALL">All Categories</option>
+              ${opts(cats.map(c => [c.id, c.name]), rankingCatFilter)}
+            </select>
+          </div>
+          ${myRankData ? `<div class="card p-4 mb-4 bg-blue-50 border-blue-200 flex flex-wrap items-center justify-between gap-2 text-sm">
+            <span><b>Your Overall Rank:</b> #${myRankIdx + 1}</span>
+            <span><b>Best Marks Sum:</b> ${myRankData.totalBestMarks} (${myRankData.uniqueMocks} unique mocks)</span>
+            <span><b>Avg Accuracy:</b> ${myRankData.avgAccuracy}%</span>
+          </div>` : ''}
+          <div class="card p-4 overflow-x-auto">
+            <table class="w-full min-w-[540px]">
+              <thead><tr><th>Rank</th><th>Student</th><th>Target</th><th>Unique Mocks</th><th>Best Total Marks</th><th>Accuracy</th></tr></thead>
+              <tbody>
+                ${ranks.length ? ranks.map((r, i) => `
+                  <tr class="${r.uid === me.id ? 'bg-blue-50/80 font-bold' : ''}">
+                    <td>${i === 0 ? '🥇 #1' : i === 1 ? '🥈 #2' : i === 2 ? '🥉 #3' : '#' + (i + 1)}</td>
+                    <td>${esc(r.name)}</td>
+                    <td>${esc(r.targetExam)}</td>
+                    <td>${r.uniqueMocks}</td>
+                    <td class="font-extrabold text-blue-800">${r.totalBestMarks}</td>
+                    <td>${r.avgAccuracy}%</td>
+                  </tr>`).join('') : '<tr><td colspan="6" class="text-center text-slate-500 py-6">No rankings yet.</td></tr>'}
+              </tbody>
+            </table>
+          </div>`;
+      } else if (tab === 'tests') {
+        const listT = tests.filter(t => testCatFilter === 'ALL' || t.cat === testCatFilter);
+        inner = `
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <h1 class="text-2xl font-extrabold">Mock Tests</h1>
+            <select class="in !w-52" onchange="testCatFilter=this.value;aRe()">
+              <option value="ALL">All Categories</option>
+              ${opts(cats.map(c => [c.id, c.name]), testCatFilter)}
+            </select>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            ${listT.map(t => {
+              const qn = L('qs').filter(q => q.tid === t.id).length;
+              const myBest = Math.max(0, ...at.filter(a => a.tid === t.id).map(a => Number(a.score) || 0));
+              return `<div class="card p-5 flex flex-col justify-between gap-3">
+                <div>
+                  <div class="text-xs font-bold text-blue-700">${esc(by('cats', t.cat)?.name || 'Exam')} &bull; ${qn} Qs</div>
+                  <h2 class="text-lg font-extrabold mt-1">${esc(t.title)}</h2>
+                  <p class="text-xs text-slate-600 mt-1">${t.dur}m &bull; +${t.m} / -${t.n} &bull; Your Best: <b>${myBest}</b></p>
+                </div>
+                <button type="button" class="btn w-full" onclick="startTest('${esc(t.id)}')">Start Test</button>
+              </div>`;
+            }).join('')}
+          </div>`;
+      } else if (tab === 'ebooks' || tab === 'pyq') {
+        const want = tab === 'ebooks' ? 'ebook' : 'pyq';
+        const items = L('materials').filter(m => m.type === want || (tab === 'ebooks' && m.type === 'note'));
+        inner = `
+          <h1 class="text-2xl font-extrabold mb-4">${tab === 'ebooks' ? 'Permanent PDF E-Books & Notes' : 'Previous Year Papers'}</h1>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            ${items.length ? items.map(m => `
+              <div class="card p-5 flex flex-col justify-between gap-3">
+                <div>
+                  <span class="text-xs font-bold px-2 py-0.5 rounded bg-blue-50 text-blue-700">${esc(by('cats', m.catId)?.name || m.group || 'General')}</span>
+                  <h2 class="text-base font-extrabold mt-2">${esc(m.title)}</h2>
+                  <p class="text-xs text-slate-600 mt-1">${esc(m.desc || '')}</p>
+                </div>
+                <div class="flex gap-2">
+                  <button type="button" class="btn text-xs" onclick="viewPdfModal('${esc(m.title)}','${esc(m.url)}')"><i class="fa-solid fa-eye"></i> Read PDF</button>
+                  <a href="${esc(m.url)}" target="_blank" rel="noopener" download class="btn g text-xs"><i class="fa-solid fa-download"></i> Download</a>
+                </div>
+              </div>`).join('') : '<div class="card p-6 text-slate-500 text-sm">No PDFs uploaded yet.</div>'}
+          </div>`;
+      } else if (tab === 'practice') {
+        const listQ = L('qs').filter(q => practiceSubject === 'ALL' || q.subject === practiceSubject);
+        inner = `
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <h1 class="text-2xl font-extrabold">Practice</h1>
+            <select class="in !w-52" onchange="practiceSubject=this.value;aRe()">
+              ${opts([['ALL','All Subjects'],['General Awareness','General Awareness'],['Mathematics','Mathematics'],['Reasoning','Reasoning']], practiceSubject)}
+            </select>
+          </div>
+          <div class="space-y-3">
+            ${listQ.map((q, i) => {
+              const p = practiceAnswers[q.id];
+              return `<div class="card p-4">
+                <div class="text-xs font-bold text-blue-700 mb-1">Q${i+1} &bull; ${esc(q.subject)}</div>
+                <p class="font-bold text-sm mb-2">${esc(q.text)}</p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+                  ${['A','B','C','D'].map(k => `<button type="button" onclick="practiceAnswers['${esc(q.id)}']='${k}';aRe()" class="p-2.5 rounded-xl border text-left ${p===k?(k===q.ans?'border-emerald-600 bg-emerald-50 font-bold':'border-rose-600 bg-rose-50 font-bold'):'border-slate-200'}"><b>${k}.</b> ${esc(q[k.toLowerCase()])}</button>`).join('')}
+                </div>
+                ${p ? `<div class="mt-2 p-2.5 rounded-lg bg-blue-50 text-xs"><b>Answer: ${q.ans}</b> — ${esc(q.exp || '')}</div>` : ''}
+              </div>`;
+            }).join('')}
+          </div>`;
+      } else if (tab === 'ca') {
+        inner = `<h1 class="text-2xl font-extrabold mb-4">Current Affairs</h1><div class="space-y-3">${L('ca').slice().reverse().map(c => `<div class="card p-4"><div class="text-xs text-emerald-700 font-bold">${esc(c.category)} &bull; ${esc(c.date)}</div><h2 class="font-extrabold">${esc(c.title)}</h2><p class="text-sm text-slate-600 mt-1">${esc(c.content)}</p></div>`).join('')}</div>`;
+      } else if (tab === 'doubts') {
+        inner = `<h1 class="text-2xl font-extrabold mb-4">Doubts</h1><form onsubmit="submitDoubt(event)" class="card p-4 mb-4 space-y-2 max-w-xl"><input id="d_subj" class="in" required placeholder="Subject"><textarea id="d_text" class="in" rows="3" required placeholder="Ask your doubt..."></textarea><button class="btn">Submit</button></form><div class="space-y-2">${L('doubts').slice().reverse().map(d => `<div class="card p-3 text-sm"><b>${esc(d.subject)}:</b> ${esc(d.question)}${d.reply ? `<div class="mt-1 text-emerald-700 text-xs"><b>Reply:</b> ${esc(d.reply)}</div>` : ''}</div>`).join('')}</div>`;
+      } else if (tab === 'perf') {
+        inner = `<h1 class="text-2xl font-extrabold mb-4">Performance</h1><div class="card p-4 overflow-x-auto"><table class="w-full min-w-[520px]"><thead><tr><th>Date</th><th>Test</th><th>Score</th><th>Correct</th><th>Wrong</th></tr></thead><tbody>${at.slice().reverse().map(a => `<tr><td>${esc(a.at)}</td><td>${esc(by('tests',a.tid)?.title||a.tid)}</td><td class="font-bold">${a.score}</td><td class="text-emerald-700">${a.correct}</td><td class="text-rose-700">${a.wrong}</td></tr>`).join('')}</tbody></table></div>`;
+      }
+
+      $('#app').innerHTML = `
+        <div class="min-h-screen flex flex-col">
+          <header class="banner-sky px-3 sm:px-6 py-2.5 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+              <button type="button" onclick="toggleDrawer()" class="lg:hidden w-9 h-9 rounded-xl bg-white border border-blue-200"><i class="fa-solid fa-bars"></i></button>
+              ${brandLogoHTML(true, false)}
+            </div>
+            <div class="flex items-center gap-2.5">${notifBellHTML()}<span class="px-3 py-1 rounded-full bg-blue-950 text-white text-xs font-bold">${esc(me.name)}</span></div>
+          </header>
+          <div class="flex-1 flex relative">${studentSidebar()}<main class="flex-1 p-4 sm:p-6 max-w-[1400px] w-full mx-auto">${inner}</main></div>
+        </div>`;
+    }
+
+    function viewPdfModal(title, url) {
+      modal(`<div class="flex items-center justify-between mb-3"><h2 class="font-extrabold text-base">${esc(title)}</h2><button class="btn g text-xs" onclick="closeM()">Close</button></div>
+        <iframe src="${esc(url)}" class="w-full h-[68vh] rounded-xl border border-slate-200"></iframe>`);
+    }
+
+    async function submitDoubt(e) {
+      e.preventDefault();
+      await Svc.save('doubts', { studentId: me.id, studentName: me.name, subject: $('#d_subj').value.trim(), question: $('#d_text').value.trim(), reply: '', date: today() });
+      toast('Doubt submitted.'); aRe();
+    }
+
+    /* ================= CBT EXAM ENGINE ================= */
+    function startTest(id) {
+      const t = by('tests', id);
+      const qs = L('qs').filter(q => q.tid === id);
+      if (!t || !qs.length) return toast('No questions in this test.');
+      ex = { t, qs, i: 0, ans: {}, st: qs.map((_, idx) => idx === 0 ? 'N' : 'V'), left: (t.dur || 90) * 60, submitted: null };
+      clearInterval(timer);
+      timer = setInterval(() => { if (!ex || ex.submitted) return clearInterval(timer); ex.left--; if ($('#clock')) $('#clock').textContent = fmt(ex.left); if (ex.left <= 0) submitExam(true); }, 1000);
+      examRun();
+    }
+
+    function examRun() {
+      if (ex.submitted) return resultView();
+      const q = ex.qs[ex.i]; if (ex.st[ex.i] === 'V') ex.st[ex.i] = 'N';
+      const picked = ex.ans[q.id] || '';
+      $('#app').innerHTML = `
+        <div class="min-h-screen flex flex-col">
+          <header class="bg-blue-950 text-white px-4 py-3 flex items-center justify-between">
+            <div><div class="font-bold text-sm sm:text-base">${esc(ex.t.title)}</div><div class="text-xs text-blue-200">+${ex.t.m} / -${ex.t.n}</div></div>
+            <div class="flex items-center gap-2"><span class="bg-white/10 px-3 py-1 rounded-lg font-mono font-bold" id="clock">${fmt(ex.left)}</span><button class="btn r text-xs" onclick="submitExam()">Submit</button></div>
+          </header>
+          <div class="max-w-6xl w-full mx-auto p-4 grid grid-cols-1 lg:grid-cols-12 gap-4">
+            <div class="lg:col-span-8 card p-5">
+              <div class="text-xs font-bold text-slate-500 mb-2">Q${ex.i+1}/${ex.qs.length} &bull; ${esc(q.subject)}</div>
+              <h2 class="font-bold text-base mb-4">${esc(q.text)}</h2>
+              <div class="space-y-2">${['A','B','C','D'].map(k => `<label class="flex gap-2.5 p-3 rounded-xl border cursor-pointer ${picked===k?'border-blue-600 bg-blue-50 font-bold':'border-slate-200'}"><input type="radio" name="opt" ${picked===k?'checked':''} onchange="ex.ans['${esc(q.id)}']='${k}';ex.st[ex.i]='A';examRun()"><span><b>${k}.</b> ${esc(q[k.toLowerCase()])}</span></label>`).join('')}</div>
+              <div class="flex justify-between mt-5 pt-4 border-t">
+                <div class="flex gap-2"><button class="btn g text-xs" onclick="delete ex.ans['${esc(q.id)}'];ex.st[ex.i]='N';examRun()">Clear</button><button class="btn p text-xs" onclick="ex.st[ex.i]='M';if(ex.i<ex.qs.length-1)ex.i++;examRun()">Review</button></div>
+                <div class="flex gap-2"><button class="btn g text-xs" onclick="if(ex.i>0)ex.i--;examRun()">Prev</button><button class="btn text-xs" onclick="if(ex.i<ex.qs.length-1)ex.i++;examRun()">Next</button></div>
+              </div>
+            </div>
+            <aside class="lg:col-span-4 card p-4 h-fit">
+              <div class="grid grid-cols-5 gap-2">${ex.qs.map((_, idx) => `<button class="q-btn ${ex.st[idx]} ${idx===ex.i?'cur':''}" onclick="ex.i=${idx};examRun()">${idx+1}</button>`).join('')}</div>
+            </aside>
+          </div>
+        </div>`;
+    }
+
+    async function submitExam(auto = false) {
+      clearInterval(timer);
+      let correct = 0, wrong = 0, unans = 0;
+      ex.qs.forEach(q => { const a = ex.ans[q.id]; if (!a) unans++; else if (a === q.ans) correct++; else wrong++; });
+      const score = Number((correct * ex.t.m - wrong * ex.t.n).toFixed(2));
+      const rec = { uid: me.id, tid: ex.t.id, score, maxScore: ex.qs.length * ex.t.m, correct, wrong, unans, total: ex.qs.length, ans: { ...ex.ans }, at: today() };
+      ex.submitted = rec;
+      await Svc.save('attempts', rec);
+      toast(auto ? 'Time up! Submitted.' : 'Submitted! Highest score updates ranking.');
+      resultView();
+    }
+
+    function resultView() {
+      const r = ex.submitted;
+      $('#app').innerHTML = `<div class="min-h-screen p-6 max-w-3xl mx-auto space-y-4">
+        <div class="card p-5 flex items-center justify-between"><div><h1 class="text-xl font-extrabold">${esc(ex.t.title)}</h1><p class="text-sm text-slate-600">Score: <b>${r.score}</b> / ${r.maxScore} &bull; Correct: ${r.correct} &bull; Wrong: ${r.wrong}</p></div><button class="btn" onclick="ex=null;setTab('ranking')">View Ranking</button></div>
+        ${ex.qs.map((q, i) => `<div class="card p-4 text-sm"><div class="font-bold">Q${i+1}. ${esc(q.text)}</div><div class="text-xs mt-1">Your: <b>${esc(r.ans[q.id]||'—')}</b> | Correct: <b class="text-emerald-700">${q.ans}</b></div><div class="text-xs text-slate-600 mt-1">${esc(q.exp||'')}</div></div>`).join('')}
+      </div>`;
+    }
+
+    /* ================= ADMIN PORTAL ================= */
+    function admin() {
+      const cats = L('cats'), ts = L('tests'), qs = L('qs'), us = L('users'), mats = L('materials');
+      const items = [
+        ['dash', 'Dashboard', 'fa-house'],
+        ['cats', 'Categories', 'fa-layer-group'],
+        ['tests', 'Mock Tests', 'fa-file-pen'],
+        ['qs', 'Question Bank & Excel', 'fa-file-excel'],
+        ['materials', 'PDF E-Books & PYQs', 'fa-book-open'],
+        ['users', 'Users & Logins', 'fa-users'],
+        ['ranking', 'Ranking', 'fa-trophy'],
+        ['ca', 'Current Affairs', 'fa-globe'],
+        ['notifs', 'Alerts', 'fa-bell'],
+        ['doubts', 'Doubts', 'fa-comments'],
+        ['settings', 'Theme, Sign-Up & Branding', 'fa-palette']
+      ];
+
+      let body = '';
+      if (tab === 'dash') {
+        body = `<div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-5">
+          <div class="card p-4"><div class="text-xs text-slate-500">Users</div><div class="text-2xl font-extrabold">${us.length}</div></div>
+          <div class="card p-4"><div class="text-xs text-slate-500">Categories</div><div class="text-2xl font-extrabold">${cats.length}</div></div>
+          <div class="card p-4"><div class="text-xs text-slate-500">Mock Tests</div><div class="text-2xl font-extrabold">${ts.length}</div></div>
+          <div class="card p-4"><div class="text-xs text-slate-500">Questions</div><div class="text-2xl font-extrabold">${qs.length}</div></div>
+        </div>
+        <div class="card p-5 flex flex-wrap gap-3">
+          <button class="btn" onclick="openCatModal()">+ New Category</button>
+          <button class="btn ok" onclick="openTestModal()">+ New Mock Test</button>
+          <button class="btn p" onclick="openCreateStudentModal()">+ Create Student Login</button>
+          <button class="btn g" onclick="setTab('qs')">Excel Import / Export</button>
+          <button class="btn g" onclick="setTab('materials')">Upload PDF E-Book</button>
+        </div>`;
+      } else if (tab === 'cats') {
+        body = `<div class="card p-5"><div class="flex justify-between mb-4"><h1 class="text-xl font-extrabold">Exam Categories (${cats.length})</h1><button class="btn" onclick="openCatModal()">+ Add Category</button></div>
+          <table class="w-full"><thead><tr><th>Name</th><th>Group</th><th>Default Marks</th><th>Action</th></tr></thead><tbody>
+            ${cats.map(c => `<tr><td class="font-bold">${esc(c.name)}</td><td>${esc(c.group||'EXAM')}</td><td>+${c.defM ?? 1} / -${c.defN ?? 0.33}</td><td><button class="btn r text-xs !py-1 !px-2" onclick="delCat('${esc(c.id)}')">Delete</button></td></tr>`).join('')}
+          </tbody></table></div>`;
+      } else if (tab === 'tests') {
+        body = `<div class="card p-5"><div class="flex justify-between mb-4"><h1 class="text-xl font-extrabold">Mock Tests (${ts.length})</h1><button class="btn" onclick="openTestModal()">+ Add Mock Test</button></div>
+          <table class="w-full"><thead><tr><th>Title</th><th>Category</th><th>Dur</th><th>Marks</th><th>Status</th><th>Action</th></tr></thead><tbody>
+            ${ts.map(t => `<tr><td class="font-bold">${esc(t.title)}</td><td>${esc(by('cats',t.cat)?.name||t.cat)}</td><td>${t.dur}m</td><td>+${t.m}/-${t.n}</td><td>${esc(t.st)}</td><td><button class="btn r text-xs !py-1 !px-2" onclick="delTest('${esc(t.id)}')">Delete</button></td></tr>`).join('')}
+          </tbody></table></div>`;
+      } else if (tab === 'qs') {
+        const listQ = qs.filter(q => !qt || q.tid === qt);
+        body = `<div class="card p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h1 class="text-xl font-extrabold">Questions &amp; Excel (${listQ.length})</h1>
+            <div class="flex flex-wrap gap-2">
+              <select class="in !w-48" onchange="qt=this.value;aRe()"><option value="">All Tests</option>${opts(ts.map(t=>[t.id,t.title]),qt)}</select>
+              <button class="btn g text-xs" onclick="downloadExcelTemplate()"><i class="fa-solid fa-download"></i> Template .xlsx</button>
+              <label class="btn ok text-xs cursor-pointer"><i class="fa-solid fa-file-import"></i> Import .xlsx<input type="file" accept=".xlsx,.xls,.csv" class="hidden" onchange="importExcelQuestions(event)"></label>
+              <button class="btn p text-xs" onclick="exportExcelQuestions()"><i class="fa-solid fa-file-export"></i> Export .xlsx</button>
+              <button class="btn text-xs" onclick="openQModal()">+ Add Q</button>
+            </div>
+          </div>
+          <div class="space-y-2">${listQ.map((q,i)=>`<div class="p-3 rounded-xl border flex justify-between gap-2"><div><div class="text-xs font-bold text-blue-700">${esc(by('tests',q.tid)?.title||q.tid)} &bull; ${esc(q.subject)} &bull; Ans: ${q.ans}</div><div class="font-bold text-sm">${i+1}. ${esc(q.text)}</div><div class="text-xs text-slate-500">${esc(q.exp||'')}</div></div><button class="btn r text-xs !py-1 !px-2 h-fit" onclick="delQ('${esc(q.id)}')">Delete</button></div>`).join('')}</div>
+        </div>`;
+      } else if (tab === 'materials') {
+        body = `<div class="card p-5"><div class="flex justify-between mb-4"><h1 class="text-xl font-extrabold">Permanent PDF E-Books &amp; PYQs (${mats.length})</h1><button class="btn" onclick="openPdfUploadModal()">+ Upload PDF</button></div>
+          <table class="w-full"><thead><tr><th>Title</th><th>Type</th><th>Category</th><th>File</th><th>Action</th></tr></thead><tbody>
+            ${mats.map(m=>`<tr><td class="font-bold">${esc(m.title)}</td><td>${esc(m.type)}</td><td>${esc(by('cats',m.catId)?.name||m.group||'—')}</td><td><a href="${esc(m.url)}" target="_blank" class="text-blue-700 underline text-xs">Open PDF</a></td><td><button class="btn r text-xs !py-1 !px-2" onclick="delMat('${esc(m.id)}','${esc(m.storagePath||'')}')">Delete</button></td></tr>`).join('')}
+          </tbody></table></div>`;
+      } else if (tab === 'users') {
+        body = `<div class="card p-5">
+          <div class="flex items-center justify-between mb-4">
+            <h1 class="text-xl font-extrabold">Users (${us.length})</h1>
+            <button class="btn" onclick="openCreateStudentModal()"><i class="fa-solid fa-user-plus"></i> Create Student Login</button>
+          </div>
+          <table class="w-full"><thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Target</th><th>Status</th><th>Action</th></tr></thead><tbody>
+            ${us.map(u=>`<tr><td class="font-bold">${esc(u.name)}</td><td>${esc(u.login)}</td><td>${esc(u.role)}</td><td>${esc(u.targetExam||'—')}</td><td>${esc(stat(u))}</td><td>${u.id!==me.id?`<button class="btn g text-xs !py-1 !px-2" onclick="toggleSuspend('${esc(u.id)}')">${u.status==='Suspended'?'Activate':'Suspend'}</button>`:''}</td></tr>`).join('')}
+          </tbody></table></div>`;
+      } else if (tab === 'ranking') {
+        const ranks = computeRankings('ALL');
+        body = `<div class="card p-5"><h1 class="text-xl font-extrabold mb-4">Deduplicated Ranking</h1><table class="w-full"><thead><tr><th>#</th><th>Student</th><th>Unique Mocks</th><th>Best Total Marks</th><th>Accuracy</th></tr></thead><tbody>
+          ${ranks.map((r,i)=>`<tr><td>${i+1}</td><td class="font-bold">${esc(r.name)}</td><td>${r.uniqueMocks}</td><td class="font-extrabold text-blue-800">${r.totalBestMarks}</td><td>${r.avgAccuracy}%</td></tr>`).join('')}
+        </tbody></table></div>`;
+      } else if (tab === 'ca') {
+        body = `<div class="card p-5"><div class="flex justify-between mb-3"><h1 class="text-xl font-extrabold">Current Affairs</h1><button class="btn" onclick="openCAModal()">+ Post</button></div>${L('ca').map(c=>`<div class="p-3 border rounded-xl mb-2"><b>${esc(c.title)}</b> <span class="text-xs text-slate-500">(${esc(c.date)})</span></div>`).join('')}</div>`;
+      } else if (tab === 'notifs') {
+        body = `<form onsubmit="saveNotif(event)" class="card p-5 max-w-lg space-y-2"><h1 class="text-xl font-extrabold">Send Alert</h1><input id="n_t" class="in" required placeholder="Title"><textarea id="n_m" class="in" required placeholder="Message"></textarea><button class="btn">Publish</button></form>`;
+      } else if (tab === 'doubts') {
+        body = `<div class="card p-5 space-y-3"><h1 class="text-xl font-extrabold">Doubts</h1>${L('doubts').map(d=>`<form onsubmit="replyDoubt(event,'${esc(d.id)}')" class="p-3 border rounded-xl space-y-2"><div class="text-sm font-bold">${esc(d.studentName)}: ${esc(d.question)}</div><div class="flex gap-2"><input id="rep_${esc(d.id)}" class="in" value="${esc(d.reply||'')}" placeholder="Reply..."><button class="btn ok text-xs">Save</button></div></form>`).join('')}</div>`;
+      } else if (tab === 'settings') {
+        const p = Svc.portal;
+        body = `<div class="card p-6 max-w-2xl space-y-5">
+          <h1 class="text-xl font-extrabold">Sign-Up Control, Themes &amp; Branding</h1>
+          <div class="p-4 rounded-2xl border border-slate-200 bg-slate-50 space-y-2">
+            <label class="flex items-center justify-between gap-3 cursor-pointer">
+              <div>
+                <div class="font-extrabold text-sm">Allow Public Student Sign-Up</div>
+                <div class="text-xs text-slate-600">Turn OFF to block new self-registrations. Future fee-based onboarding: <b>${esc(SUPPORT_EMAIL)}</b>.</div>
+              </div>
+              <input type="checkbox" id="s_signup_open" ${p.signupOpen !== false ? 'checked' : ''} onchange="toggleSignupOpen(this.checked)" class="w-5 h-5">
+            </label>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+            ${Object.entries(THEMES).map(([k, t]) => `<button type="button" onclick="applyPresetTheme('${k}')" class="p-3 rounded-xl border text-left text-xs font-bold ${p.themeKey===k?'border-blue-700 bg-blue-50':'border-slate-200'}"><span class="inline-block w-3 h-3 rounded-full mr-1" style="background:${t.royal}"></span>${esc(t.label)}</button>`).join('')}
+          </div>
+          <form onsubmit="saveCustomTheme(event)" class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs font-bold">
+            <label>Sidebar <input type="color" id="c_side" value="${esc(p.sidebarColor)}" class="in h-10 p-1"></label>
+            <label>Dark <input type="color" id="c_dark" value="${esc(p.darkColor)}" class="in h-10 p-1"></label>
+            <label>Accent <input type="color" id="c_royal" value="${esc(p.royalColor)}" class="in h-10 p-1"></label>
+            <label>Canvas <input type="color" id="c_canvas" value="${esc(p.canvasColor)}" class="in h-10 p-1"></label>
+            <button type="submit" class="btn col-span-2 sm:col-span-4">Save Colors Globally</button>
+          </form>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-3 border-t text-xs">
+            <div><label class="font-bold block mb-1">Upload Logo (PNG/SVG/WEBP)</label><input type="file" accept="image/*" onchange="uploadBranding(event,'logo')" class="in"></div>
+            <div><label class="font-bold block mb-1">Upload Login Wallpaper</label><input type="file" accept="image/*" onchange="uploadBranding(event,'wallpaper')" class="in"></div>
+          </div>
+          <div id="brand_prog" class="text-xs font-bold text-blue-700"></div>
+        </div>`;
+      }
+
+      $('#app').innerHTML = `
+        <div class="min-h-screen flex">
+          <div id="drawer-backdrop" onclick="toggleDrawer(false)" class="hidden fixed inset-0 bg-slate-950/50 z-40 lg:hidden"></div>
+          <aside id="sidebar-drawer" class="sidebar-drawer navy-sidebar w-64 shrink-0 p-3.5 lg:min-h-screen flex flex-col justify-between">
+            <nav class="space-y-1">
+              <div class="bg-white rounded-2xl p-2 mb-3">${brandLogoHTML(true, false)}</div>
+              ${items.map(([k,lbl,ic])=>`<button type="button" onclick="setTab('${k}')" class="w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-semibold flex items-center gap-3 ${tab===k?'nav-item-active':'text-blue-100/90 hover:bg-white/10'}"><i class="fa-solid ${ic} w-4"></i><span>${esc(lbl)}</span></button>`).join('')}
+              <button type="button" onclick="logout()" class="w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-semibold flex items-center gap-3 text-rose-200 hover:bg-rose-500/20 mt-3"><i class="fa-solid fa-right-from-bracket w-4"></i><span>Logout</span></button>
+            </nav>
+          </aside>
+          <div class="flex-1 flex flex-col min-w-0">
+            <header class="bg-white border-b px-4 py-3 flex items-center justify-between">
+              <div class="flex items-center gap-2"><button type="button" onclick="toggleDrawer()" class="lg:hidden w-9 h-9 rounded-xl bg-slate-100"><i class="fa-solid fa-bars"></i></button><span class="font-extrabold text-lg">Lokachelang Admin</span></div>
+              <div class="flex items-center gap-2">${notifBellHTML()}<span class="px-3 py-1 rounded-full bg-blue-950 text-white text-xs font-bold">Admin</span></div>
+            </header>
+            <main class="p-4 sm:p-6 flex-1">${body}</main>
+          </div>
+        </div>`;
+    }
+
+    /* Admin Modals, Student Login Creation, Sign-Up Toggle, Excel & Storage Handlers */
+    function openCreateStudentModal() {
+      const cats = L('cats');
+      const optsExam = (cats.length ? cats.map(c => c.name) : ['RRB NTPC UG', 'ADRE Grade III & IV', 'SSC CGL / CHSL'])
+        .map(n => `<option value="${esc(n)}">${esc(n)}</option>`).join('');
+      modal(`
+        <h2 class="text-lg font-extrabold mb-3">Create Student Login</h2>
+        <form onsubmit="createStudentAccount(event)" class="space-y-3 text-sm">
+          <input id="ns_name" class="in" required placeholder="Student Full Name">
+          <input id="ns_email" type="email" class="in" required placeholder="Student Email">
+          <input id="ns_pass" type="password" minlength="6" class="in" required placeholder="Temporary Password (min 6 chars)">
+          <select id="ns_exam" class="in">${optsExam}</select>
+          <div id="ns_err" class="text-xs font-semibold text-red-700"></div>
+          <button class="btn ok w-full">Create Auth &amp; Profile</button>
+        </form>`);
+    }
+
+    async function createStudentAccount(e) {
+      e.preventDefault();
+      const name = $('#ns_name').value.trim();
+      const email = $('#ns_email').value.trim();
+      const pass = $('#ns_pass').value;
+      const targetExam = $('#ns_exam').value;
+      try {
+        const newUid = await F.createAuthUser(email, pass);
+        const profile = { id: newUid, name, login: email, role: 'student', status: 'Active', targetExam };
+        await F.set('users', newUid, toDoc('users', profile));
+        Svc.cache.users.push(fromDoc('users', newUid, toDoc('users', profile)));
+        closeM();
+        toast(`Created login for ${email}`);
+        aRe();
+      } catch (er) {
+        $('#ns_err').textContent = fbErr(er);
+      }
+    }
+
+    async function toggleSignupOpen(open) {
+      await Svc.savePortalSettings({ signupOpen: Boolean(open), supportEmail: SUPPORT_EMAIL });
+      toast(open ? 'Public sign-up is now OPEN.' : 'Public sign-up is now CLOSED.');
+      aRe();
+    }
+
+    function openCatModal() {
+      modal(`<h2 class="text-lg font-extrabold mb-3">Add Exam Category</h2><form onsubmit="saveCat(event)" class="space-y-3 text-sm">
+        <input id="c_name" class="in" required placeholder="e.g. RRB NTPC UG, ADRE Grade III, SSC CGL">
+        <input id="c_grp" class="in" required placeholder="Group tag (RRB / ADRE / SSC / STATE)">
+        <div class="grid grid-cols-2 gap-2"><input id="c_m" type="number" step="0.25" class="in" value="1" placeholder="+Marks"><input id="c_n" type="number" step="0.01" class="in" value="0.33" placeholder="-Negative"></div>
+        <button class="btn w-full">Save Category</button></form>`);
+    }
+    async function saveCat(e) { e.preventDefault(); await Svc.save('cats', { name: $('#c_name').value.trim(), group: $('#c_grp').value.trim().toUpperCase(), defM: Number($('#c_m').value)||1, defN: Number($('#c_n').value)||0 }); closeM(); toast('Category added!'); aRe(); }
+    async function delCat(id) { await Svc.remove('cats', id); toast('Deleted.'); aRe(); }
+
+    function openTestModal() {
+      const cats = L('cats');
+      modal(`<h2 class="text-lg font-extrabold mb-3">Add Mock Test</h2><form onsubmit="saveTest(event)" class="space-y-3 text-sm">
+        <input id="t_title" class="in" required placeholder="Test Title">
+        <select id="t_cat" class="in">${opts(cats.map(c=>[c.id,c.name]), cats[0]?.id||'')}</select>
+        <div class="grid grid-cols-3 gap-2"><input id="t_dur" type="number" class="in" value="90"><input id="t_m" type="number" step="0.25" class="in" value="1"><input id="t_n" type="number" step="0.01" class="in" value="0.33"></div>
+        <select id="t_st" class="in"><option value="Published">Published</option><option value="Draft">Draft</option></select>
+        <button class="btn w-full">Save Mock Test</button></form>`);
+    }
+    async function saveTest(e) { e.preventDefault(); await Svc.save('tests', { title: $('#t_title').value.trim(), cat: $('#t_cat').value, dur: Number($('#t_dur').value)||90, m: Number($('#t_m').value)||1, n: Number($('#t_n').value)||0, st: $('#t_st').value }); closeM(); toast('Test saved!'); aRe(); }
+    async function delTest(id) { await Svc.remove('tests', id); toast('Deleted.'); aRe(); }
+
+    function openQModal() {
+      const ts = L('tests');
+      modal(`<h2 class="text-lg font-extrabold mb-3">Add Question</h2><form onsubmit="saveQ(event)" class="space-y-2.5 text-sm">
+        <select id="q_tid" class="in">${opts(ts.map(t=>[t.id,t.title]), qt||ts[0]?.id||'')}</select>
+        <select id="q_subj" class="in"><option>General Awareness</option><option>Mathematics</option><option>Reasoning</option></select>
+        <textarea id="q_text" class="in" rows="2" required placeholder="Question"></textarea>
+        <div class="grid grid-cols-2 gap-2"><input id="q_a" class="in" required placeholder="Option A"><input id="q_b" class="in" required placeholder="Option B"><input id="q_c" class="in" required placeholder="Option C"><input id="q_d" class="in" required placeholder="Option D"></div>
+        <div class="grid grid-cols-2 gap-2"><select id="q_ans" class="in"><option>A</option><option>B</option><option>C</option><option>D</option></select><input id="q_exp" class="in" placeholder="Explanation"></div>
+        <button class="btn w-full">Save Question</button></form>`);
+    }
+    async function saveQ(e) { e.preventDefault(); await Svc.save('qs', { tid: $('#q_tid').value, subject: $('#q_subj').value, text: $('#q_text').value.trim(), a: $('#q_a').value.trim(), b: $('#q_b').value.trim(), c: $('#q_c').value.trim(), d: $('#q_d').value.trim(), ans: $('#q_ans').value, exp: $('#q_exp').value.trim() }); closeM(); toast('Saved!'); aRe(); }
+    async function delQ(id) { await Svc.remove('qs', id); toast('Deleted.'); aRe(); }
+
+    function downloadExcelTemplate() {
+      const rows = [{ testId: qt || (L('tests')[0]?.id || 't1'), subject: 'General Awareness', question: 'Capital of Assam?', optionA: 'Guwahati', optionB: 'Dispur', optionC: 'Jorhat', optionD: 'Tezpur', answer: 'B', explanation: 'Dispur is the capital of Assam.' }];
+      const ws = XLSX.utils.json_to_sheet(rows);
+      const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, 'Questions');
+      XLSX.writeFile(wb, 'rrb-ntpc-questions-template.xlsx');
+    }
+
+    async function importExcelQuestions(e) {
+      const file = e.target.files?.[0]; if (!file) return;
+      const buf = await file.arrayBuffer();
+      const wb = XLSX.read(buf, { type: 'array' });
+      const rows = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]]);
+      let count = 0;
+      for (const r of rows) {
+        const text = String(r.question || r.text || '').trim();
+        const ans = String(r.answer || r.ans || 'A').trim().toUpperCase();
+        if (!text || !['A','B','C','D'].includes(ans)) continue;
+        await Svc.save('qs', {
+          tid: String(r.testId || r.tid || qt || L('tests')[0]?.id || '').trim(),
+          subject: String(r.subject || 'General Awareness').trim(),
+          text,
+          a: String(r.optionA || r.a || '').trim(),
+          b: String(r.optionB || r.b || '').trim(),
+          c: String(r.optionC || r.c || '').trim(),
+          d: String(r.optionD || r.d || '').trim(),
+          ans,
+          exp: String(r.explanation || r.exp || '').trim()
+        });
+        count++;
+      }
+      toast(`Imported ${count} questions from Excel!`); aRe();
+    }
+
+    function exportExcelQuestions() {
+      const rows = L('qs').filter(q => !qt || q.tid === qt).map(q => ({
+        testId: q.tid, subject: q.subject, question: q.text,
+        optionA: q.a, optionB: q.b, optionC: q.c, optionD: q.d,
+        answer: q.ans, explanation: q.exp || ''
+      }));
+      const ws = XLSX.utils.json_to_sheet(rows);
+      const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, 'Questions');
+      XLSX.writeFile(wb, 'lokachelang-questions-export.xlsx');
+    }
+
+    function openPdfUploadModal() {
+      const cats = L('cats');
+      modal(`<h2 class="text-lg font-extrabold mb-3">Upload Permanent PDF E-Book / PYQ</h2><form onsubmit="savePdfMaterial(event)" class="space-y-3 text-sm">
+        <input id="pdf_title" class="in" required placeholder="Book / PYQ Title">
+        <div class="grid grid-cols-2 gap-2">
+          <select id="pdf_type" class="in"><option value="ebook">E-Book PDF</option><option value="pyq">PYQ Paper PDF</option></select>
+          <select id="pdf_cat" class="in">${opts(cats.map(c=>[c.id,c.name]), cats[0]?.id||'')}</select>
+        </div>
+        <input id="pdf_file" type="file" accept="application/pdf" required class="in">
+        <textarea id="pdf_desc" class="in" rows="2" placeholder="Description"></textarea>
+        <div id="pdf_prog" class="text-xs font-bold text-blue-700"></div>
+        <button class="btn w-full">Upload Permanently</button></form>`);
+    }
+
+    async function savePdfMaterial(e) {
+      e.preventDefault();
+      const file = $('#pdf_file').files?.[0]; if (!file) return;
+      const id = F.newId('materials');
+      const path = `ebooks/${id}/${Date.now()}_${file.name.replace(/[^a-zA-Z0-9._-]/g,'_')}`;
+      const up = await F.uploadFile(path, file, p => { $('#pdf_prog').textContent = `Uploading: ${p}%`; });
+      await Svc.save('materials', {
+        id, title: $('#pdf_title').value.trim(), type: $('#pdf_type').value,
+        catId: $('#pdf_cat').value, url: up.url, storagePath: up.path, desc: $('#pdf_desc').value.trim()
+      });
+      closeM(); toast('PDF stored permanently in Firebase Storage!'); aRe();
+    }
+
+    async function delMat(id, path) { await F.deleteFile(path); await Svc.remove('materials', id); toast('Deleted.'); aRe(); }
+    async function toggleSuspend(id) { const u = by('users', id); if (!u) return; u.status = u.status === 'Suspended' ? 'Active' : 'Suspended'; await Svc.save('users', u); aRe(); }
+    async function openCAModal() { modal(`<form onsubmit="saveCA(event)" class="space-y-3"><input id="ca_t" class="in" required placeholder="Headline"><input id="ca_c" class="in" value="National"><textarea id="ca_b" class="in" rows="3" required></textarea><button class="btn">Publish</button></form>`); }
+    async function saveCA(e) { e.preventDefault(); await Svc.save('ca', { title: $('#ca_t').value.trim(), category: $('#ca_c').value.trim(), content: $('#ca_b').value.trim(), date: today() }); closeM(); aRe(); }
+    async function saveNotif(e) { e.preventDefault(); await Svc.save('notifs', { title: $('#n_t').value.trim(), message: $('#n_m').value.trim(), date: today() }); toast('Sent!'); aRe(); }
+    async function replyDoubt(e, id) { e.preventDefault(); const d = L('doubts').find(x=>x.id===id); if (!d) return; d.reply = $('#rep_'+id).value.trim(); await Svc.save('doubts', d); toast('Replied.'); aRe(); }
+
+    async function applyPresetTheme(key) {
+      const t = THEMES[key]; if (!t) return;
+      await Svc.savePortalSettings({ themeKey: key, sidebarColor: t.sidebar, darkColor: t.dark, royalColor: t.royal, canvasColor: t.canvas });
+      toast('Theme updated for all users!'); aRe();
+    }
+    async function saveCustomTheme(e) {
+      e.preventDefault();
+      await Svc.savePortalSettings({ themeKey: 'custom', sidebarColor: $('#c_side').value, darkColor: $('#c_dark').value, royalColor: $('#c_royal').value, canvasColor: $('#c_canvas').value });
+      toast('Custom colors saved!'); aRe();
+    }
+    async function uploadBranding(e, kind) {
+      const file = e.target.files?.[0]; if (!file) return;
+      const oldPath = kind === 'logo' ? Svc.portal.logoPath : Svc.portal.wallpaperPath;
+      await F.deleteFile(oldPath);
+      const path = `branding/${kind}/${Date.now()}_${file.name.replace(/[^a-zA-Z0-9._-]/g,'_')}`;
+      const up = await F.uploadFile(path, file, p => { $('#brand_prog').textContent = `Uploading ${kind}: ${p}%`; });
+      await Svc.savePortalSettings(kind === 'logo' ? { logoUrl: up.url, logoPath: up.path } : { wallpaperUrl: up.url, wallpaperPath: up.path });
+      toast(`${kind} updated globally!`); aRe();
+    }
+
+    Object.assign(window, {
+      setTab, logout, toggleDrawer, login, loginGoogle, registerStudent, forgot,
+      closeM, aRe, openCreateStudentModal, createStudentAccount, toggleSignupOpen,
+      openCatModal, saveCat, delCat, openTestModal, saveTest, delTest,
+      openQModal, saveQ, delQ, downloadExcelTemplate, importExcelQuestions, exportExcelQuestions,
+      openPdfUploadModal, savePdfMaterial, delMat, viewPdfModal, toggleSuspend,
+      openCAModal, saveCA, saveNotif, replyDoubt, applyPresetTheme, saveCustomTheme, uploadBranding
+    });
+  </script>
+</body>
+</html>
