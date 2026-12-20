@@ -82,3 +82,15 @@
     }
     .custom-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
     .custom-scroll::-webkit-scrollbar-thumb { background: rgba(100, 116, 139, 0.35); border-radius: 999px; }
+
+/* ---- responsive additions ---- */
+.tbl-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; max-width: 100%; }
+.tbl-wrap > table { min-width: 520px; width: 100%; }
+img, video, iframe { max-width: 100%; }
+h1, h2, p, td { overflow-wrap: anywhere; }
+@media (max-width: 640px) {
+  .in { font-size: 16px; }
+  .btn { white-space: normal; padding: 0.55rem 0.8rem; }
+  .card { border-radius: 0.8rem; }
+  th, td { padding: 0.5rem 0.55rem; }
+}
